@@ -1,0 +1,8 @@
+$ cd
+C:\Users\RobbePanhuysen\Conductor\replace-makefile-verbatim-re-test-j190
+
+$ dir
+ Directory of C:\Users\RobbePanhuysen\Conductor\replace-makefile-verbatim-re-test-j190
+08/12/2026  19:33    <DIR>          .
+08/12/2026  19:33    <DIR>          ..
+               0 File(s)              0 bytes

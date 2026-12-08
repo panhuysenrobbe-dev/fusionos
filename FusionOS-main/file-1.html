@@ -1,0 +1,27 @@
+<script>
+const B64 = "iVBORw0KGgoAAAANSUhEUg…AA===";
+</script>
+<canvas id="screen"></canvas>
+<script>
+  let canvas = document.getElementById('screen');
+  let x = {};
+  function fit() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  fit();
+  x.fusionos_init(canvas.width, canvas.height);
+  canvas.style.touchAction = "none";
+  function sendPointer(e, phase) {
+    var r = canvas.getBoundingClientRect();
+    var fx = Math.min(Math.max(Math.round((e.clientX - r.left) * (x.fusionos_width() / r.width)), 0), x.fusionos_width() - 1);
+    var fy = Math.min(Math.max(Math.round((e.clientY - r.top) * (x.fusionos_height() / r.height)), 0), x.fusionos_height() - 1);
+    x.fusionos_pointer(fx, fy, phase);
+  }
+  canvas.addEventListener("pointerdown", function (e) { e.preventDefault(); sendPointer(e, 1); }, { passive: false });
+  canvas.addEventListener("pointermove", function (e) { sendPointer(e, 2); }, { passive: false });
+  canvas.addEventListener("pointerup", function (e) { sendPointer(e, 0); }, { passive: false });
+  canvas.addEventListener("pointercancel", function (e) { sendPointer(e, 0); }, { passive: false });
+  window.addEventListener("keydown", function (e) { if (e.key === "Home" || e.key === "Escape") { e.preventDefault(); x.fusionos_home(); } });
+  window.addEventListener("resize", function () { fit(); x.fusionos_resize(canvas.width, canvas.height); });
+</script>
