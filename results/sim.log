@@ -1,0 +1,48 @@
+RUSTFLAGS="-C link-arg=-Tlinker-rv64.ld" /home/runner/.cargo/bin/cargo build --release --target riscv64gc-unknown-none-elf --target-dir target --bin fusionos-riscv64 --features riscv64-p1
+    Updating crates.io index
+     Locking 8 packages to highest compatible versions
+      Adding smoltcp v0.12.0 (available: v0.14.0)
+ Downloading crates ...
+  Downloaded hash32 v0.3.1
+  Downloaded bitflags v1.3.2
+  Downloaded cfg-if v1.0.5
+  Downloaded managed v0.8.0
+  Downloaded byteorder v1.5.1
+  Downloaded heapless v0.8.0
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded smoltcp v0.12.0
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded addr2line v0.27.1
+  Downloaded miniz_oxide v0.9.1
+  Downloaded cfg-if v1.0.4
+  Downloaded adler2 v2.0.1
+  Downloaded getopts v0.2.24
+  Downloaded foldhash v0.2.0
+  Downloaded hashbrown v0.17.1
+  Downloaded memchr v2.8.3
+  Downloaded rustc-demangle v0.1.28
+  Downloaded gimli v0.34.0
+  Downloaded object v0.39.1
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded libc v0.2.191
+   Compiling compiler_builtins v0.1.160 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling heapless v0.8.0
+   Compiling smoltcp v0.12.0
+   Compiling alloc v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling byteorder v1.5.1
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling managed v0.8.0
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.5
+   Compiling fusionos v0.1.0 (/home/runner/work/fusionos/fusionos/FusionOS-main)
+error: couldn't find file `src/arch/riscv64/../../ui/surface.rs`
+  --> src/arch/riscv64/main.rs:26:1
+   |
+26 | mod surface;
+   | ^^^^^^^^^^^^
+
+error: could not compile `fusionos` (bin "fusionos-riscv64") due to 1 previous error
+make: *** [Makefile:101: kernel-rv64] Error 101
