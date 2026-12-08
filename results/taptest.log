@@ -1,0 +1,10 @@
+FAIL dock icon 1: screen changed 0% after the tap (no app opened)
+FAIL dock icon 2: screen changed 0% after the tap (no app opened)
+FAIL dock icon 3: screen changed 0% after the tap (no app opened)
+FAIL dock icon 4: screen changed 0% after the tap (no app opened)
+FAIL dock icon 5: screen changed 0% after the tap (no app opened)
+
+0/5 dock apps opened.
+
+Browser console (last 40 lines):
+Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
