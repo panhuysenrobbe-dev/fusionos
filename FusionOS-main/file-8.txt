@@ -1,0 +1,7 @@
+$ wc -c cargo.exe
+281 cargo.exe
+$ head -n 2 cargo.exe
+$ mkdir -p cbx && cp "C:/Users/RobbePanhuysen/.cargo/bin/cargo.exe" cbx/ && ./cbx/cargo.exe --version 2>&1; echo "EXIT=$?"
+error: command failed: 'cargo': Toegang geweigerd. (os error 5)
+$ powershell -NoProfile -Command "(Get-Item 'cargo.exe').Length.ToString() + ' bytes, attributes: ' + (Get-Item 'cargo.exe').Attributes" 2>&1
+281 bytes, attributes: Archive

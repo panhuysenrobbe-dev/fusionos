@@ -1,0 +1,4 @@
+  $ powershell -NoProfile -Command "Get-Content .\rust-toolchain.toml | ForEach-Object { $_ }"
+  Get-Content .\rust-toolchain.toml | ForEach-Object {  }
+  [exit code 0]
+  

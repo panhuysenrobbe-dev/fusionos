@@ -1,0 +1,16 @@
+Default host: x86_64-pc-windows-gnu
+rustup home:  C:/Users/RobbePanhuysen\.rustup
+
+installed toolchains
+--------------------
+nightly-x86_64-pc-windows-gnu (active)
+nightly-x86_64-pc-windows-msvc (default)
+
+active toolchain
+----------------
+name: nightly-x86_64-pc-windows-gnu
+active because: overridden by 'C:\Users\RobbePanhuysen\Conductor\diagnose-failing-test-root-cause-j133\rust-toolchain.toml'
+installed targets:
+  riscv64gc-unknown-none-elf
+  wasm32-unknown-unknown
+  x86_64-pc-windows-gnu
