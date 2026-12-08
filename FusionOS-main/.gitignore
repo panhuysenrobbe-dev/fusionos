@@ -1,0 +1,18 @@
+# Rust build artifacts (huge, reproducible)
+target/
+
+# Boot ISO, Android image, and generated firmware-description artifacts
+iso/
+*.iso
+fusionos-sdm845-boot.img
+boot/*.o
+boot/*.dtb
+
+# Headless QEMU logs
+serial-test.log
+serial-phone.log
+arm64-boot.log
+arm64-framebuffer.log
+
+# Generated VirtIO scratch disk
+disk.img
