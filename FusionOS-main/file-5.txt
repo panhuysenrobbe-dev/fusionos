@@ -1,0 +1,6 @@
+$ wsl --list --verbose
+D e  W i n d o w s - s u b s y s t e e m  v o o r  L i n u x  i s  n i e t  g e ï n s t a l l e e r d .  U  k u n t  i n s t a l l e r e n  d o o r  w s l . e x e  - - i n s t a l l  u i t  t e  v o e r e n .
+
+G a  v o o r  m e e r  i n f o r m a t i e  n a a r  h t t p s : / / a k a . m s / w s l i n s t a l l
+
+[exit code 1]

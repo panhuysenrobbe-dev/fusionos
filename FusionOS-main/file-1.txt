@@ -1,0 +1,8 @@
+BEFORE
+	printf '%s\n' ... '<script>' 'const B64 = "' > build/web/index.html   # writes: const B64 = "\n
+	base64 $(WEB_WASM) | tr -d '\n' >> build/web/index.html                   # CR not stripped
+
+AFTER
+	printf '%s\n' ... '<script>' > build/web/index.html                       # writes: ...<script>\n
+	printf '%s' 'const B64 = "' >> build/web/index.html                       # writes: const B64 = "   (no newline)
+	base64 $(WEB_WASM) | tr -d '[:space:]' >> build/web/index.html            # no whitespace inside literal
