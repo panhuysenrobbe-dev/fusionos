@@ -1,0 +1,6 @@
+cargo build --manifest-path web/Cargo.toml --release --target wasm32-unknown-unknown --target-dir target
+error: failed to parse manifest at `/home/runner/work/fusionos/fusionos/FusionOS-main/web/Cargo.toml`
+
+Caused by:
+  can't find library `fusionos_web`, rename file to `src/lib.rs` or specify lib.path
+make: *** [Makefile:7: web] Error 101
