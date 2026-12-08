@@ -1,0 +1,5 @@
+$ rustup target list --installed 2>&1; echo "EXITCODE=$?"
+riscv64gc-unknown-none-elf
+wasm32-unknown-unknown
+x86_64-pc-windows-gnu
+EXITCODE=0

@@ -1,0 +1,6 @@
+INSERTION — anchor on the unique line:
+use core::sync::atomic::{AtomicU8, Ordering};
+
+append immediately after it (blank line first):
+use crate::drivers::gps::{self, Gps, LatLon};
+use crate::ui::spring::{spring_solve, SPRING};

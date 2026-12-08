@@ -1,0 +1,4 @@
+anchor:   assert_eq!(previous, pinned.project(local_point(gps::ANTWERP)));
+replace:  assert_eq!(previous, pinned.project(local_point(gps::ANTWERP)));
+          // Dot crossed the route: >100 px of vertical travel at 240x240.
+          assert!(previous.1 > pinned.project(local_point(first)).1 + 100);

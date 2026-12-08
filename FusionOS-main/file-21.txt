@@ -1,0 +1,5 @@
+     rustup toolchain uninstall nightly-x86_64-pc-windows-gnu
+     rustup toolchain install nightly-x86_64-pc-windows-gnu \
+       --component rust-src,llvm-tools \
+       --target riscv64gc-unknown-none-elf,wasm32-unknown-unknown
+     

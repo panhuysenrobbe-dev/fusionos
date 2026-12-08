@@ -1,0 +1,27 @@
+        assert_eq!(classify_route("def merge_sort(items):"), Route::Cloud);
+        assert_eq!(classify_route("impl ModelProvider for X"), Route::Cloud);
+    }
+
+    #[test]
+    fn long_prompts_route_cloud() {
+        let mut long = String::from("open ");
+        while long.chars().count() <= MAX_LOCAL_CHARS {
+            long.push('a');
+        }
+        assert_eq!(classify_route(&long), Route::Cloud);
+    }
+
+    #[test]
+    fn empty_prompt_routes_cloud() {
+        assert_eq!(classify_route(""), Route::Cloud);
+        assert_eq!(classify_route("   "), Route::Cloud);
+    }
+
+    #[test]
+    fn dispatch_sends_simple_command_to_local_provider() {
+        let local = Recorder { seen: Cell::new(0) };
+        let routed = dispatch(&local, String::from("Open Settings"), ignore, 7);
+        assert_eq!(routed.ok(), Some(Route::Local));
+        assert_eq!(local.seen.get(), 7);
+    }
+}

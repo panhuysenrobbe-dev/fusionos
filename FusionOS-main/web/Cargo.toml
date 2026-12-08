@@ -1,0 +1,19 @@
+[package]
+name = "fusionos_web"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+# Standalone workspace root: `cargo build --manifest-path web/Cargo.toml`
+# must not be pulled into a root workspace.
+[workspace]
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true

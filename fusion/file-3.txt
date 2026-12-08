@@ -1,0 +1,13 @@
+git fetch origin main
+# 1. Confirm the chip layout BEFORE building (Makefile default is FUSION=../fusion)
+test -f ../fusion/tools/run_os.sh || echo "MISSING: pass FUSION=<abs chip dir>"
+
+# 2. Build (real cargo is resolved by the Makefile to
+#    C:/Users/RobbePanhuysen/.cargo/bin/cargo.exe on the Windows host)
+make -C FusionOS-main kernel-rv64
+
+# 3. Boot, capture to a log, exit cleanly
+make -C FusionOS-main rv64-sim FUSION=/abs/path/to/fusion > rv64-sim.log 2>&1
+
+# 4. Web rebuild + tap test
+make -C FusionOS-main web

@@ -1,0 +1,17 @@
+1) anchor:                 let mut fixes = 0;
+   replace with:            let mut fixes = 0;
+                            let mut previous = pinned.project(local_point(first));
+
+2) anchor:                 for step in 0..gps::DRIVE_SECONDS * 10 {
+   replace with:            for _ in 0..gps::DRIVE_SECONDS * 10 {
+
+3) anchor:                     previous = projected;
+   replace with:                previous = projected;
+                                if fixes == 1 {
+                                    // First fix retargets the camera; the shared
+                                    // spring eases the focus toward it, no snap.
+                                    assert!(app.focus.1 < CENTER.1);
+                                    assert!(app.focus.1 > app.target.1);
+                                }
+
+4) delete the old block:        if step == 1 { ... }   (the two asserts referencing step)
