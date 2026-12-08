@@ -1,0 +1,6 @@
+$ C:\Users\RobbePanhuysen\.cargo\bin\rustup.exe toolchain list
+nightly-x86_64-pc-windows-gnu (active)
+nightly-x86_64-pc-windows-msvc (default)
+
+$ C:\Users\RobbePanhuysen\.cargo\bin\rustup.exe which cargo
+C:\Users\RobbePanhuysen\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\bin\cargo.exe

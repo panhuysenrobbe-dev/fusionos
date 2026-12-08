@@ -1,0 +1,5 @@
+$ "$USERPROFILE/.cargo/bin/rustup.exe" --version 2>&1; echo "EXITCODE=$?"
+rustup 1.29.3 (edbc831ce 2026-11-02)
+info: This is the version for the rustup toolchain manager, not the rustc compiler.
+info: the currently active `rustc` version is `(error reading rustc version)`
+EXITCODE=0

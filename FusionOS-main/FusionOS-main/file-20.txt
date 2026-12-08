@@ -1,0 +1,14 @@
+$ cat -n rust-toolchain.toml
+     1  [toolchain]
+     2  channel = "nightly"
+     3  components = ["rust-src", "llvm-tools"]
+     4  targets = ["riscv64gc-unknown-none-elf", "wasm32-unknown-unknown"]
+
+$ rustup which cargo
+C:/Users/RobbePanhuysen/.rustup\toolchains\nightly-x86_64-pc-windows-gnu\bin\cargo.exe
+
+$ "$USERPROFILE/.cargo/bin/cargo.exe" --version
+error: command failed: 'cargo': Toegang geweigerd. (os error 5)
+
+$ "C:/Users/RobbePanhuysen/.rustup/toolchains/nightly-x86_64-pc-windows-msvc/bin/cargo.exe" --version
+cargo 1.102.0-nightly (ede6cefea 2026-11-11)

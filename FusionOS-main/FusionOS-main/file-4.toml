@@ -1,0 +1,56 @@
+[package]
+name = "fusionos"
+version = "0.1.0"
+edition = "2021"
+
+# Bare-metal kernel: no OS, no standard library, no runtime.
+# The default src/main.rs binary remains the full x86_64 kernel. AArch64 P1 is
+# a separate minimal binary selected explicitly by `make kernel-arm`.
+
+[[bin]]
+name = "fusionos-aarch64"
+path = "src/arch/aarch64/main.rs"
+required-features = ["aarch64-p1"]
+
+[[bin]]
+name = "fusionos-riscv64"
+path = "src/arch/riscv64/main.rs"
+required-features = ["riscv64-p1"]
+
+[features]
+# Build only the minimal AArch64 P1 binary when explicitly requested. Keeping
+# this out of default features prevents `cargo build` from trying it on x86_64.
+aarch64-p1 = []
+# Minimal RV64 bring-up binary for the Fusion chip (console + fx_disp text).
+riscv64-p1 = []
+# Additive: boot the real shell (src/platform/shell.rs + src/platform/apps.rs,
+# the same files the web build uses) instead of the static home screen. Off by
+# default: the static screen needs no heap and no animation budget, so
+# `make rv64-sim` stays the safe path.
+shell-ui = []
+# Scripted tap sequence for the shell on riscv64 (the simulator has no
+# touchscreen). Implies shell-ui — taps need a UI to land in.
+demo-input = ["shell-ui"]
+# Deliberately faulting write after the self-tests, to demo the #PF handler.
+# `make run` stays clean; use `make run-fault-demo`.
+fault-demo = []
+
+[dependencies]
+# Architecture-neutral TCP/IP only: no std, OS sockets, libc, or TLS.
+smoltcp = { version = "0.12.0", default-features = false, features = [
+    "alloc",
+    "medium-ethernet",
+    "proto-ipv4",
+    "socket-dns",
+    "socket-tcp",
+] }
+
+[profile.dev]
+panic = "abort"        # no unwinding possible on bare metal
+lto = false
+debug = true
+
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = 2

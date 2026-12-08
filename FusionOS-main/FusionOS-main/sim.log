@@ -1,0 +1,2 @@
+$ ls -la build/os/*.png 2>&1
+ls: build/os/*.png: No such file or directory

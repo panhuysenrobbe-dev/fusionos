@@ -1,0 +1,4 @@
+$ powershell -NoProfile -Command "try { Get-MpComputerStatus | Select-Object -ExpandProperty RealTimeProtectionEnabled } catch {...}"
+True
+$ powershell ... (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy').VerifiedAndReputablePolicyState
+0

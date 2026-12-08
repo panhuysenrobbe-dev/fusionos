@@ -1,0 +1,5 @@
+# in [features]
+pq-crypto = ["dep:ml-kem", "dep:ml-dsa", "dep:zeroize", "dep:sha3"]
+
+# in [dependencies]
+sha3 = { version = "0.10", default-features = false, optional = true }

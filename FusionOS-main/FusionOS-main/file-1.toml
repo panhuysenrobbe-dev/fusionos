@@ -1,0 +1,69 @@
+Cargo.toml
+//! Cryptographic primitives and the hybrid X25519 + ML-KEM-768 key exchange.
+//!
+//! Compiled only when the `pq-crypto` feature is on. No binary declares
+//! `mod crypto;` yet, so `make web` and `make rv64-sim` do not build any of it.
+//!
+//! `no_std` and allocation-free: every type is fixed-size, so the module is
+//! usable from `riscv64gc-unknown-none-elf`, `wasm32-unknown-unknown` and the
+//! x86_64 / AArch64 kernels alike.
+
+pub mod hybrid;
+pub mod kem;
+pub mod sha256;
+pub mod x25519;
+
+use core::sync::atomic::{compiler_fence, Ordering};
+
+/// Overwrite `buf` with zeroes the optimiser is not allowed to drop.
+pub(crate) fn wipe<T: Default>(buf: &mut [T]) {
+    for slot in buf.iter_mut() {
+        // SAFETY: `slot` is a valid, uniquely borrowed place; `write_volatile`
+        // is used only so the store survives optimisation.
+        unsafe { core::ptr::write_volatile(slot, T::default()) };
+    }
+    compiler_fence(Ordering::SeqCst);
+}
+
+/// Length-checked, data-independent comparison for tags and digests.
+pub(crate) fn ct_eq(a: &[u8], b: &[u8]) -> bool {
+    if a.len() != b.len() {
+        return false;
+    }
+    let mut diff = 0u8;
+    for i in 0..a.len() {
+        diff |= a[i] ^ b[i];
+    }
+    diff == 0
+}
+
+fn nibble(c: u8) -> Option<u8> {
+    match c {
+        b'0'..=b'9' => Some(c - b'0'),
+        b'a'..=b'f' => Some(c - b'a' + 10),
+        _ => None,
+    }
+}
+
+/// Decode 64 lowercase hex characters; used only by the known-answer tests.
+pub(crate) fn unhex32(s: &str) -> Option<[u8; 32]> {
+    let bytes = s.as_bytes();
+    if bytes.len() != 64 {
+        return None;
+    }
+    let mut out = [0u8; 32];
+    for i in 0..32 {
+        out[i] = (nibble(bytes[2 * i])? << 4) | nibble(bytes[2 * i + 1])?;
+    }
+    Some(out)
+}
+
+[features]
+# Hybrid X25519 + ML-KEM-768 key exchange in src/crypto (in-tree SHA-256/HKDF/
+# X25519, no dependencies). Off by default: no binary declares `mod crypto;`
+# yet, so enabling it alone changes nothing until that line is added.
+pq-crypto = []
+# ML-KEM-768 provider backed by the `ml-kem` crate. Needs `pq-crypto` plus the
+# `ml-kem` and `rand_core` dependencies, which are NOT in this manifest: their
+# versions, feature names and no_std/target support are still unverified.
+pq-kem = ["pq-crypto"]

@@ -1,0 +1,6 @@
+$ where.exe qemu-system-riscv64 2>&1; echo "EXITCODE=$?"
+INFO: Could not find files for the given pattern(s).
+EXITCODE=1
+$ where.exe qemu-system-x86_64 2>&1; echo "EXITCODE=$?"
+INFO: Could not find files for the given pattern(s).
+EXITCODE=1
