@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FusionOS</title>
+<style>html,body{margin:0;height:100%;background:#000000;color:#FFFFFF;font-family:sans-serif}canvas{display:block;width:100vw;height:100vh}pre{margin:8px}</style>
+</head>
+<body>
+<canvas id="screen"></canvas>
+<pre id="status">booting</pre>
+<script>
+const B64 = "AGFzbQEAAAABFwVgAAF/YAAAYAJ/fwBgA39/fwBgAX8AAwoJAAABAgMCBAAABQMBABEHpgEKBm1lbW9yeQIADmZ1c2lvbm9zX2ZyYW1lAAAPZnVzaW9ub3NfaGVpZ2h0AAENZnVzaW9ub3NfaG9tZQACDWZ1c2lvbm9zX2luaXQAAxBmdXNpb25vc19wb2ludGVyAAQPZnVzaW9ub3NfcmVzaXplAAUNZnVzaW9ub3NfdGljawAGEGZ1c2lvbm9zX3RpbWVfbXMABw5mdXNpb25vc193aWR0aAAICpIDCQsAQQAoApCAwIAACwsAQQAoAqCAwIAACw0AQQBBATYCjIDAgAALWgBBACABNgKggMCAAEEAIAA2ApyAwIAAQQBBfzYCgIDAgABBAEEANgKQgMCAAEEAQQA2AqSAwIAAQQBBADYCjIDAgABBAEEANgKIgMCAAEEAQQA2AoSAwIAACyMAQQAgATYCmIDAgABBACAANgKUgMCAAEEAIAI2AoCAwIAACxgAQQAgATYCoIDAgABBACAANgKcgMCAAAu5AQEBf0EAKAKAgMCAACEBQQBBfzYCgIDAgABBAEEAKAKkgMCAACAAajYCpIDAgABBAEEAKAKQgMCAAEEBajYCkIDAgAACQCABQX9GDQACQAJAAkAgAUF/ag4CAgABC0EAKAKIgMCAAA0CC0EAIQELQQAgATYCiIDAgAALQQAoAoyAwIAAIQFBAEEANgKMgMCAAAJAIAFFDQBBAEEAKAKEgMCAAEEBajYChIDAgABBAEEANgKIgMCAAAsLCwBBACgCpIDAgAALCwBBACgCnIDAgAALCw0BAEGAgMAACwT/////ALoBBG5hbWUAEhFmdXNpb25vc193ZWIud2FzbQGUAQkADmZ1c2lvbm9zX2ZyYW1lAQ9mdXNpb25vc19oZWlnaHQCDWZ1c2lvbm9zX2hvbWUDDWZ1c2lvbm9zX2luaXQEEGZ1c2lvbm9zX3BvaW50ZXIFD2Z1c2lvbm9zX3Jlc2l6ZQYNZnVzaW9ub3NfdGljawcQZnVzaW9ub3NfdGltZV9tcwgOZnVzaW9ub3Nfd2lkdGgJCAEABS5kYXRhAFYJcHJvZHVjZXJzAghsYW5ndWFnZQEEUnVzdAAMcHJvY2Vzc2VkLWJ5AQVydXN0YyYxLjEwMi4wLW5pZ2h0bHkgKDBkODg1NDYyZiAyMDI2LTEyLTA3KQCUAQ90YXJnZXRfZmVhdHVyZXMIKwtidWxrLW1lbW9yeSsPYnVsay1tZW1vcnktb3B0KxZjYWxsLWluZGlyZWN0LW92ZXJsb25nKwptdWx0aXZhbHVlKw9tdXRhYmxlLWdsb2JhbHMrE25vbnRyYXBwaW5nLWZwdG9pbnQrD3JlZmVyZW5jZS10eXBlcysIc2lnbi1leHQ=";
+const bytes = Uint8Array.from(atob(B64), function (c) { return c.charCodeAt(0); });
+const canvas = document.getElementById("screen");
+const status = document.getElementById("status");
+function fit() { canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight; }
+WebAssembly.instantiate(bytes, {}).then(function (result) {
+  const x = result.instance.exports;
+  fit();
+  x.fusionos_init(canvas.width, canvas.height);
+  window.addEventListener("resize", function () { fit(); x.fusionos_resize(canvas.width, canvas.height); });
+  let last = performance.now();
+  function loop(now) {
+    x.fusionos_tick(Math.max(0, Math.round(now - last)));
+    last = now;
+    status.textContent = "frame " + x.fusionos_frame() + "  t=" + x.fusionos_time_ms() + "ms  " + x.fusionos_width() + "x" + x.fusionos_height();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
