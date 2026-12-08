@@ -1,0 +1,19 @@
+$ where git
+INFO: Could not find files for the given pattern(s).
+[exit code 1]
+
+$ where wsl
+C:\Windows\System32\wsl.exe
+[exit code 0]
+
+$ wsl --list --verbose
+D e   W i n d o w s - S u b s y s t e e m   v o o r   L i n u x   i s   n i e t   g e ï n s t a l l e e r d .
+[exit code 1]
+
+$ dir /s /b C:\Users\RobbePanhuysen\Conductor\git.exe
+File Not Found
+[exit code 1]
+
+$ dir /s /b /ad C:\Users\RobbePanhuysen\Conductor\.git
+File Not Found
+[exit code 1]

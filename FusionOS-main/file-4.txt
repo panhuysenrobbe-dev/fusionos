@@ -1,0 +1,7 @@
+$ where make & where cargo & where python & where awk
+INFO: Could not find files for the given pattern(s).
+C:\Users\RobbePanhuysen\.cargo\bin\cargo.exe
+C:\Users\RobbePanhuysen\AppData\Local\Microsoft\WindowsApps\python.exe
+INFO: Could not find files for the given pattern(s).
+
+[exit code 1]
