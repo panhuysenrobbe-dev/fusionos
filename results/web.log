@@ -1,0 +1,9 @@
+Makefile:76: warning: overriding recipe for target 'disk.img'
+Makefile:69: warning: ignoring old recipe for target 'disk.img'
+/home/runner/.cargo/bin/cargo build --manifest-path web/Cargo.toml --release --target wasm32-unknown-unknown --target-dir target
+   Compiling fusionos-web v0.1.0 (/home/runner/work/fusionos/fusionos/FusionOS-main/web)
+    Finished `release` profile [optimized] target(s) in 0.09s
+mkdir -p build/web
+printf '%s\n' '<!doctype html>' '<html lang="en">' '<head>' '<meta charset="utf-8">' '<title>FusionOS</title>' '<style>html,body{margin:0;height:100%;background:#0A0A0F;color:#FFFFFF;font-family:sans-serif}canvas{display:block;width:100vw;height:100vh}pre{margin:8px}</style>' '</head>' '<body>' '<canvas id="screen"></canvas>' '<pre id="status">booting</pre>' '<script>' 'const B64 = "' > build/web/index.html
+base64 target/wasm32-unknown-unknown/release/fusionos_web.wasm | tr -d '\n' >> build/web/index.html
+printf '%s\n' '";' 'const bytes = Uint8Array.from(atob(B64), function (c) { return c.charCodeAt(0); });' 'const canvas = document.getElementById("screen");' 'const status = document.getElementById("status");' 'function fit() { canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight; }' 'WebAssembly.instantiate(bytes, {}).then(function (result) {' '  const x = result.instance.exports;' '  fit();' '  x.fusionos_init(canvas.width, canvas.height);' '  window.addEventListener("resize", function () { fit(); x.fusionos_resize(canvas.width, canvas.height); });' '  let last = performance.now();' '  function loop(now) {' '    x.fusionos_tick(Math.max(0, Math.round(now - last)));' '    last = now;' '    status.textContent = "frame " + x.fusionos_frame() + "  t=" + x.fusionos_time_ms() + "ms  " + x.fusionos_width() + "x" + x.fusionos_height();' '    requestAnimationFrame(loop);' '  }' '  requestAnimationFrame(loop);' '});' '</script>' '</body>' '</html>' >> build/web/index.html
