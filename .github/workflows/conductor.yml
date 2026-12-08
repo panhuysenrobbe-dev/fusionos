@@ -1,0 +1,88 @@
+# Written by Conductor. Builds FusionOS for the browser and boots it on the Fusion chip simulator.
+# Results are committed back to the same branch under results/, where Conductor picks them up.
+name: Conductor
+on:
+  push:
+    branches: ['conductor/**']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          mkdir -p results
+          ( sudo apt-get update -y && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y make build-essential python3 verilator gcc-riscv64-unknown-elf jq ) > results/setup.log 2>&1
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain nightly >> results/setup.log 2>&1
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Rust targets
+        run: |
+          rustup target add riscv64gc-unknown-none-elf wasm32-unknown-unknown --toolchain nightly >> results/setup.log 2>&1
+          rustup component add rust-src llvm-tools --toolchain nightly >> results/setup.log 2>&1
+          cd FusionOS-main
+          grep -q '^\[toolchain\]' rust-toolchain.toml 2>/dev/null || printf '[toolchain]\nchannel = "nightly"\ncomponents = ["rust-src", "llvm-tools"]\ntargets = ["riscv64gc-unknown-none-elf", "wasm32-unknown-unknown"]\n' > rust-toolchain.toml
+      - name: Restore chip simulator
+        id: simcache
+        if: hashFiles('fusion/tools/build_m4.sh') != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: fusion/build/vl/m4h1
+          key: fusion-sim-${{ hashFiles('fusion/rtl/**', 'fusion/sim/**', 'fusion/tools/build_m4.sh') }}
+      - name: Browser build
+        run: |
+          set +e
+          if [ "$(jq -r .web conductor-run.json)" = "true" ]; then
+            ( cd FusionOS-main && make web ) > results/web.log 2>&1
+            echo $? > results/web.code
+            cp FusionOS-main/build/web/index.html results/index.html 2>/dev/null
+          fi
+          true
+      - name: Tap test in a browser
+        run: |
+          set +e
+          if [ -f results/index.html ] && [ -f conductor-taptest.mjs ]; then
+            mkdir -p /tmp/tt && cp conductor-taptest.mjs /tmp/tt/tap.mjs && cd /tmp/tt && npm init -y > /dev/null 2>&1 && npm i puppeteer-core@23 > npm.log 2>&1
+            CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+            node /tmp/tt/tap.mjs "$GITHUB_WORKSPACE/results/index.html" "$CHROME" "$GITHUB_WORKSPACE/results" > "$GITHUB_WORKSPACE/results/taptest.log" 2>&1
+            echo $? > "$GITHUB_WORKSPACE/results/taptest.code"
+          fi
+          true
+      - name: Build chip simulator
+        run: |
+          set +e
+          if [ "$(jq -r .sim conductor-run.json)" = "true" ] && [ -f fusion/tools/build_m4.sh ] && [ ! -x fusion/build/vl/m4h1/sim ]; then
+            ( cd fusion && mkdir -p build/vl build/os && bash tools/build_m4.sh h1 ) > results/simbuild.log 2>&1
+            echo $? > results/simbuild.code
+          fi
+          true
+      - name: Save chip simulator
+        if: always() && steps.simcache.outputs.cache-hit != 'true' && hashFiles('fusion/build/vl/m4h1/sim') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: fusion/build/vl/m4h1
+          key: fusion-sim-${{ hashFiles('fusion/rtl/**', 'fusion/sim/**', 'fusion/tools/build_m4.sh') }}
+      - name: Boot on the chip
+        run: |
+          set +e
+          if [ "$(jq -r .sim conductor-run.json)" = "true" ] && [ -x fusion/build/vl/m4h1/sim ]; then
+            mkdir -p fusion/build/os
+            ( cd FusionOS-main && make rv64-sim FUSION="$GITHUB_WORKSPACE/fusion" ) > results/sim.log 2>&1
+            echo $? > results/sim.code
+            cp fusion/build/os/console.log results/ 2>/dev/null
+            cp fusion/build/os/panel.png results/panel.png 2>/dev/null || cp fusion/build/os/frame.png results/panel.png 2>/dev/null
+          fi
+          true
+      - name: Save results
+        if: always()
+        run: |
+          for f in results/*.log; do [ -f "$f" ] && tail -c 60000 "$f" > "$f.t" && mv "$f.t" "$f"; done
+          git config user.name "conductor-bot"
+          git config user.email "conductor-bot@users.noreply.github.com"
+          git add -f results
+          git commit -q -m "Conductor results" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Result
+        run: |
+          for c in results/*.code; do [ -f "$c" ] && [ "$(cat "$c")" != "0" ] && { echo "failed: $c"; exit 1; }; done; true
