@@ -1,0 +1,55 @@
+web:
+	$(CARGO) build --manifest-path web/Cargo.toml --release --target wasm32-unknown-unknown --target-dir target
+	mkdir -p build/web
+	printf '%s\n' '<!doctype html>' '<html>' '<head>' '<meta charset="utf-8">' \
+		'<meta name="viewport" content="width=device-width, initial-scale=1">' \
+		'<title>FusionOS</title>' \
+		'<style>html,body{margin:0;height:100%;background:#0A0A0F;overflow:hidden}canvas{display:block;width:100vw;height:100vh;touch-action:none}#status{position:fixed;left:8px;top:8px;color:#E0E0E0;font:11px monospace;pointer-events:none}</style>' \
+		'</head>' '<body>' '<canvas id="fb" width="1080" height="2340"></canvas>' '<div id="status"></div>' '<script>' > build/web/index.html
+	printf '%s' 'const B64 = "' >> build/web/index.html
+	base64 $(WEB_WASM) | tr -d '[:space:]' >> build/web/index.html
+	printf '%s\n' '";' \
+		'const canvas = document.getElementById("fb");' \
+		'const status = document.getElementById("status");' \
+		'const ctx = canvas.getContext("2d");' \
+		'const img = ctx.createImageData(1080, 2340);' \
+		'const bytes = Uint8Array.from(atob(B64), function (c) { return c.charCodeAt(0); });' \
+		'WebAssembly.instantiate(bytes, {}).then(function (res) {' \
+		'const W = res.instance.exports;' \
+		'function fit() { canvas.style.width = "100vw"; canvas.style.height = "100vh"; }' \
+		'function send(e, phase) {' \
+		'const r = canvas.getBoundingClientRect();' \
+		'const px = Math.round((e.clientX - r.left) * (W.fusionos_width() / r.width));' \
+		'const py = Math.round((e.clientY - r.top) * (W.fusionos_height() / r.height));' \
+		'W.fusionos_pointer(px, py, phase);' \
+		'}' \
+		'function draw() {' \
+		'const src = new Uint32Array(W.memory.buffer, W.fusionos_frame(), 1080 * 2340);' \
+		'const dst = new Uint32Array(img.data.buffer);' \
+		'for (let i = 0; i < src.length; i++) {' \
+		'const p = src[i];' \
+		'dst[i] = 0xff000000 | ((p & 0xff) << 16) | (p & 0xff00) | ((p >> 16) & 0xff);' \
+		'}' \
+		'ctx.putImageData(img, 0, 0);' \
+		'}' \
+		'let last = performance.now();' \
+		'function loop(now) {' \
+		'const dt = Math.max(0, Math.round(now - last));' \
+		'last = now;' \
+		'W.fusionos_tick(dt);' \
+		'draw();' \
+		'status.textContent = "FusionOS " + W.fusionos_width() + "x" + W.fusionos_height() + " t=" + W.fusionos_time_ms() + "ms";' \
+		'requestAnimationFrame(loop);' \
+		'}' \
+		'canvas.style.touchAction = "none";' \
+		'canvas.addEventListener("pointerdown", function (e) { send(e, 1); });' \
+		'canvas.addEventListener("pointermove", function (e) { send(e, 2); });' \
+		'canvas.addEventListener("pointerup", function (e) { send(e, 0); });' \
+		'canvas.addEventListener("pointercancel", function (e) { send(e, 0); });' \
+		'window.addEventListener("keydown", function (e) { if (e.key === "Home" || e.key === "Escape") W.fusionos_home(); });' \
+		'window.addEventListener("resize", fit);' \
+		'fit();' \
+		'W.fusionos_init(1080, 2340);' \
+		'requestAnimationFrame(loop);' \
+		'});' >> build/web/index.html
+	grep -q '^const B64 = "[A-Za-z0-9+/=]*";$$' build/web/index.html || { echo "web: B64 literal is split across lines" >&2; exit 1; }

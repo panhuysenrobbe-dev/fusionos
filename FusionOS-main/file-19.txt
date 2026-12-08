@@ -1,0 +1,8 @@
+$ ls -la web
+-rw-rw-r--  547 Cargo.toml
+-rwxrwxr-x 2032 capture_panel.py
+-rw-rw-r-- 8219 index.html
+$ ls -la tools/embed_wasm.py
+-rw-rw-r-- 1086 tools/embed_wasm.py
+$ ls -la src/platform/wasm.rs
+-rw-rw-r-- 9438 src/platform/wasm.rs

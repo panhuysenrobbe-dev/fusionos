@@ -1,0 +1,13 @@
+$ where.exe nasm 2>&1; echo "EXITCODE=$?"
+INFO: Could not find files for the given pattern(s).
+EXITCODE=1
+$ where.exe bash 2>&1
+C:\Users\RobbePanhuysen\.conductor\tools\w64devkit\bin\bash.exe
+$ where.exe python3 2>&1
+C:\Users\RobbePanhuysen\.conductor\tools\python\python3.exe
+$ gcc --version 2>&1 | head -2
+gcc (GCC) 16.2.0
+$ node --version 2>&1
+v26.14.0
+$ ls -la ../fusion 2>&1
+ls: ../fusion: No such file or directory

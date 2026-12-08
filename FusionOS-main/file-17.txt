@@ -1,0 +1,4 @@
+$ od -c -N 8 "C:/Users/RobbePanhuysen/.rustup/toolchains/nightly-x86_64-pc-windows-gnu/bin/cargo.exe"
+od: C:/Users/RobbePanhuysen/.rustup/toolchains/nightly-x86_64-pc-windows-gnu/bin/cargo.exe: Permission denied
+$ powershell ... [System.IO.File]::ReadAllBytes('...\bin\cargo.exe')
+read failed: Exception calling "ReadAllBytes" ... "Toegang tot het pad C:\Users\RobbePanhuysen\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\bin\cargo.exe is geweigerd."

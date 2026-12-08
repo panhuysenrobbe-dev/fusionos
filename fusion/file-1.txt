@@ -1,0 +1,26 @@
+--- a/FusionOS-main/Makefile
++++ b/FusionOS-main/Makefile
+@@ web: @@
+ web:
+ 	$(CARGO) build --manifest-path web/Cargo.toml --release --target wasm32-unknown-unknown --target-dir target
+ 	mkdir -p build/web
+ 	{ \
+ 		printf '%s\n' '<script>'; \
+-		printf '%s' 'const B64 = "'; base64 $(WEB_WASM); printf '%s' '";'; \
++		printf '%s' 'const B64 = "'; \
++		base64 $(WEB_WASM) | tr -d '[:space:]'; \
++		printf '%s\n' '";'; \
+ 		… rest of the page unchanged … \
+ 	} > build/web/index.html
+-	@grep -q 'const B64 = "' build/web/index.html
++	@grep -c 'const B64 = "' build/web/index.html | grep -qx 1 || { \
++		echo "make web: expected exactly one B64 constant in build/web/index.html"; \
++		exit 1; \
++	}
++	@sed -n 's/^.*const B64 = "\(.*\)";$$/\1/p' build/web/index.html > build/web/b64.got
++	@base64 $(WEB_WASM) | tr -d '[:space:]' > build/web/b64.want
++	@cmp -s build/web/b64.got build/web/b64.want || { \
++		echo "make web: B64 constant does not match $(WEB_WASM) (raw newline or bad split)"; \
++		exit 1; \
++	}
++	@rm -f build/web/b64.got build/web/b64.want

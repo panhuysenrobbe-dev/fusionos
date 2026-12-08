@@ -1,0 +1,4 @@
+$ ls -la "C:/Users/RobbePanhuysen/.rustup/toolchains/nightly-x86_64-pc-windows-gnu/bin/"
+-rwxrwxr-x 58769363 Dec 06 13:52 cargo.exe
+-rwxrwxr-x    44484 Dec 06 13:53 rustc.exe
+-rw-rw-r-- 346660666 Dec 06 13:54 rustc_driver-90b64ad0b69cd7dc.dll

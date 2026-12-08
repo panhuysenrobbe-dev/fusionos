@@ -1,0 +1,5 @@
+$ powershell -NoProfile -Command "& 'C:\Users\RobbePanhuysen\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\bin\cargo.exe' --version" 2>&1
+Program 'cargo.exe' failed to run: Toegang geweigerd
++ CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+EXITCODE=1

@@ -1,0 +1,7 @@
+$ ls -l cargo.exe
+-rwxrwxr-x 1 RobbePanhuysen RobbePanhuysen 281 Dec 06 16:08 cargo.exe
+
+$ which cargo; where cargo
+C:/Users/RobbePanhuysen/.cargo/bin/cargo.exe
+C:\Users\RobbePanhuysen\Conductor\makefile-cargo-and-export-j136\cargo.exe
+C:\Users\RobbePanhuysen\.cargo\bin\cargo.exe
