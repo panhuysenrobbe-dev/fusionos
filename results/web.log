@@ -1,0 +1,104 @@
+/home/runner/.cargo/bin/cargo build --manifest-path web/Cargo.toml --release --target wasm32-unknown-unknown --target-dir target
+    Updating crates.io index
+     Locking 5 packages to highest compatible versions
+ Downloading crates ...
+  Downloaded cfg-if v1.0.5
+  Downloaded dlmalloc v0.2.14
+  Downloaded libc v0.2.191
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded addr2line v0.27.1
+  Downloaded rustc-demangle v0.1.28
+  Downloaded getopts v0.2.24
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded gimli v0.34.0
+  Downloaded miniz_oxide v0.9.1
+  Downloaded object v0.39.1
+  Downloaded foldhash v0.2.0
+  Downloaded memchr v2.8.3
+  Downloaded adler2 v2.0.1
+  Downloaded cfg-if v1.0.4
+  Downloaded hashbrown v0.17.1
+   Compiling compiler_builtins v0.1.160 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling alloc v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling cfg-if v1.0.5
+   Compiling dlmalloc v0.2.14
+   Compiling fusionos-web v0.1.0 (/home/runner/work/fusionos/fusionos/FusionOS-main/web)
+warning: type alias `R` is never used
+  --> ../src/platform/../arch/riscv64/fb.rs:10:6
+   |
+10 | type R = (i32, i32, i32, i32);
+   |      ^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `argb` is never used
+  --> ../src/platform/../arch/riscv64/fb.rs:12:4
+   |
+12 | fn argb(token: Token) -> u32 {
+   |    ^^^^
+
+warning: function `mix` is never used
+  --> ../src/platform/../arch/riscv64/fb.rs:17:4
+   |
+17 | fn mix(bg: u32, fg: u32, a: i32) -> u32 {
+   |    ^^^
+
+warning: function `rrect` is never used
+  --> ../src/platform/../arch/riscv64/fb.rs:30:4
+   |
+30 | fn rrect(t: &mut SurfaceMut, (x, y, w, h): R, r: i32, color: u32, a0: i32, a1: i32) {
+   |    ^^^^^
+
+warning: function `text` is never used
+  --> ../src/platform/../arch/riscv64/fb.rs:61:4
+   |
+61 | fn text(t: &mut SurfaceMut, x: i32, y: i32, cell: i32, color: u32, s: &str) {
+   |    ^^^^
+
+warning: function `ctext` is never used
+  --> ../src/platform/../arch/riscv64/fb.rs:90:4
+   |
+90 | fn ctext(t: &mut SurfaceMut, w: i32, y: i32, cell: i32, color: u32, s: &str) {
+   |    ^^^^^
+
+warning: function `sq` is never used
+  --> ../src/platform/../arch/riscv64/fb.rs:95:4
+   |
+95 | fn sq(t: &mut SurfaceMut, x: i32, y: i32, v: i32, (a, b, w, h): R, r: i32, color: u32) {
+   |    ^^
+
+warning: function `ln` is never used
+   --> ../src/platform/../arch/riscv64/fb.rs:100:4
+    |
+100 | fn ln(t: &mut SurfaceMut, x: i32, y: i32, v: i32, (a, b): (i32, i32), (c, d): (i32, i32), th: i32, color: u32) {
+    |    ^^
+
+warning: function `icon` is never used
+   --> ../src/platform/../arch/riscv64/fb.rs:110:4
+    |
+110 | fn icon(t: &mut SurfaceMut, i: usize, x: i32, y: i32, s: i32) {
+    |    ^^^^
+
+warning: function `glass` is never used
+   --> ../src/platform/../arch/riscv64/fb.rs:156:4
+    |
+156 | fn glass(t: &mut SurfaceMut, (x, y, w, h): R, r: i32) {
+    |    ^^^^^
+
+warning: function `card` is never used
+   --> ../src/platform/../arch/riscv64/fb.rs:168:4
+    |
+168 | fn card(t: &mut SurfaceMut, (x, y, w, h): R, r: i32, k: i32) {
+    |    ^^^^
+
+warning: function `draw_home` is never used
+   --> ../src/platform/../arch/riscv64/fb.rs:173:8
+    |
+173 | pub fn draw_home(base: usize, w: usize, h: usize, stride: usize) {
+    |        ^^^^^^^^^
+
+warning: `fusionos-web` (lib) generated 12 warnings
+    Finished `release` profile [optimized] target(s) in 17.23s
+python3 tools/embed_wasm.py target/wasm32-unknown-unknown/release/fusionos_web.wasm build/web/index.html
