@@ -1,0 +1,239 @@
+# ATLAS1 deterministic 15 x 15 km urban fixture; all entities are Fixture.
+# 10 road segments x 4000 m, 6 junctions, 20 lanes, 200 POIs.
+ATLAS1|Region|region-urban-15km|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4|0|0|15000|0|15000|15000|0|15000
+ATLAS1|RoadSegment|road-000|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|0|2000|4000|2000|4000|2
+ATLAS1|Lane|lane-000|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|0|2000|4000|2000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-001|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|0.65|1|RIGHT|true|2|0|2000|4000|2000|3.5|2|CAR|BUS
+ATLAS1|RoadSegment|road-001|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|0|4000|4000|4000|4000|2
+ATLAS1|Lane|lane-002|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|0|4000|4000|4000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-003|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1|RIGHT|true|2|0|4000|4000|4000|3.5|2|CAR|BUS
+ATLAS1|RoadSegment|road-002|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|0|6000|4000|6000|4000|2
+ATLAS1|Lane|lane-004|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|0|6000|4000|6000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-005|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1|RIGHT|true|2|0|6000|4000|6000|3.5|2|CAR|BUS
+ATLAS1|RoadSegment|road-003|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|0|8000|4000|8000|4000|2
+ATLAS1|Lane|lane-006|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|0|8000|4000|8000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-007|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1|RIGHT|true|2|0|8000|4000|8000|3.5|2|CAR|BUS
+ATLAS1|RoadSegment|road-004|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|0|10000|4000|10000|4000|2
+ATLAS1|Lane|lane-008|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|0|10000|4000|10000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-009|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1|RIGHT|true|2|0|10000|4000|10000|3.5|2|CAR|BUS
+ATLAS1|RoadSegment|road-005|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|6000|0|6000|4000|4000|2
+ATLAS1|Lane|lane-010|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|6000|0|6000|4000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-011|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1|RIGHT|true|2|6000|0|6000|4000|3.5|2|CAR|BUS
+ATLAS1|RoadSegment|road-006|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|7000|0|7000|4000|4000|2
+ATLAS1|Lane|lane-012|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|7000|0|7000|4000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-013|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1|RIGHT|true|2|7000|0|7000|4000|3.5|2|CAR|BUS
+ATLAS1|RoadSegment|road-007|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|8000|0|8000|4000|4000|2
+ATLAS1|Lane|lane-014|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|8000|0|8000|4000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-015|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1|RIGHT|true|2|8000|0|8000|4000|3.5|2|CAR|BUS
+ATLAS1|RoadSegment|road-008|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|9000|0|9000|4000|4000|2
+ATLAS1|Lane|lane-016|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|9000|0|9000|4000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-017|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1|RIGHT|true|2|9000|0|9000|4000|3.5|2|CAR|BUS
+ATLAS1|RoadSegment|road-009|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2|10000|0|10000|4000|4000|2
+ATLAS1|Lane|lane-018|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|0|FWD|true|2|10000|0|10000|4000|3.5|2|CAR|BUS
+ATLAS1|Lane|lane-019|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1|RIGHT|true|2|10000|0|10000|4000|3.5|2|CAR|BUS
+ATLAS1|Junction|junction-000|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2000|2000|2|road-000|road-001|TRAFFIC_SIGNALS
+ATLAS1|Junction|junction-001|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|4000|2|road-001|road-002|TRAFFIC_SIGNALS
+ATLAS1|Junction|junction-002|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6000|0|2|road-002|road-003|TRAFFIC_SIGNALS
+ATLAS1|Junction|junction-003|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7000|4000|2|road-003|road-004|TRAFFIC_SIGNALS
+ATLAS1|Junction|junction-004|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9000|2000|2|road-004|road-005|TRAFFIC_SIGNALS
+ATLAS1|Junction|junction-005|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10000|4000|2|road-005|road-006|TRAFFIC_SIGNALS
+ATLAS1|PlaceOfInterest|poi-000|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|500|POI 000|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-001|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|500|POI 001|RETAIL
+ATLAS1|PlaceOfInterest|poi-002|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|500|POI 002|FOOD
+ATLAS1|PlaceOfInterest|poi-003|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|500|POI 003|CIVIC
+ATLAS1|PlaceOfInterest|poi-004|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|500|POI 004|HEALTH
+ATLAS1|PlaceOfInterest|poi-005|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|500|POI 005|EDUCATION
+ATLAS1|PlaceOfInterest|poi-006|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|500|POI 006|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-007|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|500|POI 007|PARKING
+ATLAS1|PlaceOfInterest|poi-008|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|500|POI 008|FUEL
+ATLAS1|PlaceOfInterest|poi-009|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|500|POI 009|RECREATION
+ATLAS1|PlaceOfInterest|poi-010|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|500|POI 010|OTHER
+ATLAS1|PlaceOfInterest|poi-011|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|500|POI 011|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-012|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|500|POI 012|RETAIL
+ATLAS1|PlaceOfInterest|poi-013|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|500|POI 013|FOOD
+ATLAS1|PlaceOfInterest|poi-014|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|500|POI 014|CIVIC
+ATLAS1|PlaceOfInterest|poi-015|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|500|POI 015|HEALTH
+ATLAS1|PlaceOfInterest|poi-016|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|500|POI 016|EDUCATION
+ATLAS1|PlaceOfInterest|poi-017|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|500|POI 017|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-018|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|500|POI 018|PARKING
+ATLAS1|PlaceOfInterest|poi-019|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|500|POI 019|FUEL
+ATLAS1|PlaceOfInterest|poi-020|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|1800|POI 020|RECREATION
+ATLAS1|PlaceOfInterest|poi-021|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|1800|POI 021|OTHER
+ATLAS1|PlaceOfInterest|poi-022|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|1800|POI 022|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-023|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|1800|POI 023|RETAIL
+ATLAS1|PlaceOfInterest|poi-024|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|1800|POI 024|FOOD
+ATLAS1|PlaceOfInterest|poi-025|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|1800|POI 025|CIVIC
+ATLAS1|PlaceOfInterest|poi-026|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|1800|POI 026|HEALTH
+ATLAS1|PlaceOfInterest|poi-027|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|1800|POI 027|EDUCATION
+ATLAS1|PlaceOfInterest|poi-028|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|1800|POI 028|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-029|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|1800|POI 029|PARKING
+ATLAS1|PlaceOfInterest|poi-030|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|1800|POI 030|FUEL
+ATLAS1|PlaceOfInterest|poi-031|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|1800|POI 031|RECREATION
+ATLAS1|PlaceOfInterest|poi-032|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|1800|POI 032|OTHER
+ATLAS1|PlaceOfInterest|poi-033|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|1800|POI 033|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-034|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|1800|POI 034|RETAIL
+ATLAS1|PlaceOfInterest|poi-035|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|1800|POI 035|FOOD
+ATLAS1|PlaceOfInterest|poi-036|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|1800|POI 036|CIVIC
+ATLAS1|PlaceOfInterest|poi-037|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|1800|POI 037|HEALTH
+ATLAS1|PlaceOfInterest|poi-038|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|1800|POI 038|EDUCATION
+ATLAS1|PlaceOfInterest|poi-039|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|1800|POI 039|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-040|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|3100|POI 040|PARKING
+ATLAS1|PlaceOfInterest|poi-041|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|3100|POI 041|FUEL
+ATLAS1|PlaceOfInterest|poi-042|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|3100|POI 042|RECREATION
+ATLAS1|PlaceOfInterest|poi-043|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|3100|POI 043|OTHER
+ATLAS1|PlaceOfInterest|poi-044|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|3100|POI 044|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-045|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|3100|POI 045|RETAIL
+ATLAS1|PlaceOfInterest|poi-046|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|3100|POI 046|FOOD
+ATLAS1|PlaceOfInterest|poi-047|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|3100|POI 047|CIVIC
+ATLAS1|PlaceOfInterest|poi-048|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|3100|POI 048|HEALTH
+ATLAS1|PlaceOfInterest|poi-049|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|3100|POI 049|EDUCATION
+ATLAS1|PlaceOfInterest|poi-050|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|3100|POI 050|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-051|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|3100|POI 051|PARKING
+ATLAS1|PlaceOfInterest|poi-052|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|3100|POI 052|FUEL
+ATLAS1|PlaceOfInterest|poi-053|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|3100|POI 053|RECREATION
+ATLAS1|PlaceOfInterest|poi-054|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|3100|POI 054|OTHER
+ATLAS1|PlaceOfInterest|poi-055|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|3100|POI 055|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-056|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|3100|POI 056|RETAIL
+ATLAS1|PlaceOfInterest|poi-057|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|3100|POI 057|FOOD
+ATLAS1|PlaceOfInterest|poi-058|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|3100|POI 058|CIVIC
+ATLAS1|PlaceOfInterest|poi-059|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|3100|POI 059|HEALTH
+ATLAS1|PlaceOfInterest|poi-060|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|4400|POI 060|EDUCATION
+ATLAS1|PlaceOfInterest|poi-061|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|4400|POI 061|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-062|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|4400|POI 062|PARKING
+ATLAS1|PlaceOfInterest|poi-063|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|4400|POI 063|FUEL
+ATLAS1|PlaceOfInterest|poi-064|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|4400|POI 064|RECREATION
+ATLAS1|PlaceOfInterest|poi-065|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|4400|POI 065|OTHER
+ATLAS1|PlaceOfInterest|poi-066|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|4400|POI 066|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-067|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|4400|POI 067|RETAIL
+ATLAS1|PlaceOfInterest|poi-068|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|4400|POI 068|FOOD
+ATLAS1|PlaceOfInterest|poi-069|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|4400|POI 069|CIVIC
+ATLAS1|PlaceOfInterest|poi-070|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|4400|POI 070|HEALTH
+ATLAS1|PlaceOfInterest|poi-071|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|4400|POI 071|EDUCATION
+ATLAS1|PlaceOfInterest|poi-072|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|4400|POI 072|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-073|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|4400|POI 073|PARKING
+ATLAS1|PlaceOfInterest|poi-074|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|4400|POI 074|FUEL
+ATLAS1|PlaceOfInterest|poi-075|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|4400|POI 075|RECREATION
+ATLAS1|PlaceOfInterest|poi-076|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|4400|POI 076|OTHER
+ATLAS1|PlaceOfInterest|poi-077|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|4400|POI 077|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-078|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|4400|POI 078|RETAIL
+ATLAS1|PlaceOfInterest|poi-079|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|4400|POI 079|FOOD
+ATLAS1|PlaceOfInterest|poi-080|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|5700|POI 080|CIVIC
+ATLAS1|PlaceOfInterest|poi-081|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|5700|POI 081|HEALTH
+ATLAS1|PlaceOfInterest|poi-082|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|5700|POI 082|EDUCATION
+ATLAS1|PlaceOfInterest|poi-083|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|5700|POI 083|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-084|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|5700|POI 084|PARKING
+ATLAS1|PlaceOfInterest|poi-085|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|5700|POI 085|FUEL
+ATLAS1|PlaceOfInterest|poi-086|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|5700|POI 086|RECREATION
+ATLAS1|PlaceOfInterest|poi-087|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|5700|POI 087|OTHER
+ATLAS1|PlaceOfInterest|poi-088|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|5700|POI 088|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-089|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|5700|POI 089|RETAIL
+ATLAS1|PlaceOfInterest|poi-090|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|5700|POI 090|FOOD
+ATLAS1|PlaceOfInterest|poi-091|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|5700|POI 091|CIVIC
+ATLAS1|PlaceOfInterest|poi-092|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|5700|POI 092|HEALTH
+ATLAS1|PlaceOfInterest|poi-093|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|5700|POI 093|EDUCATION
+ATLAS1|PlaceOfInterest|poi-094|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|5700|POI 094|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-095|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|5700|POI 095|PARKING
+ATLAS1|PlaceOfInterest|poi-096|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|5700|POI 096|FUEL
+ATLAS1|PlaceOfInterest|poi-097|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|5700|POI 097|RECREATION
+ATLAS1|PlaceOfInterest|poi-098|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|5700|POI 098|OTHER
+ATLAS1|PlaceOfInterest|poi-099|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|5700|POI 099|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-100|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|7000|POI 100|RETAIL
+ATLAS1|PlaceOfInterest|poi-101|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|7000|POI 101|FOOD
+ATLAS1|PlaceOfInterest|poi-102|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|7000|POI 102|CIVIC
+ATLAS1|PlaceOfInterest|poi-103|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|7000|POI 103|HEALTH
+ATLAS1|PlaceOfInterest|poi-104|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|7000|POI 104|EDUCATION
+ATLAS1|PlaceOfInterest|poi-105|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|7000|POI 105|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-106|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|7000|POI 106|PARKING
+ATLAS1|PlaceOfInterest|poi-107|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|7000|POI 107|FUEL
+ATLAS1|PlaceOfInterest|poi-108|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|7000|POI 108|RECREATION
+ATLAS1|PlaceOfInterest|poi-109|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|7000|POI 109|OTHER
+ATLAS1|PlaceOfInterest|poi-110|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|7000|POI 110|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-111|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|7000|POI 111|RETAIL
+ATLAS1|PlaceOfInterest|poi-112|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|7000|POI 112|FOOD
+ATLAS1|PlaceOfInterest|poi-113|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|7000|POI 113|CIVIC
+ATLAS1|PlaceOfInterest|poi-114|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|7000|POI 114|HEALTH
+ATLAS1|PlaceOfInterest|poi-115|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|7000|POI 115|EDUCATION
+ATLAS1|PlaceOfInterest|poi-116|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|7000|POI 116|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-117|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|7000|POI 117|PARKING
+ATLAS1|PlaceOfInterest|poi-118|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|7000|POI 118|FUEL
+ATLAS1|PlaceOfInterest|poi-119|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|7000|POI 119|RECREATION
+ATLAS1|PlaceOfInterest|poi-120|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|8300|POI 120|OTHER
+ATLAS1|PlaceOfInterest|poi-121|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|8300|POI 121|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-122|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|8300|POI 122|RETAIL
+ATLAS1|PlaceOfInterest|poi-123|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|8300|POI 123|FOOD
+ATLAS1|PlaceOfInterest|poi-124|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|8300|POI 124|CIVIC
+ATLAS1|PlaceOfInterest|poi-125|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|8300|POI 125|HEALTH
+ATLAS1|PlaceOfInterest|poi-126|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|8300|POI 126|EDUCATION
+ATLAS1|PlaceOfInterest|poi-127|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|8300|POI 127|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-128|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|8300|POI 128|PARKING
+ATLAS1|PlaceOfInterest|poi-129|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|8300|POI 129|FUEL
+ATLAS1|PlaceOfInterest|poi-130|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|8300|POI 130|RECREATION
+ATLAS1|PlaceOfInterest|poi-131|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|8300|POI 131|OTHER
+ATLAS1|PlaceOfInterest|poi-132|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|8300|POI 132|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-133|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|8300|POI 133|RETAIL
+ATLAS1|PlaceOfInterest|poi-134|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|8300|POI 134|FOOD
+ATLAS1|PlaceOfInterest|poi-135|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|8300|POI 135|CIVIC
+ATLAS1|PlaceOfInterest|poi-136|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|8300|POI 136|HEALTH
+ATLAS1|PlaceOfInterest|poi-137|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|8300|POI 137|EDUCATION
+ATLAS1|PlaceOfInterest|poi-138|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|8300|POI 138|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-139|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|8300|POI 139|PARKING
+ATLAS1|PlaceOfInterest|poi-140|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|9600|POI 140|FUEL
+ATLAS1|PlaceOfInterest|poi-141|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|9600|POI 141|RECREATION
+ATLAS1|PlaceOfInterest|poi-142|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|9600|POI 142|OTHER
+ATLAS1|PlaceOfInterest|poi-143|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|9600|POI 143|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-144|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|9600|POI 144|RETAIL
+ATLAS1|PlaceOfInterest|poi-145|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|9600|POI 145|FOOD
+ATLAS1|PlaceOfInterest|poi-146|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|9600|POI 146|CIVIC
+ATLAS1|PlaceOfInterest|poi-147|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|9600|POI 147|HEALTH
+ATLAS1|PlaceOfInterest|poi-148|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|9600|POI 148|EDUCATION
+ATLAS1|PlaceOfInterest|poi-149|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|9600|POI 149|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-150|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|9600|POI 150|PARKING
+ATLAS1|PlaceOfInterest|poi-151|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|9600|POI 151|FUEL
+ATLAS1|PlaceOfInterest|poi-152|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|9600|POI 152|RECREATION
+ATLAS1|PlaceOfInterest|poi-153|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|9600|POI 153|OTHER
+ATLAS1|PlaceOfInterest|poi-154|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|9600|POI 154|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-155|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|9600|POI 155|RETAIL
+ATLAS1|PlaceOfInterest|poi-156|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|9600|POI 156|FOOD
+ATLAS1|PlaceOfInterest|poi-157|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|9600|POI 157|CIVIC
+ATLAS1|PlaceOfInterest|poi-158|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|9600|POI 158|HEALTH
+ATLAS1|PlaceOfInterest|poi-159|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|9600|POI 159|EDUCATION
+ATLAS1|PlaceOfInterest|poi-160|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|10900|POI 160|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-161|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|10900|POI 161|PARKING
+ATLAS1|PlaceOfInterest|poi-162|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|10900|POI 162|FUEL
+ATLAS1|PlaceOfInterest|poi-163|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|10900|POI 163|RECREATION
+ATLAS1|PlaceOfInterest|poi-164|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|10900|POI 164|OTHER
+ATLAS1|PlaceOfInterest|poi-165|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|10900|POI 165|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-166|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|10900|POI 166|RETAIL
+ATLAS1|PlaceOfInterest|poi-167|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|10900|POI 167|FOOD
+ATLAS1|PlaceOfInterest|poi-168|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|10900|POI 168|CIVIC
+ATLAS1|PlaceOfInterest|poi-169|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|10900|POI 169|HEALTH
+ATLAS1|PlaceOfInterest|poi-170|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|10900|POI 170|EDUCATION
+ATLAS1|PlaceOfInterest|poi-171|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|10900|POI 171|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-172|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|10900|POI 172|PARKING
+ATLAS1|PlaceOfInterest|poi-173|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|10900|POI 173|FUEL
+ATLAS1|PlaceOfInterest|poi-174|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|10900|POI 174|RECREATION
+ATLAS1|PlaceOfInterest|poi-175|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|10900|POI 175|OTHER
+ATLAS1|PlaceOfInterest|poi-176|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|10900|POI 176|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-177|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|10900|POI 177|RETAIL
+ATLAS1|PlaceOfInterest|poi-178|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|10900|POI 178|FOOD
+ATLAS1|PlaceOfInterest|poi-179|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|10900|POI 179|CIVIC
+ATLAS1|PlaceOfInterest|poi-180|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|500|12200|POI 180|HEALTH
+ATLAS1|PlaceOfInterest|poi-181|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1200|12200|POI 181|EDUCATION
+ATLAS1|PlaceOfInterest|poi-182|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|1900|12200|POI 182|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-183|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|2600|12200|POI 183|PARKING
+ATLAS1|PlaceOfInterest|poi-184|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|3300|12200|POI 184|FUEL
+ATLAS1|PlaceOfInterest|poi-185|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4000|12200|POI 185|RECREATION
+ATLAS1|PlaceOfInterest|poi-186|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|4700|12200|POI 186|OTHER
+ATLAS1|PlaceOfInterest|poi-187|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|5400|12200|POI 187|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-188|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6100|12200|POI 188|RETAIL
+ATLAS1|PlaceOfInterest|poi-189|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|6800|12200|POI 189|FOOD
+ATLAS1|PlaceOfInterest|poi-190|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|7500|12200|POI 190|CIVIC
+ATLAS1|PlaceOfInterest|poi-191|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8200|12200|POI 191|HEALTH
+ATLAS1|PlaceOfInterest|poi-192|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|8900|12200|POI 192|EDUCATION
+ATLAS1|PlaceOfInterest|poi-193|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|9600|12200|POI 193|TRANSPORT
+ATLAS1|PlaceOfInterest|poi-194|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|10300|12200|POI 194|PARKING
+ATLAS1|PlaceOfInterest|poi-195|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11000|12200|POI 195|FUEL
+ATLAS1|PlaceOfInterest|poi-196|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|11700|12200|POI 196|RECREATION
+ATLAS1|PlaceOfInterest|poi-197|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|12400|12200|POI 197|OTHER
+ATLAS1|PlaceOfInterest|poi-198|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13100|12200|POI 198|RESIDENTIAL
+ATLAS1|PlaceOfInterest|poi-199|Fixture|fusionOS ATLAS deterministic urban 15km fixture|0|1|13800|12200|POI 199|RETAIL

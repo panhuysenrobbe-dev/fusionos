@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent.wire.v1",
+  "title": "fusionOS Agent/HQ mock wire protocol v1",
+  "description": "Server-side mock protocol only. No on-device inference, GGUF payload, local model runtime, or physical-device claim is represented by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model",
+    "task_id",
+    "payload",
+    "memory"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "agent.wire.v1"
+    },
+    "model": {
+      "const": "deepseek-flash"
+    },
+    "task_id": {
+      "$ref": "#/$defs/taskId"
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/structuredIntentPayload"
+        },
+        {
+          "$ref": "#/$defs/screenVisionPayload"
+        }
+      ]
+    },
+    "memory": {
+      "$ref": "#/$defs/memoryLayers"
+    },
+    "available_tools": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/toolSpec"
+      }
+    }
+  },
+  "$defs": {
+    "taskId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "structuredIntentPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "byte_count",
+        "intent"
+      ],
+      "properties": {
+        "type": {
+          "const": "structured-intent"
+        },
+        "byte_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "intent": {
+          "type": "string"
+        }
+      }
+    },
+    "screenVisionPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "byte_count",
+        "scene"
+      ],
+      "properties": {
+        "type": {
+          "const": "screen-vision"
+        },
+        "byte_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scene": {
+          "type": "object",
+          "description": "Mocked scene graph only; never an image or OCR claim."
+        }
+      }
+    },
+    "memoryLayer": {
+      "description": "A disabled layer is null, never an empty array.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "memoryLayers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "facts",
+        "content",
+        "intent",
+        "working",
+        "procedural"
+      ],
+      "properties": {
+        "facts": {
+          "$ref": "#/$defs/memoryLayer"
+        },
+        "content": {
+          "$ref": "#/$defs/memoryLayer"
+        },
+        "intent": {
+          "$ref": "#/$defs/memoryLayer"
+        },
+        "working": {
+          "$ref": "#/$defs/memoryLayer"
+        },
+        "procedural": {
+          "$ref": "#/$defs/memoryLayer"
+        }
+      }
+    },
+    "toolSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "description",
+        "args_schema",
+        "side_effects"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "args_schema": {
+          "type": "object"
+        },
+        "side_effects": {
+          "type": "string",
+          "enum": [
+            "None",
+            "Local",
+            "External"
+          ]
+        }
+      }
+    },
+    "planStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "open_app",
+            "read_clipboard",
+            "write_clipboard",
+            "send_intent",
+            "query_memory",
+            "respond",
+            "screen_tap",
+            "screen_swipe",
+            "screen_key",
+            "navigate_to"
+          ],
+          "description": "Closed set. Any unknown kind is a hard validation error."
+        },
+        "arguments": {
+          "type": "object"
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "model",
+        "task_id",
+        "plan"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "agent.wire.v1"
+        },
+        "model": {
+          "const": "deepseek-flash"
+        },
+        "task_id": {
+          "$ref": "#/$defs/taskId"
+        },
+        "plan": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/planStep"
+          }
+        }
+      }
+    }
+  }
+}
