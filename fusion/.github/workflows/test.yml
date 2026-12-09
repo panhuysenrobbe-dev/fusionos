@@ -1,0 +1,124 @@
+# fusionOS headless boot-test CI.
+#
+# The x86_64 job preserves the full VGA/framebuffer regression gates. The
+# separate arm64-boot job builds the minimal P1 binary, boots QEMU virt, and
+# requires the PL011 success marker plus a nonzero DTB handoff. Every push runs both.
+name: boot-tests
+
+on: [push, workflow_dispatch]
+
+jobs:
+  make-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify removed search provider is absent
+        run: |
+          # Brackets keep this case-insensitive guard from matching itself.
+          if grep -Rni --exclude-dir=.git 'eco[s]ia' .; then
+            echo "Removed search-provider reference found"
+            exit 1
+          fi
+
+      - name: Install toolchain + boot dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nasm grub-pc-bin grub-common xorriso mtools qemu-system-x86
+          qemu-system-x86_64 --version
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain nightly --profile minimal -c rust-src
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Verify retired model name is absent
+        run: |
+          # Brackets keep this guard from matching its own source line.
+          if grep -Rni --exclude-dir=.git --exclude-dir=target 'ink[l]ing' .; then
+            echo "Retired model reference found"
+            exit 1
+          fi
+
+      - name: make test (VGA text mode)
+        run: make test
+
+      - name: make test-fb (framebuffer mode)
+        run: make test-fb
+
+      - name: make test-phone (1080x2340 phone mode)
+        run: make test-phone
+
+      - name: make test-interactive (normal framebuffer + phone boot)
+        run: make test-interactive
+
+      # Publish downloads only after every x86_64 gate has passed. Requiring all
+      # five paths prevents a missing build output from becoming a partial artifact.
+      - name: Upload bootable ISO images
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fusionos-iso-images
+          path: |
+            fusionos.iso
+            fusionos-fb.iso
+            fusionos-phone.iso
+            fusionos-fb-interactive.iso
+            fusionos-phone-interactive.iso
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload serial log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: serial-test-log
+          path: serial*.log
+
+  arm64-boot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify removed search provider is absent
+        run: |
+          # Brackets keep this case-insensitive guard from matching itself.
+          if grep -Rni --exclude-dir=.git 'eco[s]ia' .; then
+            echo "Removed search-provider reference found"
+            exit 1
+          fi
+
+      - name: Install AArch64 toolchain + QEMU
+        run: |
+          # Hosted-runner package mirrors have occasionally stalled before any
+          # repository code ran. Bound each package operation and retry the
+          # complete install so infrastructure cannot hang the CI job forever.
+          for attempt in 1 2 3; do
+            if timeout 180s sudo apt-get update && \
+              timeout 300s sudo env DEBIAN_FRONTEND=noninteractive \
+                apt-get install -y binutils-aarch64-linux-gnu qemu-system-arm device-tree-compiler; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "AArch64 dependency installation failed after three attempts"
+              exit 1
+            fi
+            sleep 5
+          done
+          aarch64-linux-gnu-as --version
+          qemu-system-aarch64 --version
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain nightly --profile minimal -c rust-src
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: make test-arm (QEMU virt + PL011)
+        run: make test-arm
+
+      - name: make test-arm-fb (DTB simple-framebuffer + real pixels)
+        run: make test-arm-fb
+
+      - name: make test-sdm845-image (Android header-v1 structure only)
+        run: make test-sdm845-image
+
+      - name: Upload ARM64 UART log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm64-boot-log
+          path: arm64*.log
