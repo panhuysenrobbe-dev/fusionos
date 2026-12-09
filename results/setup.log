@@ -1,0 +1,166 @@
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1756 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+Get:15 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1310 kB]
+Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+Get:17 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1288 kB]
+Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [273 kB]
+Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [920 kB]
+Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [842 kB]
+Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+Fetched 14.4 MB in 1s (12.8 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+make is already the newest version (4.3-4.1build2).
+python3 is already the newest version (3.12.3-0ubuntu2.1).
+The following additional packages will be installed:
+  binutils-riscv64-unknown-elf fonts-font-awesome libjq1 libsystemc
+  libsystemc-dev sphinx-rtd-theme-common
+Suggested packages:
+  gtkwave
+The following NEW packages will be installed:
+  binutils-riscv64-unknown-elf build-essential fonts-font-awesome
+  gcc-riscv64-unknown-elf libsystemc libsystemc-dev sphinx-rtd-theme-common
+  verilator
+The following packages will be upgraded:
+  jq libjq1
+2 upgraded, 8 newly installed, 0 to remove and 89 not upgraded.
+Need to get 60.8 MB of archives.
+After this operation, 299 MB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 binutils-riscv64-unknown-elf amd64 2.42-1ubuntu1+6 [2997 kB]
+Get:3 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1 [4928 B]
+Get:4 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-font-awesome all 5.0.10+really4.7.0~dfsg-4.1 [516 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 gcc-riscv64-unknown-elf amd64 13.2.0-11ubuntu1+12 [48.4 MB]
+Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 jq amd64 1.7.1-3ubuntu0.24.04.3 [65.8 kB]
+Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libjq1 amd64 1.7.1-3ubuntu0.24.04.3 [143 kB]
+Get:8 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libsystemc amd64 2.3.4-3build1 [474 kB]
+Get:9 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 libsystemc-dev amd64 2.3.4-3build1 [241 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 sphinx-rtd-theme-common all 2.0.0+dfsg-1 [1012 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 verilator amd64 5.020-1 [6941 kB]
+Fetched 60.8 MB in 2s (25.7 MB/s)
+Selecting previously unselected package binutils-riscv64-unknown-elf.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 217194 files and directories currently installed.)
+Preparing to unpack .../0-binutils-riscv64-unknown-elf_2.42-1ubuntu1+6_amd64.deb ...
+Unpacking binutils-riscv64-unknown-elf (2.42-1ubuntu1+6) ...
+Selecting previously unselected package build-essential.
+Preparing to unpack .../1-build-essential_12.10ubuntu1_amd64.deb ...
+Unpacking build-essential (12.10ubuntu1) ...
+Selecting previously unselected package fonts-font-awesome.
+Preparing to unpack .../2-fonts-font-awesome_5.0.10+really4.7.0~dfsg-4.1_all.deb ...
+Unpacking fonts-font-awesome (5.0.10+really4.7.0~dfsg-4.1) ...
+Selecting previously unselected package gcc-riscv64-unknown-elf.
+Preparing to unpack .../3-gcc-riscv64-unknown-elf_13.2.0-11ubuntu1+12_amd64.deb ...
+Unpacking gcc-riscv64-unknown-elf (13.2.0-11ubuntu1+12) ...
+Preparing to unpack .../4-jq_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+Unpacking jq (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3ubuntu0.24.04.2) ...
+Preparing to unpack .../5-libjq1_1.7.1-3ubuntu0.24.04.3_amd64.deb ...
+Unpacking libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) over (1.7.1-3ubuntu0.24.04.2) ...
+Selecting previously unselected package libsystemc:amd64.
+Preparing to unpack .../6-libsystemc_2.3.4-3build1_amd64.deb ...
+Unpacking libsystemc:amd64 (2.3.4-3build1) ...
+Selecting previously unselected package libsystemc-dev:amd64.
+Preparing to unpack .../7-libsystemc-dev_2.3.4-3build1_amd64.deb ...
+Unpacking libsystemc-dev:amd64 (2.3.4-3build1) ...
+Selecting previously unselected package sphinx-rtd-theme-common.
+Preparing to unpack .../8-sphinx-rtd-theme-common_2.0.0+dfsg-1_all.deb ...
+Unpacking sphinx-rtd-theme-common (2.0.0+dfsg-1) ...
+Selecting previously unselected package verilator.
+Preparing to unpack .../9-verilator_5.020-1_amd64.deb ...
+Unpacking verilator (5.020-1) ...
+Setting up binutils-riscv64-unknown-elf (2.42-1ubuntu1+6) ...
+Setting up libjq1:amd64 (1.7.1-3ubuntu0.24.04.3) ...
+Setting up libsystemc:amd64 (2.3.4-3build1) ...
+Setting up libsystemc-dev:amd64 (2.3.4-3build1) ...
+Setting up jq (1.7.1-3ubuntu0.24.04.3) ...
+Setting up gcc-riscv64-unknown-elf (13.2.0-11ubuntu1+12) ...
+Setting up build-essential (12.10ubuntu1) ...
+Setting up fonts-font-awesome (5.0.10+really4.7.0~dfsg-4.1) ...
+Setting up sphinx-rtd-theme-common (2.0.0+dfsg-1) ...
+Setting up verilator (5.020-1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+info: downloading installer
+warn: it looks like you have an existing rustup settings file at:
+warn: /home/runner/.rustup/settings.toml
+info: profile set to minimal
+info: default host tuple is x86_64-unknown-linux-gnu
+info: syncing channel updates for nightly-x86_64-unknown-linux-gnu
+info: latest update on 2026-12-09 for version 1.102.0-nightly (3839a756d 2026-12-08)
+info: downloading 3 components
+info: default toolchain set to nightly-x86_64-unknown-linux-gnu
+
+  nightly-x86_64-unknown-linux-gnu installed - rustc 1.102.0-nightly (3839a756d 2026-12-08)
+
+
+Rust is installed now. Great!
+
+To get started you may need to restart your current shell.
+This would reload your PATH environment variable to include
+Cargo's bin directory ($HOME/.cargo/bin).
+
+To configure your current shell, you need to source the
+corresponding env file under $HOME/.cargo.
+
+Consider running the right command for your shell (note the leading DOT):
+. "$HOME/.cargo/env"     # For sh/ash/dash/pdksh/bash
+. "$HOME/.cargo/env.ps1" # For pwsh
+cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+CC_x86_64-unknown-linux-gnu = None
+cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+CC_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=HOST_CC
+HOST_CC = None
+cargo:rerun-if-env-changed=CC
+CC = None
+cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+cargo:rerun-if-env-changed=CPATH
+cargo:rerun-if-env-changed=C_INCLUDE_PATH
+cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=COMPILER_PATH
+cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+CRATE_CC_NO_DEFAULTS = None
+cargo:rerun-if-env-changed=CFLAGS
+CFLAGS = None
+cargo:rerun-if-env-changed=HOST_CFLAGS
+HOST_CFLAGS = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+CFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+CFLAGS_x86_64-unknown-linux-gnu = None
+info: downloading 2 components
+info: downloading 2 components
