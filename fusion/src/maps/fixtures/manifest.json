@@ -1,0 +1,25 @@
+{
+  "schema_version": "atlas.fixtures.v1",
+  "fixtures": [
+    {
+      "path": "maps/fixtures/contract.json",
+      "provenance": {
+        "kind": "Fixture",
+        "source": "fusionOS ATLAS Commit 0 deterministic contract fixture",
+        "updated_at": 0,
+        "confidence": 1.0
+      },
+      "description": "Minimal empty-entity fixture used to validate the ATLAS provenance and manifest contract."
+    },
+    {
+      "path": "maps/fixtures/urban_15km.atlas",
+      "provenance": {
+        "kind": "Fixture",
+        "source": "fusionOS ATLAS deterministic urban 15km fixture",
+        "updated_at": 0,
+        "confidence": 1.0
+      },
+      "description": "One 15 by 15 km urban area with 40 km of road segments, 6 junctions, 20 lanes, and 200 POIs."
+    }
+  ]
+}
