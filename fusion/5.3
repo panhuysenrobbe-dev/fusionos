@@ -1,0 +1,2 @@
+make -C FusionOS-main rv64-sim 2>&1 | Tee-Object -Encoding ascii proof\rv64-sim.log
+Select-String -Path proof\rv64-sim.log -Pattern 'proof: display','BOOT OK','panic','POWEROFF','TIMING','FBDUMP '
