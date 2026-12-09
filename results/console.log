@@ -1,0 +1,9 @@
+FusionOS booting on Fusion F3 (rv64)
+RAM: 512 MB
+display: 1080x2340 stride 4320 at 0x40000000
+home screen drawn
+BOOT OK
+CACHE hart=0 ihit=33076946 imiss=199 dhit=1666452 dmiss=192374 dwb=453 dpf=266 dpfhit=17 dlocal=10989
+STAT hart=0 cycles=33080130 instret=55290414 branches=18277650 mispredicts=26313 mem_stall=0 muldiv_stall=0 loaduse=0 irqs=0
+PMUSTAT hart=0 clock_edges=33080130 run=33080130 wfi=0 gated=0 wfi_busy=0
+
