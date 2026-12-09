@@ -1,0 +1,168 @@
+tools/fix_back_home.ps1
+$ErrorActionPreference = 'Stop'
+Set-Location (Split-Path -Parent $PSScriptRoot)
+
+git fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'git fetch origin main failed' }
+git rebase origin/main
+if ($LASTEXITCODE -ne 0) { throw 'git rebase origin/main failed' }
+
+$path = 'src/platform/shell.rs'
+$text = [System.IO.File]::ReadAllText($path)
+$nl = if ($text.Contains("`r`n")) { "`r`n" } else { "`n" }
+
+$edits = @(
+    @{
+        Label = 'early swipe-up return to Home'
+        Old = @'
+        if self.locked {
+            self.lock_event(ev);
+            return;
+        }
+
+        // The dock remains a launcher even when another state would normally
+'@
+        New = @'
+        if self.locked {
+            self.lock_event(ev);
+            return;
+        }
+        if let Event::Swipe { dir: Dir::Up, .. } = ev {
+            if self.app.is_some()
+                || self.overlay != Overlay::None
+                || self.sheet != Sheet::None
+                || osk_is_open()
+                || self.drag.is_some()
+                || self.pressed.is_some()
+                || self.typing
+                || self.reply
+                || self.key_focus
+            {
+                self.go_home();
+                return;
+            }
+        }
+
+        // The dock remains a launcher even when another state would normally
+'@
+    }
+    @{
+        Label = 'unreachable swipe-up arm'
+        Old = @'
+            Event::Swipe { dir: Dir::Up, .. } if self.app.is_some() => self.go_home(),
+            _ if self.app.is_some() => self.app_event(ev, now),
+'@
+        New = @'
+            _ if self.app.is_some() => self.app_event(ev, now),
+'@
+    }
+    @{
+        Label = 'event pump ordering'
+        Old = @'
+            if self.locked || !osk_event(ev) {
+                self.event(ev, now);
+            }
+            self.apply_osk_keys();
+'@
+        New = @'
+            let home = ev == Event::KeyDown(KEY_ESCAPE)
+                || matches!(ev, Event::Swipe { dir: Dir::Up, .. });
+            if home || self.locked || !osk_event(ev) {
+                self.event(ev, now);
+            }
+            self.apply_osk_keys();
+'@
+    }
+    @{
+        Label = 'osk_clear_pending helper'
+        Old = @'
+/// Oldest pending key for any field. External app wiring can use this, or the
+/// non-destructive-to-other-fields `osk_take_key_for` variant below.
+pub fn osk_take_key() -> Option<(OskField, OskKey)> {
+'@
+        New = @'
+/// Drop every queued key; used when the surface that owned them is gone.
+fn osk_clear_pending() {
+    let mut osk = OSK.lock();
+    osk.pending = [None; OSK_QUEUE];
+    osk.head = 0;
+    osk.len = 0;
+}
+
+/// Oldest pending key for any field. External app wiring can use this, or the
+/// non-destructive-to-other-fields `osk_take_key_for` variant below.
+pub fn osk_take_key() -> Option<(OskField, OskKey)> {
+'@
+    }
+    @{
+        Label = 'idempotent go_home'
+        Old = @'
+    fn go_home(&mut self) {
+        osk_hide();
+        self.app = None;
+        self.zoom = Spring::default();
+        self.layer_dirty = false;
+        self.overlay = Overlay::None;
+        self.overlay_pos = 0;
+        self.overlay_open = false;
+        self.sheet = Sheet::None;
+        self.sheet_pos = 0;
+        self.sheet_open = false;
+        self.pull = Pull::None;
+        self.drag = None;
+        self.pressed = None;
+        self.typing = false;
+        self.reply = false;
+        self.key_focus = false;
+        self.home_damage = Some(self.full());
+        self.dirty = Some(self.full());
+    }
+'@
+        New = @'
+    fn go_home(&mut self) {
+        osk_hide();
+        osk_clear_pending();
+        self.app = None;
+        self.zoom = Spring::default();
+        self.layer_dirty = false;
+        self.overlay = Overlay::None;
+        self.overlay_pos = 0;
+        self.overlay_open = false;
+        self.sheet = Sheet::None;
+        self.sheet_pos = 0;
+        self.sheet_open = false;
+        self.pull = Pull::None;
+        self.drag = None;
+        self.pressed = None;
+        self.start = (0, 0);
+        self.typing = false;
+        self.reply = false;
+        self.key_focus = false;
+        self.key_input.clear();
+        self.home_damage = Some(self.full());
+        self.dirty = Some(self.full());
+    }
+'@
+    }
+)
+
+foreach ($edit in $edits) {
+    $old = ($edit.Old -replace "`r`n", "`n") -replace "`n", $nl
+    $new = ($edit.New -replace "`r`n", "`n") -replace "`n", $nl
+    $found = ([regex]::Matches($text, [regex]::Escape($old))).Count
+    if ($found -ne 1) {
+        throw "shell.rs pattern not found exactly once: $($edit.Label) (matches: $found)"
+    }
+    $text = $text.Replace($old, $new)
+}
+
+[System.IO.File]::WriteAllText($path, $text, [System.Text.UTF8Encoding]::new($false))
+
+git add -- $path
+if ($LASTEXITCODE -ne 0) { throw 'git add failed' }
+git commit -m 'Return to Home from every app on Escape and swipe-up'
+if ($LASTEXITCODE -ne 0) { throw 'git commit failed' }
+git push origin main
+if ($LASTEXITCODE -ne 0) { throw 'git push origin main failed' }
+
+git log -1 --stat
