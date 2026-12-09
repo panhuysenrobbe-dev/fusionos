@@ -1,0 +1,333 @@
+RUSTFLAGS="-C link-arg=-Tlinker-rv64.ld" /home/runner/.cargo/bin/cargo build --release --target riscv64gc-unknown-none-elf --target-dir target --bin fusionos-riscv64 --features riscv64-p1
+    Updating crates.io index
+     Locking 8 packages to highest compatible versions
+      Adding smoltcp v0.12.0 (available: v0.14.0)
+ Downloading crates ...
+  Downloaded hash32 v0.3.1
+  Downloaded managed v0.8.0
+  Downloaded byteorder v1.5.1
+  Downloaded heapless v0.8.0
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded bitflags v1.3.2
+  Downloaded smoltcp v0.12.0
+   Compiling compiler_builtins v0.1.160 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling heapless v0.8.0
+   Compiling smoltcp v0.12.0
+   Compiling alloc v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling byteorder v1.5.1
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v1.3.2
+   Compiling managed v0.8.0
+   Compiling fusionos v0.1.0 (/home/runner/work/fusionos/fusionos/FusionOS-main)
+error[E0425]: cannot find function `measure` in module `font`
+  --> src/arch/riscv64/../../platform/apps.rs:89:23
+   |
+89 |         used += font::measure(&s[i..i + 1], FONT_HEIGHT);
+   |                       ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+  --> src/arch/riscv64/../../platform/apps.rs:99:31
+   |
+99 |     let left = x + (w - font::measure(s, FONT_HEIGHT)) / 2;
+   |                               ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:100:11
+    |
+100 |     font::draw(t, s, left, y + (h - FONT_HEIGHT) / 2, FONT_HEIGHT, color);
+    |           ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:125:15
+    |
+125 |         font::draw(
+    |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:608:11
+    |
+608 |     font::draw(
+    |           ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:627:15
+    |
+627 |         font::draw(
+    |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:638:15
+    |
+638 |         font::draw(
+    |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:641:45
+    |
+641 |             area.0 + area.2 - 8 * c - font::measure(&status, 20),
+    |                                             ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:708:19
+    |
+708 |             font::draw(
+    |                   ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:729:15
+    |
+729 |         font::draw(
+    |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:745:15
+    |
+745 |         font::draw(
+    |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:748:43
+    |
+748 |             row.0 + row.2 - 6 * c - font::measure(status, size),
+    |                                           ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:947:15
+    |
+947 |         font::draw(
+    |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:988:31
+    |
+988 |                 used += font::measure(ch.encode_utf8(&mut buf), title_size);
+    |                               ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/apps.rs:994:19
+    |
+994 |             font::draw(
+    |                   ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+    --> src/arch/riscv64/../../platform/apps.rs:1012:31
+     |
+1012 |                 used += font::measure(ch.encode_utf8(&mut buf), preview_size);
+     |                               ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/apps.rs:1018:19
+     |
+1018 |             font::draw(
+     |                   ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/apps.rs:1060:15
+     |
+1060 |         font::draw(
+     |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+    --> src/arch/riscv64/../../platform/apps.rs:1327:33
+     |
+1327 |             let advance = font::measure(&self.shown[start - 1..start], FONT_HEIGHT);
+     |                                 ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/apps.rs:1334:15
+     |
+1334 |         font::draw(
+     |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/webapp.rs:147:28
+    |
+147 |             name_x + font::measure(target.name, 8 * k) + 8 * k,
+    |                            ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:578:11
+    |
+578 |     font::draw(t, s, x, y, 8 * cell, color);
+    |           ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:583:11
+    |
+583 |     font::draw(t, s, x + (w - font::measure(s, h)) / 2, y, h, color);
+    |           ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:583:37
+    |
+583 |     font::draw(t, s, x + (w - font::measure(s, h)) / 2, y, h, color);
+    |                                     ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:591:23
+    |
+591 |         used += font::measure(c.encode_utf8(&mut buf), size);
+    |                       ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:602:29
+    |
+602 |     while size > 1 && font::measure(s, size) > w {
+    |                             ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:605:31
+    |
+605 |     if size > 0 && w >= font::measure(s, size) {
+    |                               ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:606:15
+    |
+606 |         font::draw(t, s, x + (w - font::measure(s, size)) / 2, y + (h - size) / 2, size, color);
+    |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:606:41
+    |
+606 |         font::draw(t, s, x + (w - font::measure(s, size)) / 2, y + (h - size) / 2, size, color);
+    |                                         ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:613:11
+    |
+613 |     font::draw(t, s, r.0 + (r.2 - font::measure(s, size)) / 2, r.1 + (r.3 - size) / 2, size, color);
+    |           ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:613:41
+    |
+613 |     font::draw(t, s, r.0 + (r.2 - font::measure(s, size)) / 2, r.1 + (r.3 - size) / 2, size, color);
+    |                                         ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:638:15
+    |
+638 |         font::draw(t, line, r.0, r.1 + i as i32 * leading, size, color);
+    |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+   --> src/arch/riscv64/../../platform/shell.rs:882:15
+    |
+882 |         font::draw(t, entry.name, icon.0 + size + 14 * k, card.1 + 16 * k + (size - 18 * k) / 2,
+    |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:1396:29
+     |
+1396 |     let left = star + font::measure("*", size) + g.gap;
+     |                             ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:1398:36
+     |
+1398 |     let cursor = if typing { font::measure("_", size) } else { 0 };
+     |                                    ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:1418:29
+     |
+1418 |         let advance = font::measure(&label[i..i + ch.len_utf8()], size);
+     |                             ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:1426:11
+     |
+1426 |     font::draw(t, "*", star, top, size, 0xFFFF_B4A8);
+     |           ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:1427:11
+     |
+1427 |     font::draw(t, &label[start..], left, top, size, color);
+     |           ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:1429:15
+     |
+1429 |         font::draw(t, "_", left + width, top, size, color);
+     |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:1900:15
+     |
+1900 |         font::draw(
+     |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:1903:42
+     |
+1903 |             target.0 + (target.2 - font::measure(label, size)) / 2,
+     |                                          ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:2879:15
+     |
+2879 |         font::draw(&mut t, title, x, y, title_size, colour);
+     |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:2880:15
+     |
+2880 |         font::draw(&mut t, title, x + 1, y, title_size, colour);
+     |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:2882:15
+     |
+2882 |         font::draw(&mut t, body, x, r.1 + 48 * k, body_size, th.muted() | 0xFF00_0000);
+     |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `measure` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:2884:24
+     |
+2884 |         let sw = font::measure(stamp.as_str(), 12 * k);
+     |                        ^^^^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:2885:15
+     |
+2885 |         font::draw(&mut t, stamp.as_str(), r.0 + r.2 - 12 * k - sw, r.1 + 12 * k, 12 * k, th.muted() | 0xFF00_0000);
+     |               ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:2905:19
+     |
+2905 |             font::draw(t, name, tx, row.1 + 7 * k, 18 * k, th.text() | 0xFF00_0000);
+     |                   ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:2906:19
+     |
+2906 |             font::draw(t, name, tx + 1, row.1 + 7 * k, 18 * k, th.text() | 0xFF00_0000);
+     |                   ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:2908:19
+     |
+2908 |             font::draw(t, body, tx, row.1 + 34 * k, 13 * k, th.muted() | 0xFF00_0000);
+     |                   ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:2910:19
+     |
+2910 |             font::draw(t, stamp.as_str(), row.0 + row.2 - 58 * k, row.1 + 8 * k, 11 * k, th.muted() | 0xFF00_0000);
+     |                   ^^^^ not found in `font`
+
+error[E0425]: cannot find function `draw` in module `font`
+    --> src/arch/riscv64/../../platform/shell.rs:3189:19
+     |
+3189 |             font::draw(&mut t, shown, field.0 + 12 * k, field.1 + (field.3 - 16 * k) / 2, 16 * k, ink);
+     |                   ^^^^ not found in `font`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `fusionos` (bin "fusionos-riscv64") due to 51 previous errors
+make: *** [Makefile:101: kernel-rv64] Error 101
