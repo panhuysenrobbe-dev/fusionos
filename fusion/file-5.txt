@@ -1,0 +1,75 @@
+    return "\n".join(lines)
+
+
+def build():
+    for output in (ARCHIVE, GUIDE, TEMP_ARCHIVE):
+        if output.exists():
+            output.unlink()
+
+    make_bytes = read_bytes(ROOT / "Makefile")
+    make_hash = sha256(make_bytes)
+    make_text = make_bytes.decode("utf-8")
+    if re.search(r"(?i)\bB64\b|canvas", make_text):
+        raise PackageError("root Makefile contains a forbidden B64/canvas addition")
+
+    shell_path = ROOT / "src/platform/shell.rs"
+    if not shell_path.is_file():
+        raise PackageError("missing required file: src/platform/shell.rs")
+    validate_shell(shell_path.read_text(encoding="utf-8"))
+
+    files, references, excluded = collect_files()
+    chip_before = tree_digest(files)
+
+    with zipfile.ZipFile(TEMP_ARCHIVE, "w", zipfile.ZIP_DEFLATED, allowZip64=True) as archive:
+        for relative in sorted(files):
+            archive.write(ROOT / relative, relative)
+
+    validate_archive(TEMP_ARCHIVE, files)
+    chip_after = tree_digest(files)
+    if chip_before != chip_after:
+        raise PackageError("chip-tree bytes changed while packaging")
+    if read_bytes(ROOT / "Makefile") != make_bytes:
+        raise PackageError("root Makefile changed while packaging")
+
+    archive_bytes = read_bytes(TEMP_ARCHIVE)
+    archive_size = len(archive_bytes)
+    source_size = sum((ROOT / relative).stat().st_size for relative in files)
+    guide = guide_text(
+        files,
+        references,
+        archive_bytes,
+        archive_size,
+        make_hash,
+        chip_after,
+    )
+
+    TEMP_ARCHIVE.replace(ARCHIVE)
+    GUIDE.write_text(guide, encoding="utf-8", newline="\n")
+
+    print("created {}".format(ARCHIVE.name))
+    print("files: {}".format(len(files)))
+    print("source bytes: {}".format(source_size))
+    print("archive bytes: {}".format(archive_size))
+    print("sha256: {}".format(sha256(archive_bytes)))
+    print("resolved Makefile/workflow references: {}".format(len(references)))
+    print("excluded workspace paths: {}".format(len(excluded)))
+    print("chip-tree digest: {}".format(chip_after))
+    print("created {}".format(GUIDE.name))
+    return 0
+
+
+def main():
+    try:
+        return build()
+    except (PackageError, OSError, zipfile.BadZipFile) as error:
+        for output in (ARCHIVE, GUIDE, TEMP_ARCHIVE):
+            try:
+                output.unlink()
+            except FileNotFoundError:
+                pass
+        print("ERROR: {}".format(error), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

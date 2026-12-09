@@ -1,0 +1,15 @@
+$ grep -n "make " .github/workflows/test.yml
+40:      - name: make test (VGA text mode)
+41:        run: make test
+43:      - name: make test-fb (framebuffer mode)
+44:        run: make test-fb
+46:      - name: make test-phone (1080x2340 phone mode)
+47:        run: make test-phone
+49:      - name: make test-interactive (normal framebuffer + phone boot)
+50:        run: make test-interactive
+110:      - name: make test-arm (QEMU virt + PL011)
+111:        run: make test-arm
+113:      - name: make test-arm-fb (DTB simple-framebuffer + real pixels)
+114:        run: make test-arm-fb
+116:      - name: make test-sdm845-image (Android header-v1 structure only)
+117:        run: make test-sdm845-image
