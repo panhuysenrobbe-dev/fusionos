@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion F2 chip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an annotated die-shot report, like a teardown lab's floorplan analysis
+   IDEA the chip's own die photo: dark silicon, coloured functional blocks, a pad ring
+   PICTURE interactive floorplan drawn to true relative area; second view = exploded 3D stack of the flagship target
+   COLOUR silicon #0d1014 band, copper/gold/teal/violet/blue block colours, green only for PASS
+   TYPE Inter Tight 700 + Inter
+   LAYOUT laptop: title + figures across the top, die left 60% / block panel right; phone: title, die, panel stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d10);--ink:light-dark(#111418,#e8ecf0);--mute:light-dark(#5a6470,#9aa5b1);--rule:light-dark(#e3e6ea,#232830);--panel:light-dark(#f5f6f8,#14181d);--si:#0d1014;--si2:#161b21;--pass:#1f9d55;--warn:#d9822b;--x:#ff8a3d;--p:#f2c14e;--e:#2bb3a3;--sram:#6b7a8c;--npu:#b46cff;--gpu:#3d8bff;--unc:#a3acb6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:10px}h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--si);color:#e8ecf0}
+.hero .lede{color:#b9c2cc;font-size:17px;max-width:66ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:2px;margin:22px 0 24px;background:#232a32;border:1px solid #232a32}
+.fig1{background:var(--si2);padding:12px 14px}
+.fig1 b{display:block;font:700 clamp(24px,3vw,32px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.fig1>span{color:#9aa5b1;font-size:13px}
+.ok{color:#43d17f}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #39424d;background:transparent;color:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#e8ecf0;color:#0d1014;border-color:#e8ecf0}
+.tabs button:focus-visible,.btn:focus-visible,.die rect:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.diebox{position:relative;min-height:420px;background:#080a0c;border:1px solid #232a32;border-radius:10px}
+.diebox>svg{position:absolute;inset:0;width:100%;height:100%}
+.die rect.blk{cursor:pointer;transition:opacity .15s}
+.die rect.blk:hover{opacity:.85}
+.die text{pointer-events:none;font:600 12px Inter,sans-serif}
+.info{background:var(--si2);border:1px solid #232a32;border-radius:10px;padding:18px}
+.info h3{color:#fff}.info p{color:#c3ccd5;font-size:15px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:10px 0 12px}
+.kv dt{color:#9aa5b1}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;margin:0 6px 6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#b9c2cc;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mute)}
+.hero .note{color:#8d98a4}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.mtx{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px}
+.cells{display:flex;flex-wrap:wrap;gap:2px}
+.cells i{width:10px;height:10px;border-radius:2px;background:var(--pass)}
+.cells i.f{background:#e5484d}
+.list{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:24px;font-size:14px}
+.list li{break-inside:avoid;padding:3px 0 3px 22px;position:relative}
+.list li::before{content:"";position:absolute;left:2px;top:9px;width:10px;height:10px;border-radius:2px;background:var(--pass)}
+pre{background:#080a0c;color:#c9f5d9;border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:300px;overflow:auto;margin:10px 0 0}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:14px}
+.bar{height:22px;border-radius:4px;background:var(--gpu)}
+.bars .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.track{position:relative}
+.limit{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #e5484d}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+tr.me td{background:color-mix(in srgb,var(--x) 12%,transparent)}
+.verdict{font-weight:600;white-space:nowrap}
+.v-yes{color:var(--pass)}.v-soon{color:var(--warn)}.v-no{color:#e5484d}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:12px 14px;background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+.steps li::before{counter-increment:s;content:counter(s);font:700 20px "Inter Tight",sans-serif;color:var(--x)}
+.fbimg{width:100%;max-width:480px;image-rendering:pixelated;border-radius:8px;display:block;border:1px solid var(--rule)}
+.truth{border-left:4px solid var(--warn);padding:12px 16px;background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:0 8px 8px 0;margin:16px 0}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.diebox{min-height:340px}.mtx{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}.stack td>*{text-align:right}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <h1>Fusion F2: dual-issue cores, compressed code, zero failures</h1>
+  <p class="lede">A RISC-V (RV32IMAC) system-on-chip written from scratch in Verilog: 2 Super, 4 Performance and 4 Efficiency cores, an NPU, a GPU, DMA and a crossbar to 256 KB of on-chip SRAM. The Super cores now issue two instructions per clock and every core runs compressed 16-bit code. The official test suite passes in two independent simulators, and CoreMark validates on every core. Click any block on the die.</p>
+  <div class="figs" id="figs"></div>
+  <div class="tabs" role="group" aria-label="Die view">
+   <button id="tF2" aria-pressed="true">F2 · verified design (die)</button>
+   <button id="tX1" aria-pressed="false">X1 · flagship target (3D stack)</button>
+  </div>
+  <div class="stage">
+   <div class="diebox" id="diebox"><svg id="die" class="die" role="img" aria-label="Chip floorplan"></svg></div>
+   <aside class="info" id="info" aria-live="polite"></aside>
+  </div>
+  <div class="legend" id="legend"></div>
+  <p class="note" style="margin-top:10px">Block areas come from synthesizing each block to logic gates (Yosys), plus SRAM bits. The area model is about 0.028 µm² per gate and 0.034 µm² per SRAM bit, a rough 2 nm-class assumption. Nothing has been fabricated.</p>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2 id="testsHead"></h2>
+  <p>Each core type runs the official RISC-V test suite in Verilator and again in Icarus Verilog: 121 programs. That's rv32ui, rv32um and rv32ua compiled as plain 32-bit code, the same 60 compiled with compressed instructions, plus the official rv32uc test. Then the full 10-core chip runs a system test where every hardware block must produce exact results. Finally, CoreMark validates its own answers on each core type. The second simulator earned its keep: it caught two simulation-sensitive spots in the new core (helper functions reading signals they weren't given, and a return stack read before its first write), both fixed before these results.</p>
+  <div class="grid2">
+   <div class="card">
+    <h3>Official suite: 121 tests × 3 core types × 2 simulators</h3>
+    <div class="mtx" id="mtx"></div>
+    <p class="note" style="margin-top:10px">Each square is one test program, including misaligned access, atomics, LR/SC and self-modifying code (fence.i).</p>
+   </div>
+   <div class="card">
+    <h3>System test on the 10-core chip: <span id="socn"></span></h3>
+    <ul class="list" id="soclist"></ul>
+   </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <h3 style="margin:0">The chip's own console output</h3>
+    <button class="btn" id="replay" style="border-color:var(--rule)">Replay boot</button>
+   </div>
+   <pre id="log"></pre>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Measured on the hardware design</h2>
+  <p>All figures are clock cycles counted by the chip's own performance counters during the system test.</p>
+  <div class="grid2">
+   <div class="card" style="background:var(--bg);grid-column:1/-1"><h3 id="hCm"></h3><div class="bars" id="cCm"></div><p class="note" style="margin-top:8px">CoreMark/MHz, measured in simulation (GCC 13, -O2, 50 validated iterations). Grey bars are vendor-reported scores for real cores, usually with tuned compilers. The Super core lands between the Arm Cortex-M4 and the dual-issue Cortex-M7.</p></div>
+   <div class="card" style="background:var(--bg)"><h3 id="hNpu"></h3><div class="bars" id="cNpu"></div><p class="note" id="nNpu" style="margin-top:8px"></p></div>
+   <div class="card" style="background:var(--bg)"><h3>Same program on each core type</h3><div class="bars" id="cCls"></div><p class="note" style="margin-top:8px">A sort, CRC and matrix workload on all 10 cores at once, sharing memory. IPC = instructions per clock. Super cores can retire 2 per clock; the others retire 1.</p></div>
+   <div class="card" style="background:var(--bg)"><h3>Branch prediction: Super cores learn the pattern</h3><div class="bars" id="cBp"></div><p class="note" style="margin-top:8px">Mispredict rate on patterned branches. The period-8 pattern needs about 32 branches of history, which is beyond this predictor and is why flagship cores use TAGE-style predictors.</p></div>
+   <div class="card" style="background:var(--bg)"><h3>Logic depth per block (generic gates)</h3><div class="bars" id="cDepth"></div><p class="note" style="margin-top:8px">Logic levels on the longest path. Mapped onto real ASAP7 7 nm cells (typical corner, before wire delays) the cores measure 881 to 1,061 ps, about 0.94 to 1.1 GHz. My earlier ~2 GHz guess from gate counts was too optimistic.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px;align-items:center">
+   <div><img class="fbimg" id="fb" alt="Shaded hexagon of six coloured triangles on a dark gradient, rendered by the GPU hardware"></div>
+   <div><h3>Frame drawn by the GPU hardware</h3><p>The raster engine draws Gouraud-shaded triangles with incremental edge functions, using only additions per pixel at 1 pixel per clock. Every one of the 19,200 pixels matches a software renderer bit for bit.</p><p class="note" id="gpuNote"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>The best ideas from Apple, Qualcomm, Xiaomi and Huawei, and which are ready</h2>
+  <p>Fusion X1 is the flagship design target. It combines the technique each leader is best at, plus the frontier technologies. Only the first three rows are built into the verified F2 design; everything else is a target for a real foundry project.</p>
+  <div class="scroll"><table class="stack" id="tech"><thead><tr><th>Technique</th><th>Who uses it</th><th>What it buys</th><th>Ready?</th><th>In Fusion</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Where F2 stands next to the flagships</h2>
+  <div class="truth"><b>The honest answer:</b> F2 is real, working and verified, but it is about one-thousandth the size of a flagship phone chip. Its best cores are in-order and issue 2 instructions per clock (4.1 CoreMark/MHz). Mapped onto real 7 nm cells they reach about 0.94 GHz before wire delays; flagship cores run near 5 GHz with 13+ pipeline stages and custom circuits. Apple's and Qualcomm's prime cores decode around 8 to 10 instructions per clock, out of order, at nearly 5 GHz. No design built in one session, or by one person, matches them today. The X1 target and the roadmap below show what closing that gap takes.</div>
+  <div class="scroll"><table class="stack" id="cmp"><thead><tr><th>Chip</th><th>Process</th><th>CPU</th><th>Peak clock</th><th>Size</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" style="margin-top:8px">Competitor figures come from the sources below. Some are manufacturer claims or reported numbers, not independent measurements.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2>From F2 to flagship class</h2>
+   <p>Already done in F2: dual-issue Super cores (+51% CoreMark/MHz over F1) and compressed instructions on every core. Next, in order of impact on speed. The first four are design work we can keep doing. The last two need a foundry and serious funding.</p>
+  </div>
+  <ol class="steps" id="road"></ol>
+ </div>
+</section>
+
+<footer class="band" style="background:var(--panel)">
+ <div class="wrap">
+  <h3>Sources</h3>
+  <ul class="note" id="src" style="columns:2 320px;padding-left:18px"></ul>
+ </div>
+</footer>
+
+<script>
+{
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL = {cpu_x:'var(--x)', cpu_p:'var(--p)', cpu_e:'var(--e)', sram:'var(--sram)', npu:'var(--npu)', gpu:'var(--gpu)', uncore:'var(--unc)'};
+const colOf = b => b.grp === 'cpu' ? COL['cpu_' + b.id[0]] : COL[b.grp];
+const M = D.m;
+const isaAll = Object.values(D.isa).flatMap(o => Object.values(o));
+const isaPass = isaAll.filter(r => r === 'PASS').length;
+const socPass = D.soc.filter(t => t[0] === 'PASS').length;
+const totArea = D.blocks.reduce((a, b) => a + b.area, 0);
+const CM = D.cm, CMX = CM['v2-Super'].cm_mhz;
+const cmRuns = Object.keys(CM).filter(k => k.startsWith('v2')), cmPass = cmRuns.filter(k => CM[k].valid).length;
+const nPass = isaPass + socPass + cmPass, nAll = isaAll.length + D.soc.length + cmRuns.length;
+
+// ---------------- headline figures
+$('figs').innerHTML = [
+ [`<em class="ok" style="font-style:normal">${nPass}</em> / ${nAll}`, 'tests passed, 0 failed'],
+ [CMX.toFixed(2), 'CoreMark/MHz, Super core'],
+ ['10 cores', '2 Super · 4 Perf · 4 Eff'],
+ [`${(D.tr / 1e6).toFixed(1)} M`, 'transistors (from synthesis)'],
+ [`${(totArea / 1e6).toFixed(2)} mm²`, 'estimated die at 2 nm-class'],
+ ['~0.94 GHz', 'Super core on real 7 nm cells (ASAP7, before wires)']
+].map(f => `<div class="fig1"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+
+// ---------------- block descriptions
+const DESC = {
+ x: 'Super core: dual-issue in-order RV32IMAC pipeline. It fetches 3 words per clock, expands 16-bit compressed instructions, and queues them in a 6-entry fetch queue. Two lanes have 4-source forwarding, backed by a 4,096-entry gshare predictor indexed by fetch address, an 8-entry return stack, a pipelined 2-cycle multiplier and a 16-cycle divider. 4.07 CoreMark/MHz; slowest path 1,061 ps on ASAP7 7 nm cells.',
+ p: 'Performance core: the same front end with one issue lane, a 256-entry predictor, a pipelined multiplier and a 32-cycle divider. Mid-tier cores in the style of the Xiaomi XRING O1 and Apple M6. 2.75 CoreMark/MHz; 950 ps on ASAP7.',
+ e: 'Efficiency core: one lane, static backward-taken predictor, a 4-cycle multiplier and no array multiplier. About a quarter of a Super core\'s area. 2.46 CoreMark/MHz; 881 ps on ASAP7.',
+ s: 'One of four word-interleaved SRAM banks. Each bank serves one request per clock, so up to four cores access memory in the same cycle. Atomics run here as one read-modify-write.',
+ xbar: 'Crossbar: 11 masters × 5 slave ports, each with a log-depth round-robin arbiter. It tracks LR/SC reservations per core and gives every core an instruction-fetch port.',
+ npu: 'NPU: an 8×8 array of INT8 multiply-accumulate units (64 MACs per clock) in a 3-stage pipeline: address generation, operand fetch, MAC. It has optional shift and ReLU, and 24 KB of A/B/C buffers, with C split into 8 banks so a full row drains per clock.',
+ gpu: 'GPU raster engine: triangle setup with a 25-cycle reciprocal and a micro-sequenced plane-equation unit, then 1 pixel per clock using only adds. It has a 160×120 RGB565 framebuffer (37.5 KB).',
+ dma: 'DMA engine: copies between SRAM, NPU buffers and VRAM while the cores keep running.',
+ clint: 'Core-local interruptor: 64-bit timer, per-core timer compare and inter-processor interrupts.'
+};
+const short = b => ({x: 'S', p: 'P', e: 'E', s: 'RAM'}[b.id[0]] || '') + (b.id.match(/\d$/) ? b.id.slice(-1) : b.id.toUpperCase());
+const kindOf = b => b.id.match(/^[xpe]\d$/) ? b.id[0] : b.id.match(/^s\d$/) ? 's' : b.id;
+
+// ---------------- treemap floorplan (binary split, area-true)
+function split(items, x, y, w, h, out) {
+ if (items.length === 1) { out.push({...items[0], x, y, w, h}); return; }
+ const tot = items.reduce((a, b) => a + b.area, 0);
+ let acc = 0, k = 0;
+ while (k < items.length - 1 && acc + items[k].area <= tot / 2) acc += items[k++].area;
+ if (k === 0) { acc = items[0].area; k = 1; }
+ const f = acc / tot, A = items.slice(0, k), B = items.slice(k);
+ if (w >= h) { split(A, x, y, w * f, h, out); split(B, x + w * f, y, w * (1 - f), h, out); }
+ else { split(A, x, y, w, h * f, out); split(B, x, y + h * f, w, h * (1 - f), out); }
+}
+const GROUPS = [['sram','SRAM 256 KB'], ['cpu','CPU cluster'], ['gpu','GPU'], ['npu','NPU'], ['uncore','Uncore']];
+let sel = 'x0', view = 'F2';
+function drawDie() {
+ const s = $('die'), W = s.clientWidth, H = s.clientHeight;
+ const pad = Math.max(14, Math.min(W, H) * .05), out = [];
+ const groups = GROUPS.map(([g, n]) => ({id: g, name: n, area: D.blocks.filter(b => b.grp === g).reduce((a, b) => a + b.area, 0)})).sort((a, b) => b.area - a.area);
+ const gl = []; split(groups, pad, pad, W - 2 * pad, H - 2 * pad, gl);
+ for (const g of gl) split(D.blocks.filter(b => b.grp === g.id).sort((a, b) => b.area - a.area), g.x + 2, g.y + 2, g.w - 4, g.h - 4, out);
+ let pads = '';
+ const n = Math.max(8, Math.floor(W / 26));
+ for (let i = 0; i < n; i++) { const px = pad + (W - 2 * pad) * (i + .5) / n - 4; pads += `<rect x="${px}" y="3" width="8" height="${pad - 7}" fill="#6b5a3a"/><rect x="${px}" y="${H - pad + 4}" width="8" height="${pad - 7}" fill="#6b5a3a"/>`; }
+ const m = Math.max(6, Math.floor(H / 26));
+ for (let i = 0; i < m; i++) { const py = pad + (H - 2 * pad) * (i + .5) / m - 4; pads += `<rect x="3" y="${py}" width="${pad - 7}" height="8" fill="#6b5a3a"/><rect x="${W - pad + 4}" y="${py}" width="${pad - 7}" height="8" fill="#6b5a3a"/>`; }
+ s.innerHTML = `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="8" fill="#111418"/>` + pads +
+  out.map(b => {
+   const on = b.id === sel, c = colOf(b);
+   const lab = b.w > 64 && b.h > 22 ? `<text x="${b.x + 6}" y="${b.y + 16}" fill="#0d1014">${esc(b.w > 120 ? b.name.replace(/ \(.*/, '') : short(b))}</text>` : '';
+   return `<rect class="blk" tabindex="0" role="button" aria-label="${esc(b.name)}" data-id="${b.id}" x="${b.x + 1}" y="${b.y + 1}" width="${Math.max(1, b.w - 2)}" height="${Math.max(1, b.h - 2)}" rx="2" fill="${c}" fill-opacity="${on ? 1 : .78}" stroke="${on ? '#fff' : '#0d1014'}" stroke-width="${on ? 3 : 1}"/>${lab}`;
+  }).join('');
+ for (const r of s.querySelectorAll('rect.blk')) {
+  r.addEventListener('click', () => pick(r.dataset.id));
+  r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r.dataset.id); } });
+ }
+}
+function pick(id) { sel = id; drawDie(); showBlock(); }
+function showBlock() {
+ const b = D.blocks.find(x => x.id === sel), k = kindOf(b);
+ let extra = '';
+ if (b.hart !== undefined) {
+  const h = D.harts[b.hart];
+  extra = `<dt>Instructions retired</dt><dd>${fmt(h.instret)}</dd><dt>IPC over whole test</dt><dd>${(h.instret / h.cycles).toFixed(2)}</dd><dt>Branch mispredicts</dt><dd>${(100 * h.mispredicts / Math.max(1, h.branches)).toFixed(1)}%</dd><dt>Cycles waiting on memory</dt><dd>${fmt(h.mem_stall)}</dd>`;
+ }
+ $('info').innerHTML = `<span class="tag" style="background:${colOf(b)};color:#0d1014">${esc(GROUPS.find(g => g[0] === b.grp)[1])}</span><h3>${esc(b.name)}</h3><p>${DESC[k]}</p>
+  <dl class="kv"><dt>Area estimate</dt><dd>${fmt(b.area)} µm² (${(100 * b.area / totArea).toFixed(1)}%)</dd>
+  <dt>Logic (gate equivalents)</dt><dd>${fmt(b.ge)}</dd><dt>Flip-flops</dt><dd>${fmt(b.flops)}</dd>
+  <dt>SRAM</dt><dd>${b.mem ? (b.mem / 8192).toFixed(1) + ' KB' : 'none'}</dd>
+  <dt>Longest logic path</dt><dd>${b.grp === 'sram' ? 'SRAM macro' : b.depth + ' gate levels'}</dd>${extra}</dl>
+  <p class="note" style="color:#8d98a4">Tap another block, or switch to X1 to see the flagship target.</p>`;
+}
+
+// ---------------- X1 exploded 3D stack
+const LAYERS = [
+ {n: 'Vapor chamber', c: '#9aa5b1', t: 'Cooling plate bonded to the package', d: 'Apple attaches a vapor chamber with three times the surface area directly to the A20 Pro and claims up to 40% better sustained performance. Flagship chips lose most of their speed to heat, not to logic.', r: 'Shipping'},
+ {n: 'Backside power network', c: '#d9822b', t: 'Power delivered from underneath (TSMC A16 Super Power Rail)', d: 'Moving power wiring to the back of the wafer frees the front for signals. TSMC quotes 8 to 10% more speed, or 15 to 20% less power, versus N2P. Volume production starts in the second half of 2026.', r: 'Ramping 2026'},
+ {n: 'Logic tier 1: CPU + GPU', c: '#ff8a3d', t: '2 nm-class gate-all-around transistors', d: 'The top logic tier holds the CPU clusters and GPU. Apple\'s A20 Pro and M6 and the Snapdragon 8 Elite Gen 6 are on TSMC 2 nm. X1 keeps F2\'s tri-cluster layout but needs wide out-of-order Super cores to compete.', r: 'Shipping (N2)'},
+ {n: 'Hybrid-bond interface', c: '#f2c14e', t: 'LogicFolding: millions of vertical links', d: 'Huawei\'s Kirin 9050 Pro stacks two active logic layers with a 1.5 µm hybrid-bonding pitch and about 5 million vertical connections. Huawei claims 53.5% more transistor density and 12.7% higher clocks by turning long horizontal wires into short vertical ones.', r: 'First product Sept 2026'},
+ {n: 'Logic tier 2: caches + NPU', c: '#b46cff', t: 'Folded tier: SRAM, system cache, NPU MAC arrays', d: 'X1 folds the large SRAM blocks, which are 67% of F2\'s area, and the NPU under the cores. That puts cache a few micrometres from the logic that uses it. NPU target: thousands of INT8/INT4 MACs instead of F2\'s 64.', r: 'Target'},
+ {n: 'Package + memory beside it', c: '#3d8bff', t: 'WMCM packaging + LPDDR6', d: 'The A20 Pro moves DRAM from on top of the chip (PoP) to beside it (WMCM), with 50% more bandwidth claimed. The Snapdragon 8 Elite Gen 6 Pro adds LPDDR6. Bandwidth is what feeds the GPU and NPU.', r: 'Shipping'},
+ {n: 'Photonic I/O chiplet (future)', c: '#2bb3a3', t: 'Light instead of copper, research track', d: 'Photonic links ship today in data centres (Lightmatter Passage, tens of Tb/s). Photonic matrix maths works in labs, with demos over 1,000 TOPS, but it is still hybrid with electronics and needs lasers. It is not ready for a phone this generation, so X1 reserves it as an optional future chiplet.', r: 'Research'}
+];
+let selL = 3;
+function drawStack() {
+ const s = $('die'), W = s.clientWidth, H = s.clientHeight;
+ const n = LAYERS.length, gap = (H - 40) / (n + 1.2), lw = Math.min(W * .7, 520), lh = gap * .9, sk = lw * .32;
+ const x0 = (W - lw - sk) / 2;
+ let g = '';
+ LAYERS.forEach((L, i) => {
+  const y = 22 + i * gap, on = i === selL;
+  g += `<g class="blk" tabindex="0" role="button" aria-label="${esc(L.n)}" data-i="${i}" style="cursor:pointer">
+   <polygon points="${x0 + sk},${y} ${x0 + sk + lw},${y} ${x0 + lw},${y + lh} ${x0},${y + lh}" fill="${L.c}" fill-opacity="${on ? 1 : .75}" stroke="${on ? '#fff' : '#0d1014'}" stroke-width="${on ? 3 : 1}"/>
+   <polygon points="${x0},${y + lh} ${x0 + lw},${y + lh} ${x0 + lw},${y + lh + 6} ${x0},${y + lh + 6}" fill="${L.c}" fill-opacity=".35"/>
+   <text x="${x0 + sk / 2 + 14}" y="${y + lh / 2 + 5}" fill="#0d1014" style="font-size:${W > 520 ? 14 : 12}px">${esc(W > 520 ? L.n : L.n.split(':')[0].split(' (')[0])}</text></g>`;
+ });
+ s.innerHTML = `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="8" fill="#0b0e12"/>` + g;
+ for (const el of s.querySelectorAll('g.blk')) {
+  const go = () => { selL = +el.dataset.i; drawStack(); showLayer(); };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+ }
+}
+function showLayer() {
+ const L = LAYERS[selL];
+ $('info').innerHTML = `<span class="tag" style="background:${L.c};color:#0d1014">${esc(L.r)}</span><h3>${esc(L.n)}</h3><p style="color:#e8ecf0;font-weight:600">${esc(L.t)}</p><p>${esc(L.d)}</p>
+  <p class="note" style="color:#8d98a4">X1 is a design target built from published techniques. It has not been designed in RTL or verified, unlike F2.</p>`;
+}
+function draw() { view === 'F2' ? drawDie() : drawStack(); }
+const ro = new ResizeObserver(draw); ro.observe($('diebox'));
+function setView(v) {
+ view = v; $('tF2').setAttribute('aria-pressed', v === 'F2'); $('tX1').setAttribute('aria-pressed', v === 'X1');
+ draw(); v === 'F2' ? showBlock() : showLayer();
+ $('legend').style.visibility = v === 'F2' ? 'visible' : 'hidden';
+}
+$('tF2').addEventListener('click', () => setView('F2'));
+$('tX1').addEventListener('click', () => setView('X1'));
+$('legend').innerHTML = [['--x','Super cores'],['--p','Performance cores'],['--e','Efficiency cores'],['--sram','SRAM'],['--npu','NPU'],['--gpu','GPU'],['--unc','Crossbar, DMA, timer']].map(l => `<span><i style="background:var(${l[0]})"></i>${l[1]}</span>`).join('');
+showBlock();
+
+// ---------------- tests
+$('testsHead').textContent = `${fmt(nPass)} tests pass, ${nAll - nPass} fail`;
+const CFG = [['x','Super · Verilator'],['p','Perf · Verilator'],['e','Eff · Verilator'],['iv_Super','Super · Icarus'],['iv_Performance','Perf · Icarus'],['iv_Efficiency','Eff · Icarus']];
+$('mtx').innerHTML = CFG.map(([k, n]) => {
+ const r = D.isa[k] || {}, ks = Object.keys(r).sort();
+ const p = ks.filter(t => r[t] === 'PASS').length;
+ return `<span>${n} <b class="ok" style="color:var(--pass)">${p}/${ks.length}</b></span><div class="cells">${ks.map(t => `<i class="${r[t] === 'PASS' ? '' : 'f'}" title="${esc(t)}: ${esc(r[t])}"></i>`).join('')}</div>`;
+}).join('');
+$('socn').textContent = `${socPass} / ${D.soc.length} pass`;
+$('soclist').innerHTML = D.soc.map(t => `<li${t[0] === 'PASS' ? '' : ' style="color:#e5484d"'}>${esc(t[1])}</li>`).join('');
+const logEl = $('log'); logEl.textContent = D.log.join('\n');
+let timer = null;
+$('replay').addEventListener('click', () => {
+ clearInterval(timer); logEl.textContent = ''; let i = 0;
+ timer = setInterval(() => { logEl.textContent += D.log[i++] + '\n'; logEl.scrollTop = 1e9; if (i >= D.log.length) clearInterval(timer); }, 70);
+});
+
+// ---------------- charts (HTML bars)
+function bars(el, rows, max, unit) {
+ $(el).innerHTML = rows.map(r => `<span>${r[0]}</span><div class="track"><div class="bar" style="width:${Math.max(.6, 100 * r[1] / max)}%;background:${r[2]}"></div>${r[3] ? `<div class="limit" style="left:${100 * r[3] / max}%"></div>` : ''}</div><span class="v">${r[4] || fmt(r[1]) + (unit || '')}</span>`).join('');
+}
+const sp = M.cpu_32x32x32_cycles / M.npu_32x32x32_cycles;
+$('hNpu').textContent = `The NPU is ${Math.round(sp)}× faster than a Super core at matrix maths`;
+bars('cNpu', [['Super core', M.cpu_32x32x32_cycles, 'var(--x)'], ['NPU', M.npu_32x32x32_cycles, 'var(--npu)']], M.cpu_32x32x32_cycles, ' cycles');
+$('nNpu').textContent = `32×32×32 INT8 matrix multiply. On the 64×64×64 job the NPU sustains ${(M.npu_64x64x64_macs / M.npu_64x64x64_cycles).toFixed(1)} MACs per clock out of 64 peak. All 10 cores together sum 6,000 numbers ${(M.sum_cycles_1hart / M.sum_cycles_allharts).toFixed(1)}× faster than one core.`;
+const ipc = (c, i) => (M[`bench_${c}_instret`] / M[`bench_${c}_cycles`]);
+bars('cCls', [['Super', M.bench_x_cycles, 'var(--x)', 0, `${fmt(M.bench_x_cycles)} cyc · IPC ${ipc('x').toFixed(2)}`],
+ ['Perf', M.bench_p_cycles, 'var(--p)', 0, `${fmt(M.bench_p_cycles)} cyc · IPC ${ipc('p').toFixed(2)}`],
+ ['Eff', M.bench_e_cycles, 'var(--e)', 0, `${fmt(M.bench_e_cycles)} cyc · IPC ${ipc('e').toFixed(2)}`]], M.bench_e_cycles);
+const pr = (k, c) => 100 * M[`${k}_${c}_mispredicts`] / M[`${k}_${c}_branches`];
+bars('cBp', [['Super', pr('bp','x'), 'var(--x)', 0, pr('bp','x').toFixed(1) + '%'], ['Perf', pr('bp','p'), 'var(--p)', 0, pr('bp','p').toFixed(1) + '%'], ['Eff', pr('bp','e'), 'var(--e)', 0, pr('bp','e').toFixed(1) + '%'],
+ ['Super, period 8', pr('bp8','x'), 'var(--x)', 0, pr('bp8','x').toFixed(1) + '%'], ['Eff, period 8', pr('bp8','e'), 'var(--e)', 0, pr('bp8','e').toFixed(1) + '%']], 45);
+const dep = {};
+for (const b of D.blocks) if (b.grp !== 'sram') dep[b.src] = dep[b.src] || [b.name.replace(/ \d$/, '').replace(/ \(.*/, ''), b.depth, colOf(b), 60];
+bars('cDepth', Object.values(dep).map(r => [r[0], r[1], r[2], 60, r[1] + ' levels']), 72);
+$('hCm').textContent = `CoreMark: dual-issue lifted the Super core from ${CM['v1-Super'].cm_mhz.toFixed(2)} to ${CMX.toFixed(2)} per MHz`;
+bars('cCm', [
+ ['F2 Super (dual-issue)', CMX, 'var(--x)', 0, CMX.toFixed(2)],
+ ['F1 Super (single-issue)', CM['v1-Super'].cm_mhz, 'color-mix(in srgb,var(--x) 45%,transparent)', 0, CM['v1-Super'].cm_mhz.toFixed(2)],
+ ['F2 Performance', CM['v2-Perf'].cm_mhz, 'var(--p)', 0, CM['v2-Perf'].cm_mhz.toFixed(2)],
+ ['F2 Efficiency', CM['v2-Eff'].cm_mhz, 'var(--e)', 0, CM['v2-Eff'].cm_mhz.toFixed(2)],
+ ['Arm Cortex-M7 (dual-issue)', 5.01, 'var(--unc)', 0, '5.01'],
+ ['SiFive U74 (dual-issue)', 4.9, 'var(--unc)', 0, '4.9'],
+ ['Arm Cortex-M4', 3.40, 'var(--unc)', 0, '3.40'],
+ ['SiFive E21 (RV32IMAC)', 3.1, 'var(--unc)', 0, '3.1']], 5.2);
+$('fb').src = D.fb;
+$('gpuNote').textContent = `The test scene took ${fmt(M.gpu_cycles)} GPU cycles for ${fmt(M.gpu_pixels)} pixel writes, including clears and triangle setup.`;
+
+// ---------------- technology table
+const V = {y: ['v-yes', 'Shipping'], s: ['v-soon', 'Arriving'], n: ['v-no', 'Not yet']};
+const TECH = [
+ ['Tri-cluster CPU (super / performance / efficiency)', 'Apple M6 (2+4+6), Xiaomi XRING O1 (10 cores, 4 clusters)', 'The right core for each job: fast cores for bursts, small ones for battery', 'y', 'Built and verified in F2 (2+4+4)'],
+ ['Superscalar (multi-issue) cores', 'Every flagship core (8 to 10 wide, out of order)', 'More instructions per clock', 'y', 'Built in F2: 2-wide in-order Super cores, +51% CoreMark/MHz'],
+ ['Compressed instructions', 'RISC-V C extension (Arm Thumb is the equivalent)', 'Smaller code, more instructions per fetch', 'y', 'Built in F2 on every core'],
+ ['Branch prediction with history', 'Every flagship core', 'Keeps a deep pipeline fed; F2 Super cores mispredict 0.2% on patterned code vs 30% for static', 'y', 'Built in F2 (gshare + return stack); TAGE is the next step'],
+ ['Dedicated NPU + matrix units', 'Apple Neural Engine and GPU neural accelerators, Qualcomm Hexagon', 'Orders of magnitude faster AI maths per watt', 'y', `Built in F2: ${Math.round(sp)}× faster than a CPU core`],
+ ['2 nm gate-all-around transistors', 'TSMC N2: A20 Pro, M6, Snapdragon 8 Elite Gen 6', 'More transistors per mm², lower power', 'y', 'X1 target'],
+ ['Backside power delivery', 'TSMC A16 (Super Power Rail)', '8–10% faster or 15–20% less power vs N2P', 's', 'X1 target'],
+ ['LogicFolding (logic stacked on logic)', 'Huawei Kirin 9050 Pro', '+53.5% density, +12.7% clock (Huawei claims)', 's', 'X1 target: cores folded over caches and NPU'],
+ ['Memory beside the chip + LPDDR6', 'Apple A20 Pro (WMCM), Snapdragon 8 Elite Gen 6 Pro', 'More bandwidth for GPU and NPU', 'y', 'X1 target'],
+ ['Photonic computing', 'Lightmatter, Lightelligence, MIT (lab processors)', 'Matrix maths in light; data-centre links ship today', 'n', 'Research track only'],
+ ['Graphene transistors', 'Georgia Tech epigraphene; 200 mm pilot lines', '10× silicon mobility, but variability and contacts block logic use', 'n', 'Not used: not ready for logic this decade']
+];
+document.querySelector('#tech tbody').innerHTML = TECH.map(t => `<tr><td data-l="Technique"><b>${t[0]}</b></td><td data-l="Who">${t[1]}</td><td data-l="Buys">${t[2]}</td><td data-l="Ready?" class="verdict ${V[t[3]][0]}">${V[t[3]][1]}</td><td data-l="In Fusion">${t[4]}</td></tr>`).join('');
+
+// ---------------- comparison table
+const CMP = [
+ ['Fusion F2 (this design)', 'RTL only, not fabricated', '10 RISC-V cores (2+4+4), Super cores dual-issue', '~0.94 GHz (7 nm cells)', `~${(totArea / 1e6).toFixed(2)} mm² est., ${(D.tr / 1e6).toFixed(0)} M transistors`, `${CMX.toFixed(2)} CoreMark/MHz; ${fmt(nPass)}/${fmt(nAll)} tests pass`, 1],
+ ['Apple A20 Pro', 'TSMC 2 nm (N2)', '6 cores: 2 super + 4 efficiency', '4.93 GHz', 'not disclosed', 'Geekbench 6: 4,704 / 12,645; 7-core GPU; WMCM'],
+ ['Apple M6', 'TSMC 2 nm', '12 cores: 2 super + 4 perf + 6 eff', '—', 'not disclosed', '12-core GPU, dual 16-core Neural Engine, 170 GB/s'],
+ ['Snapdragon 8 Elite Extreme Gen 6', 'TSMC 2 nm', '8 cores: 2+3+3', '5.11 GHz', '≈134 mm² (reported)', 'Adreno 850, LPDDR6; +13% CPU, +44% GPU vs Gen 5'],
+ ['Xiaomi XRING O1', 'TSMC N3E', '10 cores: 2+4+2+2', '3.9 GHz', '109 mm²', '16-core Immortalis-G925, in-house NPU and ISP'],
+ ['Huawei Kirin 9050 Pro', 'Not disclosed (SMIC 7 nm-class)', '—', '—', '≈238 M transistors/mm²', 'First LogicFolding chip, 2 active layers; +42% claimed']
+];
+document.querySelector('#cmp tbody').innerHTML = CMP.map(r => `<tr${r[6] ? ' class="me"' : ''}><td data-l="Chip"><b>${r[0]}</b></td><td data-l="Process">${r[1]}</td><td data-l="CPU">${r[2]}</td><td data-l="Peak clock">${r[3]}</td><td data-l="Size">${r[4]}</td><td data-l="Notes">${r[5]}</td></tr>`).join('');
+
+// ---------------- roadmap
+const ROAD = [
+ ['Out-of-order Super core', 'Register renaming, a reorder buffer and a TAGE predictor, then wider decode. F2 already issues 2 per clock in order; going out of order is the next big step and the single biggest gap to flagship cores.'],
+ ['64-bit + cache hierarchy', 'Move to RV64 (RVA23 profile), L1/L2 caches, a shared system cache and an LPDDR controller. F2 uses ideal single-cycle SRAM.'],
+ ['Vector + bigger NPU', 'RISC-V vector extension, and an NPU with thousands of INT8/INT4 MACs and FP8 support.'],
+ ['Programmable GPU', 'Shader cores, texture units, tile-based rendering and ray tracing. F2\'s GPU is a fixed-function rasterizer.'],
+ ['Real silicon on an open process', 'Place-and-route and timing closure on an open PDK (SKY130 or GF280), then a shuttle tape-out to prove the design works as silicon.'],
+ ['Flagship node + 3D stacking', 'TSMC 2 nm/A16, backside power, hybrid-bond logic folding and WMCM packaging. This needs a foundry partnership and hundreds of millions of dollars.']
+];
+$('road').innerHTML = ROAD.map(r => `<li><div><b>${r[0]}</b><br><span class="note">${r[1]}</span></div></li>`).join('');
+
+const SRC = [
+ ['Apple A20 Pro (MacRumors)', 'https://macrumors.com/2026/09/09/apple-unveils-a20-pro-as-first-2nm-smartphone-chip'],
+ ['A20 Pro WMCM packaging (TechSpot)', 'https://www.techspot.com/news/113799-apple-2nm-a20-pro-can-sustain-twice-performance.html'],
+ ['A20 Pro specs and scores (91mobiles)', 'https://www.91mobiles.com/processor/apple-a20-pro-pdp'],
+ ['Apple M6 (Apple Newsroom)', 'https://apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute'],
+ ['Snapdragon 8 Elite Extreme Gen 6 brief (Qualcomm)', 'https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Extreme-Gen-6-Product-Brief.pdf'],
+ ['Snapdragon 8 Elite Gen 6 Pro specs (91mobiles)', 'https://www.91mobiles.com/processor/qualcomm-snapdragon-8-elite-gen-6-pro-pdp'],
+ ['Gen 6 Pro die size (Notebookcheck)', 'https://www.notebookcheck.net/Exclusive-12-6-x-10-67-mm-That-s-the-size-of-Qualcomm-s-next-flagship-chip-and-we-know-more.1352224.0.html'],
+ ['Xiaomi XRING O1 (Android Central)', 'https://www.androidcentral.com/phones/xiaomi/xiaomi-made-an-in-house-flagship-chipset-to-rival-qualcomm-and-mediatek'],
+ ['XRING O1 die (Notebookcheck)', 'https://www.notebookcheck.net/Xiaomi-Xring-O1-Processor-Benchmarks-and-Specs.1041480.0.html'],
+ ['Huawei LogicFolding (TechWire Asia)', 'https://techwireasia.com/2026/10/huawei-logicfolding-chip-china-manufacturing-limits/'],
+ ['LogicFolding details (EE Times Japan)', 'https://eetimes.itmedia.co.jp/ee/spv/2609/30/news074_2.html'],
+ ['LogicFolding claims (Wccftech)', 'https://wccftech.com/huawei-adopts-logicfolding-design-for-kirin-chipsets-bringing-various-advantages/'],
+ ['TSMC A16 backside power (Tom\'s Hardware)', 'https://www.tomshardware.com/tech-industry/tsmc-unveils-16nm-process-technology-with-backside-power-delivery-rivals-intels-competing-design'],
+ ['Photonic chips do math with light (Science News)', 'https://www.sciencenews.org/article/computer-chips-math-light-photonic'],
+ ['Photonic tensor processor >1,000 TOPS (arXiv)', 'https://arxiv.org/abs/2604.18496'],
+ ['Lightmatter Passage interconnect', 'https://lightmatter.co/'],
+ ['First graphene semiconductor (Georgia Tech)', 'https://research.gatech.edu/feature/researchers-create-first-functional-semiconductor-made-graphene'],
+ ['Graphene FETs on a 200 mm pilot line (arXiv)', 'https://arxiv.org/abs/2602.17135'],
+ ['RISC-V compliance tests (riscv-tests)', 'https://github.com/riscv-software-src/riscv-tests'],
+ ['CoreMark benchmark (EEMBC)', 'https://github.com/eembc/coremark'],
+ ['Cortex-M7: 5.01 CoreMark/MHz (Arm datasheet)', 'https://www.arm.com/-/media/Arm%20Developer%20Community/PDF/Processor%20Datasheets/Arm-Cortex-M7-Processor-Datasheet.pdf'],
+ ['CoreMark/MHz table: Cortex-M4, SiFive E21 (WikiChip)', 'https://en.wikichip.org/wiki/CoreMark/MHz'],
+ ['SiFive 7-series (U74) 4.9 CoreMark/MHz (CNX Software)', 'https://www.cnx-software.com/2018/11/02/sifive-7-series-risc-v-cores-e76-s76-u74']
+];
+$('src').innerHTML = SRC.map(s => `<li><a href="${s[1]}">${esc(s[0])}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
