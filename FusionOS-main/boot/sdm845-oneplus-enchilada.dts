@@ -1,0 +1,42 @@
+/dts-v1/;
+
+/*
+ * Experimental OnePlus 6 / SDM845 bring-up description.
+ *
+ * This is not a replacement for the production firmware DTB. It initially
+ * limits RAM to 2 GiB and describes only the requested UARTDM debug block.
+ * The address, firmware clock/pinctrl state, bootloader DTB selection, and
+ * UART electrical access are unverified until physical hardware bring-up.
+ */
+/ {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    compatible = "oneplus,enchilada", "qcom,sdm845";
+    model = "OnePlus 6 fusionOS experimental bring-up";
+
+    aliases {
+        serial0 = &debug_uart;
+    };
+
+    chosen {
+        stdout-path = "serial0:115200n8";
+    };
+
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0x0 0x80000000 0x0 0x80000000>;
+    };
+
+    soc {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        compatible = "simple-bus";
+        ranges;
+
+        debug_uart: serial@91a0000 {
+            compatible = "qcom,msm-uartdm";
+            reg = <0x0 0x091a0000 0x0 0x1000>;
+            status = "okay";
+        };
+    };
+};

@@ -1,0 +1,26 @@
+# Build configuration for fusionOS.
+#
+# - Defaults to the custom x86_64 target used by the full kernel and its tests.
+# - Rebuilds `core`/`compiler_builtins` from source (nightly + rust-src).
+# - Passes target-specific boot objects and linker scripts to rust-lld.
+
+[build]
+target = "x86_64-unknown-none.json"
+
+[unstable]
+# alloc is required by the x86_64 heap. The minimal AArch64 P1 binary uses only
+# core, but sharing one build-std policy keeps both target builds reproducible.
+build-std = ["core", "alloc", "compiler_builtins"]
+# Recent nightlies gate .json custom target specs behind this flag.
+json-target-spec = true
+
+[target.x86_64-unknown-none]
+rustflags = ["-C", "link-args=boot/boot.o"]
+
+[target.aarch64-unknown-none]
+rustflags = [
+    "-C", "link-arg=-Tlinker-aarch64.ld",
+    "-C", "link-arg=boot/aarch64-boot.o",
+    "-C", "link-arg=boot/aarch64-vectors.o",
+    "-C", "link-arg=boot/aarch64-context.o",
+]
