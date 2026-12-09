@@ -1,0 +1,817 @@
+//! Shared Liquid Glass panel renderer for the riscv64 framebuffer and wasm.
+//!
+//! This is the only screen painter. The old `src/arch/riscv64/fb.rs` and
+//! `src/arch/riscv64/f3_raster.rs` painters are replaced by calls into this
+//! module. All geometry is specified in points and converted with
+//! `px = round(pt * 3)`. The bundled 8x8 bitmap font is used for every text
+//! size; Inter cannot be embedded on either target, so the specified point
+//! sizes are retained and rasterised at the nearest whole bitmap cell.
+
+use core::sync::atomic::{AtomicBool, Ordering};
+
+use crate::font8x8::FONT8X8;
+use crate::theme::{
+    ACCENT, BG_GROUPED_CELL, BG_SYSTEM, BG_TERTIARY, DIM_SCRIM, FILL_SEARCH, GLASS_SELECTION,
+    GLASS_TINT, SEPARATOR, SYSTEM_GREEN, SYSTEM_RED, TEXT_PRIMARY, TEXT_SECONDARY,
+    TEXT_TERTIARY,
+};
+
+/// (x, y, w, h) in device pixels.
+pub type Rect = (i32, i32, i32, i32);
+
+const PX_PER_PT: i32 = 3;
+const WIDTH_PT: i32 = 360;
+const SIDE_INSET_PT: i32 = 16;
+const GROUP_RADIUS_PT: i32 = 18;
+const ROW_PT: i32 = 52;
+const GROUP_GAP_PT: i32 = 24;
+const CLOCK_PT: i32 = 34;
+const CLOCK_LINE_PT: i32 = 41;
+const BODY_PT: i32 = 17;
+const LABEL_PT: i32 = 10;
+const ICON_PT: i32 = 24;
+const DOCK_H_PT: i32 = 62;
+const DOCK_INSET_PT: i32 = 22;
+const DOCK_BOTTOM_PT: i32 = 21;
+const SHADOW_BLUR_PT: i32 = 10;
+const SHADOW_DY_PT: i32 = 2;
+const BLUR_RADIUS_PX: i32 = 3;
+const TAB_COUNT: i32 = 5;
+const TAB_LABELS: [&str; TAB_COUNT as usize] = ["Set", "Notes", "Calc", "Clock", "Term"];
+const CLOCK: &str = "09:41";
+const DATE: &str = "Friday, 14 June";
+const SYSTEM_ROWS: [(&str, &str); 3] = [
+    ("Fusion F3", "RV64GC"),
+    ("Memory", "512 MB"),
+    ("Display", "1080x2340"),
+];
+const STATUS_ROWS: [(&str, &str); 2] = [("Battery", "100%"), ("Wi-Fi", "On")];
+const SETTINGS_ROWS: [(&str, bool); 5] = [
+    ("Wi-Fi", true),
+    ("Bluetooth", true),
+    ("Reduce Transparency", false),
+    ("Do Not Disturb", false),
+    ("Airplane Mode", false),
+];
+const CALC_KEYS: [&str; 20] = [
+    "C", "+/-", "%", "/",
+    "7", "8", "9", "x",
+    "4", "5", "6", "-",
+    "1", "2", "3", "+",
+    "0", ".", "=", "=",
+];
+
+/// The dock selection and prompt state supplied by the host.
+pub struct Home<'a> {
+    /// Tab bar rectangle in pixels; the host owns it so hit testing and
+    /// painting cannot drift apart.
+    pub dock: Rect,
+    pub selected: usize,
+    pub prompt: &'a str,
+    pub typing: bool,
+}
+
+/// Screens reachable from the dock.
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub enum App {
+    Settings,
+    Notes,
+    Calculator,
+    Clock,
+    Terminal,
+}
+
+static REDUCE_TRANSPARENCY: AtomicBool = AtomicBool::new(false);
+
+/// Switches the glass chrome to the solid `BG_TERTIARY` material.
+pub fn set_reduce_transparency(enabled: bool) {
+    REDUCE_TRANSPARENCY.store(enabled, Ordering::Relaxed);
+}
+
+/// The requested device scale. The panel is 360 pt wide at 1080 px.
+pub fn scale(width: i32) -> i32 {
+    let _ = width;
+    PX_PER_PT
+}
+
+/// The spec tab bar: 62 pt tall, 22 pt side inset, 21 pt above the bottom.
+pub fn tab_bar(width: i32, height: i32) -> Rect {
+    let k = scale(width);
+    (
+        DOCK_INSET_PT * k,
+        height - (DOCK_BOTTOM_PT + DOCK_H_PT) * k,
+        width - 2 * DOCK_INSET_PT * k,
+        DOCK_H_PT * k,
+    )
+}
+
+/// Paints the home screen inside `clip`.
+pub fn paint_home(buf: &mut [u32], stride: usize, width: i32, clip: Rect, home: &Home) {
+    let k = scale(width);
+    fill(buf, stride, clip, BG_SYSTEM);
+
+    let clock_cell = cell(CLOCK_PT * k);
+    centered(
+        buf,
+        stride,
+        clip,
+        (0, 40 * k, width, CLOCK_LINE_PT * k),
+        clock_cell,
+        TEXT_PRIMARY,
+        CLOCK,
+        true,
+    );
+    let body = cell(BODY_PT * k);
+    centered(
+        buf,
+        stride,
+        clip,
+        (0, (40 + CLOCK_LINE_PT + 8) * k, width, BODY_PT * k),
+        body,
+        TEXT_SECONDARY,
+        DATE,
+        false,
+    );
+
+    let x = SIDE_INSET_PT * k;
+    let w = width - 2 * x;
+    let top = 150 * k;
+    grouped(buf, stride, clip, (x, top, w, 3 * ROW_PT * k), &SYSTEM_ROWS);
+    grouped(
+        buf,
+        stride,
+        clip,
+        (x, top + (3 * ROW_PT + GROUP_GAP_PT) * k, w, 2 * ROW_PT * k),
+        &STATUS_ROWS,
+    );
+
+    if !home.prompt.is_empty() {
+        let y = home.dock.1 - (BODY_PT + 12) * k;
+        let ink = if home.typing { TEXT_PRIMARY } else { TEXT_SECONDARY };
+        text(buf, stride, clip, x, y, body, ink, home.prompt, false);
+        if home.typing {
+            text(
+                buf,
+                stride,
+                clip,
+                x + text_width(body, home.prompt) + body,
+                y,
+                body,
+                ink,
+                "_",
+                false,
+            );
+        }
+    }
+    tabs(buf, stride, clip, home.dock, home.selected);
+}
+
+/// Paints one of the dock applications.
+pub fn paint_app(buf: &mut [u32], stride: usize, width: i32, height: i32, app: App) {
+    let clip = (0, 0, width, height);
+    fill(buf, stride, clip, BG_SYSTEM);
+    match app {
+        App::Settings => settings(buf, stride, width, height),
+        App::Calculator => calculator(buf, stride, width, height),
+        App::Notes | App::Clock | App::Terminal => placeholder(buf, stride, width, height, app),
+    }
+}
+
+/// Opaque system background inside `clip`.
+pub fn paint_base(buf: &mut [u32], stride: usize, clip: Rect) {
+    fill(buf, stride, clip, BG_SYSTEM);
+}
+
+/// Default prompt placeholder.
+pub const PROMPT: &str = "Ask FusionOS";
+
+/// Characters of prompt text that fit on one line at `width`.
+pub fn prompt_room(width: i32) -> usize {
+    let k = scale(width);
+    ((width - 2 * SIDE_INSET_PT * k) / (8 * cell(BODY_PT * k))).max(1) as usize
+}
+
+fn settings(buf: &mut [u32], stride: usize, width: i32, height: i32) {
+    let k = scale(width);
+    let clip = (0, 0, width, height);
+    let title = cell(28 * k);
+    text(buf, stride, clip, SIDE_INSET_PT * k, 54 * k, title, TEXT_PRIMARY, "Settings", true);
+    let x = SIDE_INSET_PT * k;
+    let w = width - 2 * x;
+    let top = 112 * k;
+    let rows = SETTINGS_ROWS.len() as i32;
+    let h = rows * ROW_PT * k;
+    rrect(buf, stride, clip, (x, top, w, h), GROUP_RADIUS_PT * k, BG_GROUPED_CELL);
+    let body = cell(BODY_PT * k);
+    for (i, (label, on)) in SETTINGS_ROWS.iter().enumerate() {
+        let y = top + i as i32 * ROW_PT * k;
+        if i > 0 {
+            let sy = y;
+            for py in sy..sy + 1 {
+                let row = py as usize * stride;
+                for px in x + SIDE_INSET_PT * k..x + w - SIDE_INSET_PT * k {
+                    buf[row + px as usize] = blend(buf[row + px as usize], SEPARATOR, SEPARATOR >> 24);
+                }
+            }
+        }
+        text(
+            buf,
+            stride,
+            clip,
+            x + SIDE_INSET_PT * k,
+            y + (ROW_PT * k - 8 * body) / 2,
+            body,
+            TEXT_PRIMARY,
+            label,
+            false,
+        );
+        let switch = (x + w - 76 * k, y + 14 * k, 52 * k, 24 * k);
+        rrect(
+            buf,
+            stride,
+            clip,
+            switch,
+            switch.3 / 2,
+            if *on { SYSTEM_GREEN } else { BG_TERTIARY },
+        );
+        let knob = if *on { switch.0 + switch.2 - 22 * k } else { switch.0 + 2 * k };
+        rrect(buf, stride, clip, (knob, switch.1 + 2 * k, 20 * k, 20 * k), 10 * k, TEXT_PRIMARY);
+    }
+    let dock = tab_bar(width, height);
+    tabs(buf, stride, clip, dock, 0);
+}
+
+fn calculator(buf: &mut [u32], stride: usize, width: i32, height: i32) {
+    let k = scale(width);
+    let clip = (0, 0, width, height);
+    let display = cell(34 * k);
+    let top = 70 * k;
+    text(
+        buf,
+        stride,
+        clip,
+        width - SIDE_INSET_PT * k - text_width(display, "0"),
+        top,
+        display,
+        TEXT_PRIMARY,
+        "0",
+        false,
+    );
+
+    let left = SIDE_INSET_PT * k;
+    let gap = 8 * k;
+    let key_w = (width - 2 * left - 3 * gap) / 4;
+    let key_h = 64 * k;
+    let first = 190 * k;
+    let body = cell(BODY_PT * k);
+    for (i, key) in CALC_KEYS.iter().enumerate() {
+        let col = (i % 4) as i32;
+        let row = (i / 4) as i32;
+        let x = left + col * (key_w + gap);
+        let y = first + row * (key_h + gap);
+        let operator = matches!(*key, "/" | "x" | "-" | "+" | "=");
+        let color = if *key == "C" { SYSTEM_RED } else if operator { ACCENT } else { BG_TERTIARY };
+        rrect(buf, stride, clip, (x, y, key_w, key_h), key_h / 2, color);
+        centered(buf, stride, clip, (x, y, key_w, key_h), body, TEXT_PRIMARY, key, false);
+    }
+    let dock = tab_bar(width, height);
+    tabs(buf, stride, clip, dock, 2);
+}
+
+fn placeholder(buf: &mut [u32], stride: usize, width: i32, height: i32, app: App) {
+    let k = scale(width);
+    let clip = (0, 0, width, height);
+    let name = match app {
+        App::Notes => "Notes",
+        App::Clock => "Clock",
+        App::Terminal => "Terminal",
+        _ => "",
+    };
+    let title = cell(28 * k);
+    centered(buf, stride, clip, (0, 54 * k, width, 41 * k), title, TEXT_PRIMARY, name, true);
+    let dock = tab_bar(width, height);
+    let selected = match app {
+        App::Notes => 1,
+        App::Clock => 3,
+        App::Terminal => 4,
+        _ => 0,
+    };
+    tabs(buf, stride, clip, dock, selected);
+}
+
+fn grouped(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, rows: &[(&str, &str)]) {
+    let k = scale(rect.2 + 2 * rect.0);
+    rrect(buf, stride, clip, rect, GROUP_RADIUS_PT * k, BG_GROUPED_CELL);
+    let body = cell(BODY_PT * k);
+    let pad = SIDE_INSET_PT * k;
+    for (i, (label, value)) in rows.iter().enumerate() {
+        let y = rect.1 + i as i32 * ROW_PT * k + (ROW_PT * k - 8 * body) / 2;
+        text(buf, stride, clip, rect.0 + pad, y, body, TEXT_PRIMARY, label, false);
+        text(
+            buf,
+            stride,
+            clip,
+            rect.0 + rect.2 - pad - text_width(body, value),
+            y,
+            body,
+            TEXT_SECONDARY,
+            value,
+            false,
+        );
+    }
+}
+
+fn tabs(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, selected: usize) {
+    let k = scale(rect.2);
+    glass(buf, stride, clip, rect);
+    let label = cell(LABEL_PT * k);
+    let icon = ICON_PT * k;
+    for i in 0..TAB_COUNT {
+        let left = rect.0 + i * rect.2 / TAB_COUNT;
+        let slot_w = (i + 1) * rect.2 / TAB_COUNT - i * rect.2 / TAB_COUNT;
+        let slot = (left, rect.1, slot_w, rect.3);
+        let on = i as usize == selected;
+        if on {
+            let inset = 6 * k;
+            rrect(
+                buf,
+                stride,
+                clip,
+                (slot.0 + inset, slot.1 + inset, slot.2 - 2 * inset, slot.3 - 2 * inset),
+                (slot.3 - 2 * inset) / 2,
+                GLASS_SELECTION,
+            );
+        }
+        let icon_rect = (slot.0 + (slot.2 - icon) / 2, slot.1 + 8 * k, icon, icon);
+        rrect(buf, stride, clip, icon_rect, icon / 4, if on { ACCENT } else { BG_TERTIARY });
+        let name = TAB_LABELS[i as usize];
+        text(
+            buf,
+            stride,
+            clip,
+            slot.0 + (slot.2 - text_width(label, name)) / 2,
+            icon_rect.1 + icon + 4 * k,
+            label,
+            if on { ACCENT } else { TEXT_SECONDARY },
+            name,
+            false,
+        );
+    }
+}
+
+/// Glass chrome: shadow, quarter-resolution blur, saturation, tint, edge.
+fn glass(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect) {
+    if REDUCE_TRANSPARENCY.load(Ordering::Relaxed) {
+        rrect(buf, stride, clip, rect, rect.3 / 2, BG_TERTIARY);
+        return;
+    }
+
+    let k = scale(rect.2);
+    let radius = rect.3 / 2;
+    shadow(buf, stride, clip, (rect.0, rect.1 + SHADOW_DY_PT * k, rect.2, rect.3), radius);
+    blur_backdrop(buf, stride, clip, rect, radius);
+
+    let mut shapes = Shapes::new();
+    let x0 = rect.0.max(clip.0);
+    let y0 = rect.1.max(clip.1);
+    let x1 = (rect.0 + rect.2).min(clip.0 + clip.2);
+    let y1 = (rect.1 + rect.3).min(clip.1 + clip.3);
+    let tint_alpha = GLASS_TINT >> 24;
+    let tint_rgb = GLASS_TINT & 0x00FF_FFFF;
+    let adaptive = mean_luminance(buf, stride, rect) > 500_000;
+    for py in y0..y1 {
+        let row = py as usize * stride;
+        for px in x0..x1 {
+            let coverage = corner_coverage(&mut shapes, px - rect.0, py - rect.1, rect.2, rect.3, radius);
+            if coverage == 0 {
+                continue;
+            }
+            let mut color = buf[row + px as usize];
+            color = blend(color, tint_rgb, tint_alpha * coverage / 255);
+            if adaptive {
+                let alpha = (DIM_SCRIM >> 24) * 5 / 4;
+                color = blend(color, DIM_SCRIM & 0x00FF_FFFF, alpha * coverage / 255);
+            }
+            buf[row + px as usize] = color;
+        }
+    }
+    edge(buf, stride, clip, rect, radius, &mut shapes);
+}
+
+fn shadow(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, radius: i32) {
+    let rgb = DIM_SCRIM & 0x00FF_FFFF;
+    let alpha = (DIM_SCRIM >> 24) * 22 / 20;
+    let mut shapes = Shapes::new();
+    for distance in (0..=SHADOW_BLUR_PT).rev() {
+        let expanded = (
+            rect.0 - distance,
+            rect.1 - distance,
+            rect.2 + 2 * distance,
+            rect.3 + 2 * distance,
+        );
+        let band_alpha = alpha * (SHADOW_BLUR_PT - distance + 1) / (SHADOW_BLUR_PT + 1);
+        let x0 = expanded.0.max(clip.0);
+        let y0 = expanded.1.max(clip.1);
+        let x1 = (expanded.0 + expanded.2).min(clip.0 + clip.2);
+        let y1 = (expanded.1 + expanded.3).min(clip.1 + clip.3);
+        for py in y0..y1 {
+            let row = py as usize * stride;
+            for px in x0..x1 {
+                let coverage = corner_coverage(
+                    &mut shapes,
+                    px - expanded.0,
+                    py - expanded.1,
+                    expanded.2,
+                    expanded.3,
+                    radius + distance,
+                );
+                if coverage > 0 {
+                    buf[row + px as usize] = blend(buf[row + px as usize], rgb, band_alpha * coverage / 255);
+                }
+            }
+        }
+    }
+}
+
+fn edge(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, radius: i32, shapes: &mut Shapes) {
+    let rgb = TEXT_PRIMARY & 0x00FF_FFFF;
+    let alpha = GLASS_TINT >> 24;
+    let x0 = rect.0.max(clip.0);
+    let y0 = rect.1.max(clip.1);
+    let x1 = (rect.0 + rect.2).min(clip.0 + clip.2);
+    let y1 = (rect.1 + rect.3).min(clip.1 + clip.3);
+    for py in y0..y1 {
+        let row = py as usize * stride;
+        for px in x0..x1 {
+            let outer = corner_coverage(shapes, px - rect.0, py - rect.1, rect.2, rect.3, radius);
+            let inner = corner_coverage(
+                shapes,
+                px - rect.0 - 1,
+                py - rect.1 - 1,
+                rect.2 - 2,
+                rect.3 - 2,
+                radius - 1,
+            );
+            let coverage = outer.saturating_sub(inner);
+            if coverage > 0 {
+                buf[row + px as usize] = blend(buf[row + px as usize], rgb, alpha * coverage / 255);
+            }
+        }
+    }
+}
+
+fn mean_luminance(buf: &[u32], stride: usize, rect: Rect) -> u32 {
+    let mut total = 0u64;
+    let mut count = 0u64;
+    for py in rect.1..rect.1 + rect.3 {
+        let row = py as usize * stride;
+        for px in rect.0..rect.0 + rect.2 {
+            total += crate::theme::luminance(buf[row + px as usize]) as u64;
+            count += 1;
+        }
+    }
+    if count == 0 {
+        0
+    } else {
+        (total / count) as u32
+    }
+}
+
+fn blur_backdrop(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, radius: i32) {
+    let x0 = rect.0.max(clip.0);
+    let y0 = rect.1.max(clip.1);
+    let x1 = (rect.0 + rect.2).min(clip.0 + clip.2);
+    let y1 = (rect.1 + rect.3).min(clip.1 + clip.1);
+    let mut shapes = Shapes::new();
+    let width = ((x1 - x0 + 3) / 4).max(1) as usize;
+    let height = ((y1 - y0 + 3) / 4).max(1) as usize;
+    let mut samples = [0u32; 512];let mut ty = 0;
+    while ty < height as i32 {
+        let mut tx = 0;
+        while tx < width as i32 {
+            blur_tile(
+                buf,
+                stride,
+                (x0, y0, x1 - x0, y1 - y0),
+                (width as i32, height as i32),
+                (
+                    tx,
+                    ty,
+                    (width as i32 - tx).min(TILE_W),
+                    (height as i32 - ty).min(TILE_H),
+                ),
+                rect,
+                radius,
+                &mut shapes,
+                &mut samples,
+            );
+            tx += TILE_W;
+        }
+        ty += TILE_H;
+    }
+}
+
+/// Backdrop blur geometry: quarter-resolution cells, three box passes, and a
+/// halo wide enough to cover the full support of those passes.
+const QUARTER: i32 = 4;
+const BLUR_PASSES: i32 = 3;
+const HALO: i32 = BLUR_RADIUS_PX * BLUR_PASSES;
+const TILE_W: i32 = 32;
+const TILE_H: i32 = 16;
+const TILE_CAP: usize = ((TILE_W + 2 * HALO) * (TILE_H + 2 * HALO)) as usize;
+const LINE_CAP: usize = (TILE_W + 2 * HALO) as usize;
+
+/// Blurs one tile of the backdrop at quarter resolution and writes it back
+/// only where the glass shape covers the frame.
+fn blur_tile(
+    buf: &mut [u32],
+    stride: usize,
+    bounds: Rect,
+    grid: (i32, i32),
+    tile: (i32, i32, i32, i32),
+    rect: Rect,
+    radius: i32,
+    shapes: &mut Shapes,
+    samples: &mut [u32; TILE_CAP],
+) {
+    let sx = tile.0 - HALO;
+    let sy = tile.1 - HALO;
+    let sw = tile.2 + 2 * HALO;
+    let sh = tile.3 + 2 * HALO;
+    for cy in 0..sh {
+        for cx in 0..sw {
+            let gx = (sx + cx).clamp(0, grid.0 - 1);
+            let gy = (sy + cy).clamp(0, grid.1 - 1);
+            samples[(cy * sw + cx) as usize] = block_mean(buf, stride, bounds, gx, gy);
+        }
+    }
+    for _ in 0..BLUR_PASSES {
+        box_pass(samples, sw, sh, true);
+        box_pass(samples, sw, sh, false);
+    }
+
+    let px0 = bounds.0 + QUARTER * tile.0;
+    let py0 = bounds.1 + QUARTER * tile.1;
+    let px1 = (px0 + QUARTER * tile.2).min(bounds.0 + bounds.2);
+    let py1 = (py0 + QUARTER * tile.3).min(bounds.1 + bounds.3);
+    for py in py0..py1 {
+        let row = py as usize * stride;
+        let fy = ((py - bounds.1 - QUARTER / 2) as f32 / QUARTER as f32) - sy as f32;
+        let iy = (fy as i32).clamp(0, sh - 1);
+        let iy1 = (iy + 1).min(sh - 1);
+        let wy = (fy - iy as f32).clamp(0.0, 1.0);
+        for px in px0..px1 {
+            if corner_coverage(shapes, px - rect.0, py - rect.1, rect.2, rect.3, radius) == 0 {
+                continue;
+            }
+            let fx = ((px - bounds.0 - QUARTER / 2) as f32 / QUARTER as f32) - sx as f32;
+            let ix = (fx as i32).clamp(0, sw - 1);
+            let ix1 = (ix + 1).min(sw - 1);
+            let wx = (fx - ix as f32).clamp(0.0, 1.0);
+            let top = mix(
+                samples[(iy * sw + ix) as usize],
+                samples[(iy * sw + ix1) as usize],
+                wx,
+            );
+            let bottom = mix(
+                samples[(iy1 * sw + ix) as usize],
+                samples[(iy1 * sw + ix1) as usize],
+                wx,
+            );
+            buf[row + px as usize] = saturate(mix(top, bottom, wy));
+        }
+    }
+}
+
+/// One separable box pass of radius `BLUR_RADIUS_PX` over the tile samples.
+fn box_pass(samples: &mut [u32; TILE_CAP], w: i32, h: i32, horizontal: bool) {
+    let len = if horizontal { w } else { h };
+    let lines = if horizontal { h } else { w };
+    let window = (2 * BLUR_RADIUS_PX + 1) as u32;
+    let mut line = [0u32; LINE_CAP];
+    for outer in 0..lines {
+        for inner in 0..len {
+            let mut sums = [0u32; 3];
+            for k in -BLUR_RADIUS_PX..=BLUR_RADIUS_PX {
+                let at = if horizontal {
+                    outer * w + (inner + k).clamp(0, len - 1)
+                } else {
+                    (inner + k).clamp(0, len - 1) * w + outer
+                };
+                let color = samples[at as usize];
+                sums[0] += (color >> 16) & 255;
+                sums[1] += (color >> 8) & 255;
+                sums[2] += color & 255;
+            }
+            line[inner as usize] = 0xFF00_0000
+                | ((sums[0] / window) << 16)
+                | ((sums[1] / window) << 8)
+                | (sums[2] / window);
+        }
+        for inner in 0..len {
+            let at = if horizontal { outer * w + inner } else { inner * w + outer };
+            samples[at as usize] = line[inner as usize];
+        }
+    }
+}
+
+/// Mean of one `QUARTER` x `QUARTER` block, clamped to the frame.
+fn block_mean(buf: &[u32], stride: usize, bounds: Rect, gx: i32, gy: i32) -> u32 {
+    let max_x = stride.max(1) as i32 - 1;
+    let max_y = (buf.len() / stride.max(1)).max(1) as i32 - 1;
+    let mut sums = [0u32; 3];
+    for oy in 0..QUARTER {
+        let py = (bounds.1 + QUARTER * gy + oy).clamp(0, max_y);
+        let row = py as usize * stride;
+        for ox in 0..QUARTER {
+            let px = (bounds.0 + QUARTER * gx + ox).clamp(0, max_x);
+            let color = buf[row + px as usize];
+            sums[0] += (color >> 16) & 255;
+            sums[1] += (color >> 8) & 255;
+            sums[2] += color & 255;
+        }
+    }
+    let count = (QUARTER * QUARTER) as u32;
+    0xFF00_0000 | ((sums[0] / count) << 16) | ((sums[1] / count) << 8) | (sums[2] / count)
+}
+
+fn mix(a: u32, b: u32, t: f32) -> u32 {
+    let channel = |shift: u32| {
+        let x = ((a >> shift) & 255) as f32;
+        let y = ((b >> shift) & 255) as f32;
+        (x + (y - x) * t + 0.5) as u32
+    };
+    0xFF00_0000 | (channel(16) << 16) | (channel(8) << 8) | channel(0)
+}
+
+/// Saturation x1.4 around Rec.601 luma.
+fn saturate(color: u32) -> u32 {
+    let r = (color >> 16) & 255;
+    let g = (color >> 8) & 255;
+    let b = color & 255;
+    let grey = ((299 * r + 587 * g + 114 * b) / 1000) as i32;
+    let channel = |c: u32| (grey + ((c as i32 - grey) * 7) / 5).clamp(0, 255) as u32;
+    0xFF00_0000 | (channel(r) << 16) | (channel(g) << 8) | channel(b)
+}
+
+/// Constants cached for the corner radius currently being rasterised.
+struct Shapes {
+    key: i32,
+    limit: f32,
+}
+
+impl Shapes {
+    fn new() -> Self {
+        Self { key: -1, limit: 0.0 }
+    }
+}
+
+/// Continuous-curvature corner coverage (0..255) for pixel (px, py) of a
+/// w x h shape with smoothed corners of radius `r`. The corner is the
+/// order-4 superellipse through the same edge tangents, evaluated at the pixel
+/// centre with a one-pixel analytic edge ramp; the four corners are mirrored
+/// by measuring from the nearest edge.
+fn corner_coverage(cache: &mut Shapes, px: i32, py: i32, w: i32, h: i32, r: i32) -> u32 {
+    if r <= 0 {
+        return 255;
+    }
+    let (qx, qy) = (px.min(w - 1 - px), py.min(h - 1 - py));
+    if qx >= r || qy >= r {
+        return 255;
+    }
+    if cache.key != r {
+        cache.key = r;
+        cache.limit = (2 * r) as f32;
+    }
+    let ux = (2 * (r - qx) - 1) as f32;
+    let uy = (2 * (r - qy) - 1) as f32;
+    let value = ux * ux * ux * ux + uy * uy * uy * uy;
+    let root = sqrt(sqrt(value));
+    (((cache.limit - root + 1.0) * 128.0) as u32).min(255)
+}
+
+fn sqrt(x: f32) -> f32 {
+    if x <= 0.0 {
+        return 0.0;
+    }
+    let mut g = f32::from_bits((x.to_bits() >> 1) + 0x1fc0_0000);
+    for _ in 0..4 {
+        g = 0.5 * (g + x / g);
+    }
+    g
+}
+
+fn fill(buf: &mut [u32], stride: usize, clip: Rect, color: u32) {
+    for py in clip.1..clip.1 + clip.3 {
+        let row = py as usize * stride;
+        buf[row + clip.0 as usize..row + (clip.0 + clip.2) as usize].fill(color);
+    }
+}
+
+/// Source-over in sRGB, matching the compositor's own blend.
+fn blend(dst: u32, rgb: u32, a: u32) -> u32 {
+    if a >= 255 {
+        return 0xFF00_0000 | rgb;
+    }
+    if a == 0 {
+        return dst;
+    }
+    let b = 255 - a;
+    let channel = |shift: u32| (((dst >> shift) & 255) * b + ((rgb >> shift) & 255) * a + 127) / 255;
+    0xFF00_0000 | (channel(16) << 16) | (channel(8) << 8) | channel(0)
+}
+
+/// Rounded rectangle with continuous corners and the token's own alpha.
+fn rrect(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, radius: i32, color: u32) {
+    let alpha = color >> 24;
+    let rgb = color & 0x00FF_FFFF;
+    let r = radius.min(rect.2 / 2).min(rect.3 / 2).max(0);
+    let mut shapes = Shapes::new();
+    let x0 = rect.0.max(clip.0);
+    let y0 = rect.1.max(clip.1);
+    let x1 = (rect.0 + rect.2).min(clip.0 + clip.2);
+    let y1 = (rect.1 + rect.3).min(clip.1 + clip.3);
+    for py in y0..y1 {
+        let row = py as usize * stride;
+        for px in x0..x1 {
+            let coverage = corner_coverage(&mut shapes, px - rect.0, py - rect.1, rect.2, rect.3, r);
+            if coverage > 0 {
+                buf[row + px as usize] = blend(buf[row + px as usize], rgb, alpha * coverage / 255);
+            }
+        }
+    }
+}
+
+/// 8x8 bitmap font, `cell` device pixels per font pixel. `bold` smears every
+/// stroke one device pixel to the right, the only emboldening the bitmap face
+/// supports.
+fn text(
+    buf: &mut [u32],
+    stride: usize,
+    clip: Rect,
+    x: i32,
+    y: i32,
+    cell: i32,
+    color: u32,
+    s: &str,
+    bold: bool,
+) {
+    let alpha = color >> 24;
+    let rgb = color & 0x00FF_FFFF;
+    let smear = if bold { 1 } else { 0 };
+    for (index, byte) in s.bytes().enumerate() {
+        let glyph = &FONT8X8[(byte.wrapping_sub(0x20) as usize).min(95)];
+        let left = x + index as i32 * 8 * cell;
+        for oy in 0..8 * cell {
+            let bits = glyph[(oy / cell) as usize];
+            let py = y + oy;
+            if bits == 0 || py < clip.1 || py >= clip.1 + clip.3 {
+                continue;
+            }
+            let row = py as usize * stride;
+            for ox in 0..8 * cell + smear {
+                let px = left + ox;
+                if bits & (0x80 >> (ox.min(8 * cell - 1) / cell)) == 0
+                    || px < clip.0
+                    || px >= clip.0 + clip.2
+                {
+                    continue;
+                }
+                buf[row + px as usize] = blend(buf[row + px as usize], rgb, alpha);
+            }
+        }
+    }
+}
+
+fn text_width(cell: i32, s: &str) -> i32 {
+    8 * cell * s.len() as i32
+}
+
+fn centered(
+    buf: &mut [u32],
+    stride: usize,
+    clip: Rect,
+    rect: Rect,
+    cell: i32,
+    color: u32,
+    s: &str,
+    bold: bool,
+) {
+    let width = text_width(cell, s);
+    text(
+        buf,
+        stride,
+        clip,
+        rect.0 + (rect.2 - width) / 2,
+        rect.1 + (rect.3 - 8 * cell) / 2,
+        cell,
+        color,
+        s,
+        bold,
+    );
+}
+
+/// Font pixels per glyph pixel for a text height in device pixels.
+fn cell(size: i32) -> i32 {
+    (size / 8).max(1)
+}

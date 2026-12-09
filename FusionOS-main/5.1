@@ -1,0 +1,6 @@
+make -C FusionOS-main web 2>&1 | Tee-Object proof\make-web.log
+Select-String -Path FusionOS-main\build\web\index.html -Pattern 'FF6B5A','0A0A0F','1C1C1E','E0E0E0'
+Select-String -Path FusionOS-main\build\web\index.html -Pattern 'fillRect','fillStyle','requestAnimationFrame'
+Get-ChildItem FusionOS-main\src -Recurse -Filter *.rs |
+  Where-Object { $_.Name -ne 'theme.rs' } |
+  Select-String -Pattern '0x[0-9A-Fa-f]{6}','#[0-9A-Fa-f]{6}'
