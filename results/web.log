@@ -1,0 +1,126 @@
+/home/runner/.cargo/bin/cargo build --manifest-path web/Cargo.toml --release --target wasm32-unknown-unknown --target-dir target
+    Updating crates.io index
+     Locking 5 packages to highest compatible versions
+ Downloading crates ...
+  Downloaded cfg-if v1.0.5
+  Downloaded dlmalloc v0.2.14
+  Downloaded libc v0.2.191
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cfg-if v1.0.4
+  Downloaded adler2 v2.0.1
+  Downloaded foldhash v0.2.0
+  Downloaded getopts v0.2.24
+  Downloaded addr2line v0.27.1
+  Downloaded hashbrown v0.17.1
+  Downloaded rustc-demangle v0.1.28
+  Downloaded gimli v0.34.0
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded miniz_oxide v0.9.1
+  Downloaded memchr v2.8.3
+  Downloaded object v0.39.1
+   Compiling compiler_builtins v0.1.160 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling alloc v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling cfg-if v1.0.5
+   Compiling dlmalloc v0.2.14
+   Compiling fusionos-web v0.1.0 (/home/runner/work/fusionos/fusionos/FusionOS-main/web)
+error[E0425]: cannot find value `GLASS_SHADOW` in this scope
+   --> ../src/platform/../arch/riscv64/fb.rs:164:67
+    |
+164 |         rrect(t, (x - g, y + 5 - g, w + 2 * g, h + 2 * g), r + g, GLASS_SHADOW, 64, 64);
+    |                                                                   ^^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this constant
+    |
+  5 + use crate::theme::GLASS_SHADOW;
+    |
+
+error[E0425]: cannot find value `GLASS_EDGE` in this scope
+   --> ../src/platform/../arch/riscv64/fb.rs:166:31
+    |
+166 |     rrect(t, (x, y, w, h), r, GLASS_EDGE, 0x90, 0x90);
+    |                               ^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this constant
+    |
+  5 + use crate::theme::GLASS_EDGE;
+    |
+
+error[E0425]: cannot find value `GLASS_BASE` in this scope
+   --> ../src/platform/../arch/riscv64/fb.rs:168:20
+    |
+168 |     rrect(t, i, r, GLASS_BASE, 0x25, 0x25);
+    |                    ^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this constant
+    |
+  5 + use crate::theme::GLASS_BASE;
+    |
+
+error[E0425]: cannot find value `GLASS_AMBIENT` in this scope
+   --> ../src/platform/../arch/riscv64/fb.rs:170:20
+    |
+170 |     rrect(t, i, r, GLASS_AMBIENT, 0x15, 0);
+    |                    ^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named constant `GLASS_TINT` defined here
+   --> ../src/platform/../ui/theme.rs:89:1
+    |
+ 89 | pub const GLASS_TINT: u32 = 0x1FFF_FFFF;
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists
+    |
+170 -     rrect(t, i, r, GLASS_AMBIENT, 0x15, 0);
+170 +     rrect(t, i, r, GLASS_TINT, 0x15, 0);
+    |
+help: consider importing this constant
+    |
+  5 + use crate::theme::GLASS_AMBIENT;
+    |
+
+warning: unused imports: `BG_GROUPED_CELL`, `BG_TERTIARY`, `DIM_SCRIM`, `FILL_SEARCH`, `GLASS_SELECTION`, `GLASS_TINT`, `OPAQUE`, `SEPARATOR`, `SYSTEM_GREEN`, `SYSTEM_RED`, and `TEXT_TERTIARY`
+ --> ../src/platform/../arch/riscv64/fb.rs:7:13
+  |
+7 |     ACCENT, BG_GROUPED_CELL, BG_SYSTEM, BG_TERTIARY, DIM_SCRIM, FILL_SEARCH,
+  |             ^^^^^^^^^^^^^^^             ^^^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^
+8 |     GLASS_SELECTION, GLASS_TINT, OPAQUE, SEPARATOR, SYSTEM_GREEN, SYSTEM_RED,
+  |     ^^^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^
+9 |     TEXT_PRIMARY, TEXT_SECONDARY, TEXT_TERTIARY,
+  |                                   ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `is_settled`
+ --> ../src/platform/shell.rs:6:21
+  |
+6 | use crate::spring::{is_settled, spring_solve, ONE, SPRING};
+  |                     ^^^^^^^^^^
+
+error[E0433]: cannot find type `Morph` in this scope
+    --> ../src/platform/shell.rs:3306:25
+     |
+3306 |             self.zoom = Morph::new();
+     |                         ^^^^^ use of undeclared type `Morph`
+
+error[E0609]: no field `drag_distance` on type `&mut Shell`
+    --> ../src/platform/shell.rs:3308:18
+     |
+3308 |             self.drag_distance = 0;
+     |                  ^^^^^^^^^^^^^ unknown field
+     |
+     = note: available fields are: `w`, `h`, `k`, `wall`, `glass` ... and 40 others
+
+error[E0609]: no field `drag_distance` on type `&mut Shell`
+    --> ../src/platform/shell.rs:2602:14
+     |
+2602 |         self.drag_distance = 0;
+     |              ^^^^^^^^^^^^^ unknown field
+     |
+     = note: available fields are: `w`, `h`, `k`, `wall`, `glass` ... and 40 others
+
+Some errors have detailed explanations: E0425, E0433, E0609.
+For more information about an error, try `rustc --explain E0425`.
+warning: `fusionos-web` (lib) generated 2 warnings
+error: could not compile `fusionos-web` (lib) due to 7 previous errors; 2 warnings emitted
+make: *** [Makefile:110: web] Error 101

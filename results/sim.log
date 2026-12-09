@@ -1,0 +1,94 @@
+RUSTFLAGS="-C link-arg=-Tlinker-rv64.ld" /home/runner/.cargo/bin/cargo build --release --target riscv64gc-unknown-none-elf --target-dir target --bin fusionos-riscv64 --features riscv64-p1
+    Updating crates.io index
+     Locking 8 packages to highest compatible versions
+      Adding smoltcp v0.12.0 (available: v0.14.0)
+ Downloading crates ...
+  Downloaded bitflags v1.3.2
+  Downloaded hash32 v0.3.1
+  Downloaded byteorder v1.5.1
+  Downloaded managed v0.8.0
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded heapless v0.8.0
+  Downloaded smoltcp v0.12.0
+   Compiling compiler_builtins v0.1.160 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling heapless v0.8.0
+   Compiling smoltcp v0.12.0
+   Compiling alloc v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling byteorder v1.5.1
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v1.3.2
+   Compiling managed v0.8.0
+   Compiling fusionos v0.1.0 (/home/runner/work/fusionos/fusionos/FusionOS-main)
+error[E0425]: cannot find value `GLASS_SHADOW` in this scope
+   --> src/arch/riscv64/fb.rs:164:67
+    |
+164 |         rrect(t, (x - g, y + 5 - g, w + 2 * g, h + 2 * g), r + g, GLASS_SHADOW, 64, 64);
+    |                                                                   ^^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this constant
+    |
+  5 + use crate::theme::GLASS_SHADOW;
+    |
+
+error[E0425]: cannot find value `GLASS_EDGE` in this scope
+   --> src/arch/riscv64/fb.rs:166:31
+    |
+166 |     rrect(t, (x, y, w, h), r, GLASS_EDGE, 0x90, 0x90);
+    |                               ^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this constant
+    |
+  5 + use crate::theme::GLASS_EDGE;
+    |
+
+error[E0425]: cannot find value `GLASS_BASE` in this scope
+   --> src/arch/riscv64/fb.rs:168:20
+    |
+168 |     rrect(t, i, r, GLASS_BASE, 0x25, 0x25);
+    |                    ^^^^^^^^^^ not found in this scope
+    |
+help: consider importing this constant
+    |
+  5 + use crate::theme::GLASS_BASE;
+    |
+
+error[E0425]: cannot find value `GLASS_AMBIENT` in this scope
+   --> src/arch/riscv64/fb.rs:170:20
+    |
+170 |     rrect(t, i, r, GLASS_AMBIENT, 0x15, 0);
+    |                    ^^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named constant `GLASS_TINT` defined here
+   --> src/arch/riscv64/../../ui/theme.rs:89:1
+    |
+ 89 | pub const GLASS_TINT: u32 = 0x1FFF_FFFF;
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: a constant with a similar name exists
+    |
+170 -     rrect(t, i, r, GLASS_AMBIENT, 0x15, 0);
+170 +     rrect(t, i, r, GLASS_TINT, 0x15, 0);
+    |
+help: consider importing this constant
+    |
+  5 + use crate::theme::GLASS_AMBIENT;
+    |
+
+warning: unused imports: `BG_GROUPED_CELL`, `BG_TERTIARY`, `DIM_SCRIM`, `FILL_SEARCH`, `GLASS_SELECTION`, `GLASS_TINT`, `OPAQUE`, `SEPARATOR`, `SYSTEM_GREEN`, `SYSTEM_RED`, and `TEXT_TERTIARY`
+ --> src/arch/riscv64/fb.rs:7:13
+  |
+7 |     ACCENT, BG_GROUPED_CELL, BG_SYSTEM, BG_TERTIARY, DIM_SCRIM, FILL_SEARCH,
+  |             ^^^^^^^^^^^^^^^             ^^^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^
+8 |     GLASS_SELECTION, GLASS_TINT, OPAQUE, SEPARATOR, SYSTEM_GREEN, SYSTEM_RED,
+  |     ^^^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^
+9 |     TEXT_PRIMARY, TEXT_SECONDARY, TEXT_TERTIARY,
+  |                                   ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0425`.
+warning: `fusionos` (bin "fusionos-riscv64") generated 1 warning
+error: could not compile `fusionos` (bin "fusionos-riscv64") due to 4 previous errors; 1 warning emitted
+make: *** [Makefile:101: kernel-rv64] Error 101
