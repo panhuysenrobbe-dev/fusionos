@@ -1,0 +1,24 @@
+# Standalone package so existing x86_64/aarch64/riscv64 `cargo build`s are untouched.
+[package]
+name = "fusionos-web"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[features]
+# Mirrors the root crate so the shell/apps `demo-input` cfg sites resolve
+# here too. Never enabled for the browser build.
+demo-input = []
+
+[lib]
+path = "../src/platform/wasm.rs"
+crate-type = ["cdylib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+dlmalloc = { version = "0.2", features = ["global"] }
+
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = 2

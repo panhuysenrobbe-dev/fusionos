@@ -1,0 +1,1 @@
+unsafe { [*p, *p.add(1), *p.add(2), *p.add(3)] }

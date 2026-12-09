@@ -1,0 +1,7 @@
+src/arch/riscv64/main.rs:kmain
+  -> src/arch/riscv64/shell_ui.rs:25 run
+  -> src/arch/riscv64/shell_ui.rs:35 shell::frame(target)
+  -> src/platform/shell.rs:frame
+  -> unknown UI drawing functions
+  -> ui::FrameTarget
+  -> unknown final framebuffer store

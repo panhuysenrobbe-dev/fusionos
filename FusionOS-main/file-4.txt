@@ -1,0 +1,5 @@
+WEB_WASM := target/wasm32-unknown-unknown/release/fusionos_web.wasm
+
+web:
+	$(CARGO) build --manifest-path web/Cargo.toml --release --target wasm32-unknown-unknown --target-dir target
+	python3 tools/embed_wasm.py $(WEB_WASM) build/web/index.html

@@ -1,0 +1,4 @@
+make web
+  -> cargo build web/Cargo.toml
+  -> tools/embed_wasm.py
+  -> build/web/index.html

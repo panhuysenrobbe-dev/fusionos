@@ -1,0 +1,4 @@
+src/arch/riscv64/main.rs:kmain
+  -> src/arch/riscv64/main.rs:210
+  -> fb::draw_home(...)
+  -> unknown framebuffer-writing code
