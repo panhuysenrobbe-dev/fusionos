@@ -1,0 +1,5 @@
+$ type rust-toolchain.toml
+  |
+1 | $ type rust-toolchain.toml
+  |   ^
+key with no value, expected `=`
