@@ -1,0 +1,75 @@
+/home/runner/.cargo/bin/cargo build --manifest-path web/Cargo.toml --release --target wasm32-unknown-unknown --target-dir target
+    Updating crates.io index
+     Locking 5 packages to highest compatible versions
+ Downloading crates ...
+  Downloaded cfg-if v1.0.5
+  Downloaded dlmalloc v0.2.14
+  Downloaded libc v0.2.191
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded addr2line v0.27.1
+  Downloaded foldhash v0.2.0
+  Downloaded cfg-if v1.0.4
+  Downloaded getopts v0.2.24
+  Downloaded adler2 v2.0.1
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded rustc-demangle v0.1.28
+  Downloaded memchr v2.8.3
+  Downloaded miniz_oxide v0.9.1
+  Downloaded hashbrown v0.17.1
+  Downloaded object v0.39.1
+  Downloaded gimli v0.34.0
+   Compiling compiler_builtins v0.1.160 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling alloc v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling cfg-if v1.0.5
+   Compiling dlmalloc v0.2.14
+   Compiling fusionos-web v0.1.0 (/home/runner/work/fusionos/fusionos/FusionOS-main/web)
+error[E0061]: this function takes 2 arguments but 3 arguments were supplied
+    --> ../src/platform/shell.rs:1637:16
+     |
+1637 |             if crate::spring::is_settled(position, FIX_ONE, self.scale.velocity()) {
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^                    --------------------- unexpected argument #3 of type `i64`
+     |
+note: function defined here
+    --> ../src/platform/../ui/spring.rs:216:8
+     |
+ 216 | pub fn is_settled(position: Fix, velocity: Fix) -> bool {
+     |        ^^^^^^^^^^
+help: remove the extra argument
+     |
+1637 -             if crate::spring::is_settled(position, FIX_ONE, self.scale.velocity()) {
+1637 +             if crate::spring::is_settled(position, FIX_ONE) {
+     |
+
+error[E0308]: mismatched types
+   --> ../src/platform/shell.rs:30:49
+    |
+ 30 |         let (position, velocity) = spring_solve(profile, self.position, ONE, self.velocity, dt);
+    |                                    ------------ ^^^^^^^ expected `i64`, found `Spring`
+    |                                    |
+    |                                    arguments to this function are incorrect
+    |
+note: function defined here
+   --> ../src/platform/../ui/spring.rs:159:8
+    |
+159 | pub fn spring_solve(
+    |        ^^^^^^^^^^^^
+160 |     t: Fix,
+    |     ------
+
+warning: variable does not need to be mutable
+  --> ../src/platform/../ui/spring.rs:68:13
+   |
+68 |     let mut n = (value as u128) << 16;
+   |         ----^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+Some errors have detailed explanations: E0061, E0308.
+For more information about an error, try `rustc --explain E0061`.
+warning: `fusionos-web` (lib) generated 1 warning
+error: could not compile `fusionos-web` (lib) due to 2 previous errors; 1 warning emitted
+make: *** [Makefile:110: web] Error 101

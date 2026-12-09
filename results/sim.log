@@ -1,0 +1,791 @@
+RUSTFLAGS="-C link-arg=-Tlinker-rv64.ld" /home/runner/.cargo/bin/cargo build --release --target riscv64gc-unknown-none-elf --target-dir target --bin fusionos-riscv64 --features riscv64-p1
+    Updating crates.io index
+     Locking 8 packages to highest compatible versions
+      Adding smoltcp v0.12.0 (available: v0.14.0)
+ Downloading crates ...
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded byteorder v1.5.1
+  Downloaded hash32 v0.3.1
+  Downloaded managed v0.8.0
+  Downloaded bitflags v1.3.2
+  Downloaded heapless v0.8.0
+  Downloaded smoltcp v0.12.0
+   Compiling compiler_builtins v0.1.160 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling heapless v0.8.0
+   Compiling smoltcp v0.12.0
+   Compiling alloc v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling byteorder v1.5.1
+   Compiling hash32 v0.3.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling bitflags v1.3.2
+   Compiling cfg-if v1.0.5
+   Compiling managed v0.8.0
+   Compiling fusionos v0.1.0 (/home/runner/work/fusionos/fusionos/FusionOS-main)
+warning: variable does not need to be mutable
+  --> src/arch/riscv64/../../ui/spring.rs:68:13
+   |
+68 |     let mut n = (value as u128) << 16;
+   |         ----^
+   |         |
+   |         help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: enum `RasterError` is never used
+ --> src/arch/riscv64/f3_raster.rs:6:10
+  |
+6 | pub enum RasterError {
+  |          ^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `Canvas` is never constructed
+  --> src/arch/riscv64/f3_raster.rs:11:12
+   |
+11 | pub struct Canvas {
+   |            ^^^^^^
+
+warning: multiple associated items are never used
+   --> src/arch/riscv64/f3_raster.rs:19:19
+    |
+ 18 | impl Canvas {
+    | ----------- associated items in this implementation
+ 19 |     pub unsafe fn new(
+    |                   ^^^
+...
+ 46 |     fn put_pixel(&mut self, x: i32, y: i32, color: u32, alpha: u8) {
+    |        ^^^^^^^^^
+...
+ 63 |     fn fill_rect(&mut self, x: i32, y: i32, w: i32, h: i32, color: u32, alpha: u8) {
+    |        ^^^^^^^^^
+...
+ 85 |     fn line(&mut self, x0: i32, y0: i32, x1: i32, y1: i32, color: u32, thickness: i32, alpha: u8) {
+    |        ^^^^
+...
+114 |     fn triangle(
+    |        ^^^^^^^^
+...
+158 |     fn circle(&mut self, cx: i32, cy: i32, r: i32, color: u32, alpha: u8) {
+    |        ^^^^^^
+...
+177 |     fn text(&mut self, x: i32, y: i32, scale: i32, color: u32, label: &str) {
+    |        ^^^^
+
+warning: function `blend` is never used
+   --> src/arch/riscv64/f3_raster.rs:249:4
+    |
+249 | fn blend(bg: u32, fg: u32, alpha: u8) -> u32 {
+    |    ^^^^^
+
+warning: function `abs_i64` is never used
+   --> src/arch/riscv64/f3_raster.rs:260:4
+    |
+260 | fn abs_i64(value: i64) -> i64 {
+    |    ^^^^^^^
+
+warning: function `min3` is never used
+   --> src/arch/riscv64/f3_raster.rs:264:4
+    |
+264 | fn min3(a: i32, b: i32, c: i32) -> i32 {
+    |    ^^^^
+
+warning: function `max3` is never used
+   --> src/arch/riscv64/f3_raster.rs:268:4
+    |
+268 | fn max3(a: i32, b: i32, c: i32) -> i32 {
+    |    ^^^^
+
+warning: function `add_intersection` is never used
+   --> src/arch/riscv64/f3_raster.rs:272:4
+    |
+272 | fn add_intersection(
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `swap_slots` is never used
+   --> src/arch/riscv64/f3_raster.rs:300:4
+    |
+300 | fn swap_slots(xs: &mut [i32; 3], a: usize, b: usize) {
+    |    ^^^^^^^^^^
+
+warning: function `sort3` is never used
+   --> src/arch/riscv64/f3_raster.rs:311:4
+    |
+311 | fn sort3(xs: &mut [i32; 3], count: usize) {
+    |    ^^^^^
+
+warning: constant `MODE_COUNT` is never used
+ --> src/arch/riscv64/../../apps/maps/mod.rs:4:11
+  |
+4 | pub const MODE_COUNT: usize = 9;
+  |           ^^^^^^^^^^
+
+warning: constant `MAPS_MIN_WIDTH` is never used
+ --> src/arch/riscv64/../../apps/maps/mod.rs:5:11
+  |
+5 | pub const MAPS_MIN_WIDTH: usize = 240;
+  |           ^^^^^^^^^^^^^^
+
+warning: constant `MAPS_MIN_HEIGHT` is never used
+ --> src/arch/riscv64/../../apps/maps/mod.rs:6:11
+  |
+6 | pub const MAPS_MIN_HEIGHT: usize = 240;
+  |           ^^^^^^^^^^^^^^^
+
+warning: constant `MAPS_MIN_FRAMEBUFFER_BYTES` is never used
+ --> src/arch/riscv64/../../apps/maps/mod.rs:7:11
+  |
+7 | pub const MAPS_MIN_FRAMEBUFFER_BYTES: usize = MAPS_MIN_WIDTH * MAPS_MIN_HEIGHT * 4;
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `SEEDED_MAP_DATA` is never used
+ --> src/arch/riscv64/../../apps/maps/mod.rs:8:11
+  |
+8 | pub const SEEDED_MAP_DATA: &[u8] = b"F3MAP1|seeded-15km|v1|checksum=0x5A|EOM";
+  |           ^^^^^^^^^^^^^^^
+
+warning: trait `RasterTarget` is never used
+  --> src/arch/riscv64/../../apps/maps/mod.rs:10:11
+   |
+10 | pub trait RasterTarget {
+   |           ^^^^^^^^^^^^
+
+warning: enum `RenderMode` is never used
+  --> src/arch/riscv64/../../apps/maps/mod.rs:20:10
+   |
+20 | pub enum RenderMode {
+   |          ^^^^^^^^^^
+
+warning: associated items `ALL`, `index`, `label`, and `from_index` are never used
+  --> src/arch/riscv64/../../apps/maps/mod.rs:33:15
+   |
+32 | impl RenderMode {
+   | --------------- associated items in this implementation
+33 |     pub const ALL: [Self; MODE_COUNT] = [
+   |               ^^^
+...
+45 |     pub const fn index(self) -> u8 {
+   |                  ^^^^^
+...
+59 |     pub const fn label(self) -> &'static str {
+   |                  ^^^^^
+...
+73 |     pub const fn from_index(index: u8) -> Self {
+   |                  ^^^^^^^^^^
+
+warning: enum `MapError` is never used
+  --> src/arch/riscv64/../../apps/maps/mod.rs:89:10
+   |
+89 | pub enum MapError {
+   |          ^^^^^^^^
+
+warning: struct `Point` is never constructed
+  --> src/arch/riscv64/../../apps/maps/mod.rs:94:12
+   |
+94 | pub struct Point {
+   |            ^^^^^
+
+warning: associated function `new` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:100:18
+    |
+ 99 | impl Point {
+    | ---------- associated function in this implementation
+100 |     pub const fn new(x: i32, y: i32) -> Self {
+    |                  ^^^
+
+warning: constant `MAX_ROADS` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:105:7
+    |
+105 | const MAX_ROADS: usize = 6;
+    |       ^^^^^^^^^
+
+warning: constant `MAX_POINTS_PER_ROAD` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:106:7
+    |
+106 | const MAX_POINTS_PER_ROAD: usize = 8;
+    |       ^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_BUILDINGS` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:107:7
+    |
+107 | const MAX_BUILDINGS: usize = 24;
+    |       ^^^^^^^^^^^^^
+
+warning: constant `MAX_POIS` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:108:7
+    |
+108 | const MAX_POIS: usize = 16;
+    |       ^^^^^^^^
+
+warning: struct `Road` is never constructed
+   --> src/arch/riscv64/../../apps/maps/mod.rs:111:8
+    |
+111 | struct Road {
+    |        ^^^^
+
+warning: constant `EMPTY_ROAD` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:116:7
+    |
+116 | const EMPTY_ROAD: Road = Road {
+    |       ^^^^^^^^^^
+
+warning: struct `Building` is never constructed
+   --> src/arch/riscv64/../../apps/maps/mod.rs:122:8
+    |
+122 | struct Building {
+    |        ^^^^^^^^
+
+warning: constant `EMPTY_BUILDING` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:129:7
+    |
+129 | const EMPTY_BUILDING: Building = Building {
+    |       ^^^^^^^^^^^^^^
+
+warning: struct `MapData` is never constructed
+   --> src/arch/riscv64/../../apps/maps/mod.rs:137:12
+    |
+137 | pub struct MapData {
+    |            ^^^^^^^
+
+warning: associated functions `from_bytes` and `seeded` are never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:148:12
+    |
+147 | impl MapData {
+    | ------------ associated functions in this implementation
+148 |     pub fn from_bytes(bytes: Option<&[u8]>) -> Option<Self> {
+    |            ^^^^^^^^^^
+...
+159 |     fn seeded() -> Self {
+    |        ^^^^^^
+
+warning: struct `MapsApp` is never constructed
+   --> src/arch/riscv64/../../apps/maps/mod.rs:262:12
+    |
+262 | pub struct MapsApp {
+    |            ^^^^^^^
+
+warning: associated items `new`, `mode`, `toggle_mode`, `has_map_data`, and `render` are never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:268:12
+    |
+267 | impl MapsApp {
+    | ------------ associated items in this implementation
+268 |     pub fn new(mode: RenderMode, bytes: Option<&[u8]>) -> Self {
+    |            ^^^
+...
+275 |     pub fn mode(&self) -> RenderMode {
+    |            ^^^^
+...
+279 |     pub fn toggle_mode(&mut self) -> RenderMode {
+    |            ^^^^^^^^^^^
+...
+285 |     pub fn has_map_data(&self) -> bool {
+    |            ^^^^^^^^^^^^
+...
+289 |     pub fn render<T: RasterTarget>(&self, target: &mut T) -> Result<(), MapError> {
+    |            ^^^^^^
+
+warning: function `same_bytes` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:302:4
+    |
+302 | fn same_bytes(a: &[u8], b: &[u8]) -> bool {
+    |    ^^^^^^^^^^
+
+warning: function `framebuffer_bytes` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:317:8
+    |
+317 | pub fn framebuffer_bytes(width: usize, height: usize) -> Option<usize> {
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: struct `Palette` is never constructed
+   --> src/arch/riscv64/../../apps/maps/mod.rs:326:8
+    |
+326 | struct Palette {
+    |        ^^^^^^^
+
+warning: function `palette` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:341:4
+    |
+341 | fn palette(mode: RenderMode) -> Palette {
+    |    ^^^^^^^
+
+warning: struct `Projector` is never constructed
+   --> src/arch/riscv64/../../apps/maps/mod.rs:402:8
+    |
+402 | struct Projector {
+    |        ^^^^^^^^^
+
+warning: associated items `new` and `project` are never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:410:8
+    |
+409 | impl Projector {
+    | -------------- associated items in this implementation
+410 |     fn new(width: i32, height: i32, bounds: i32) -> Self {
+    |        ^^^
+...
+423 |     fn project(&self, point: Point) -> (i32, i32) {
+    |        ^^^^^^^
+
+warning: function `draw_mode` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:432:4
+    |
+432 | fn draw_mode<T: RasterTarget>(target: &mut T, data: &MapData, mode: RenderMode) {
+    |    ^^^^^^^^^
+
+warning: function `fill_background` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:501:4
+    |
+501 | fn fill_background<T: RasterTarget>(target: &mut T, color: u32) {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `draw_header` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:506:4
+    |
+506 | fn draw_header<T: RasterTarget>(target: &mut T, mode: RenderMode, status: &'static str) {
+    |    ^^^^^^^^^^^
+
+warning: function `draw_no_data` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:516:4
+    |
+516 | fn draw_no_data<T: RasterTarget>(target: &mut T) {
+    |    ^^^^^^^^^^^^
+
+warning: function `draw_grid` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:532:4
+    |
+532 | fn draw_grid<T: RasterTarget>(target: &mut T, color: u32, step: i32) {
+    |    ^^^^^^^^^
+
+warning: function `draw_satellite_tiles` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:547:4
+    |
+547 | fn draw_satellite_tiles<T: RasterTarget>(target: &mut T, p: Palette) {
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `draw_terrain` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:571:4
+    |
+571 | fn draw_terrain<T: RasterTarget>(target: &mut T, projector: &Projector, p: Palette) {
+    |    ^^^^^^^^^^^^
+
+warning: function `draw_roads` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:600:4
+    |
+600 | fn draw_roads<T: RasterTarget>(target: &mut T, data: &MapData, projector: &Projector, p: Palette) {
+    |    ^^^^^^^^^^
+
+warning: function `draw_pois` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:622:4
+    |
+622 | fn draw_pois<T: RasterTarget>(target: &mut T, data: &MapData, projector: &Projector, p: Palette) {
+    |    ^^^^^^^^^
+
+warning: function `draw_city3d` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:636:4
+    |
+636 | fn draw_city3d<T: RasterTarget>(target: &mut T, data: &MapData, projector: &Projector, p: Palette) {
+    |    ^^^^^^^^^^^
+
+warning: function `draw_night_glows` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:673:4
+    |
+673 | fn draw_night_glows<T: RasterTarget>(target: &mut T, data: &MapData, projector: &Projector, p: Palette) {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `draw_globe` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:685:4
+    |
+685 | fn draw_globe<T: RasterTarget>(target: &mut T, data: &MapData, projector: &Projector, p: Palette) {
+    |    ^^^^^^^^^^
+
+warning: function `draw_globe_grid` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:700:4
+    |
+700 | fn draw_globe_grid<T: RasterTarget>(target: &mut T, center: (i32, i32), radius: i32, color: u32) {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `draw_globe_roads` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:711:4
+    |
+711 | fn draw_globe_roads<T: RasterTarget>(
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `globe_project` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:740:4
+    |
+740 | fn globe_project(point: (i32, i32), center: (i32, i32), radius: i32) -> (i32, i32) {
+    |    ^^^^^^^^^^^^^
+
+warning: function `draw_indoor` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:754:4
+    |
+754 | fn draw_indoor<T: RasterTarget>(target: &mut T, p: Palette) {
+    |    ^^^^^^^^^^^
+
+warning: function `integer_sqrt` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:763:4
+    |
+763 | fn integer_sqrt(value: u32) -> u32 {
+    |    ^^^^^^^^^^^^
+
+warning: static `MODE` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:777:8
+    |
+777 | static MODE: AtomicU8 = AtomicU8::new(0);
+    |        ^^^^
+
+warning: function `render_frame` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:780:8
+    |
+780 | pub fn render_frame(
+    |        ^^^^^^^^^^^^
+
+warning: function `launch_frame` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:805:8
+    |
+805 | pub fn launch_frame(
+    |        ^^^^^^^^^^^^
+
+warning: function `cycle_frame` is never used
+   --> src/arch/riscv64/../../apps/maps/mod.rs:815:8
+    |
+815 | pub fn cycle_frame(
+    |        ^^^^^^^^^^^
+
+warning: methods `put_pixel` and `get_pixel` are never used
+  --> src/arch/riscv64/../../ui/surface.rs:51:12
+   |
+31 | impl<'a> SurfaceMut<'a> {
+   | ----------------------- methods in this implementation
+...
+51 |     pub fn put_pixel(&mut self, x: i32, y: i32, color: u32) {
+   |            ^^^^^^^^^
+...
+61 |     pub fn get_pixel(&self, x: i32, y: i32) -> Option<u32> {
+   |            ^^^^^^^^^
+
+warning: struct `Surface` is never constructed
+  --> src/arch/riscv64/../../ui/surface.rs:88:12
+   |
+88 | pub struct Surface {
+   |            ^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/arch/riscv64/../../ui/surface.rs:96:12
+    |
+ 94 | impl Surface {
+    | ------------ associated items in this implementation
+ 95 |     /// Zeroed (transparent black) w*h surface.
+ 96 |     pub fn new(width: u32, height: u32) -> Self {
+    |            ^^^
+...
+104 |     pub fn width(&self) -> u32 {
+    |            ^^^^^
+...
+108 |     pub fn height(&self) -> u32 {
+    |            ^^^^^^
+...
+113 |     pub fn as_mut(&mut self) -> SurfaceMut<'_> {
+    |            ^^^^^^
+...
+123 |     pub fn get(&self, x: i32, y: i32) -> Option<u32> {
+    |            ^^^
+...
+131 |     pub fn pixels(&self) -> &[u32] {
+    |            ^^^^^^
+...
+136 |     pub fn byte_len(&self) -> usize {
+    |            ^^^^^^^^
+
+warning: type alias `Fix` is never used
+ --> src/arch/riscv64/../../ui/spring.rs:7:10
+  |
+7 | pub type Fix = i64;
+  |          ^^^
+
+warning: constant `FIX_ONE` is never used
+ --> src/arch/riscv64/../../ui/spring.rs:9:11
+  |
+9 | pub const FIX_ONE: Fix = 1 << 16;
+  |           ^^^^^^^
+
+warning: constant `ONE` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:10:11
+   |
+10 | pub const ONE: Fix = FIX_ONE;
+   |           ^^^
+
+warning: constant `STIFFNESS` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:15:11
+   |
+15 | pub const STIFFNESS: Fix = 250 << 16;
+   |           ^^^^^^^^^
+
+warning: constant `DAMPING` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:16:11
+   |
+16 | pub const DAMPING: Fix = 25 << 16;
+   |           ^^^^^^^
+
+warning: constant `MAX_DT` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:20:11
+   |
+20 | pub const MAX_DT: Fix = ONE;
+   |           ^^^^^^
+
+warning: constant `PI` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:22:7
+   |
+22 | const PI: Fix = 205_887;
+   |       ^^
+
+warning: constant `TWO_PI` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:23:7
+   |
+23 | const TWO_PI: Fix = 411_775;
+   |       ^^^^^^
+
+warning: constant `SETTLED_EPSILON` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:24:7
+   |
+24 | const SETTLED_EPSILON: Fix = FIX_ONE / 64;
+   |       ^^^^^^^^^^^^^^^
+
+warning: struct `Spring` is never constructed
+  --> src/arch/riscv64/../../ui/spring.rs:27:12
+   |
+27 | pub struct Spring {
+   |            ^^^^^^
+
+warning: associated items `new` and `solve` are never used
+  --> src/arch/riscv64/../../ui/spring.rs:33:18
+   |
+32 | impl Spring {
+   | ----------- associated items in this implementation
+33 |     pub const fn new(response: Fix, damping: Fix) -> Self {
+   |                  ^^^
+...
+37 |     pub fn solve(self, t: Fix, x0: Fix, v0: Fix) -> (Fix, Fix) {
+   |            ^^^^^
+
+warning: constant `SMOOTH` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:43:11
+   |
+43 | pub const SMOOTH: Spring = Spring::new(FIX_ONE / 2, FIX_ONE);
+   |           ^^^^^^
+
+warning: constant `SNAPPY` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:45:11
+   |
+45 | pub const SNAPPY: Spring = Spring::new(FIX_ONE / 2, 55_706);
+   |           ^^^^^^
+
+warning: constant `BOUNCY` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:47:11
+   |
+47 | pub const BOUNCY: Spring = Spring::new(FIX_ONE / 2, 45_875);
+   |           ^^^^^^
+
+warning: constant `INTERACTIVE` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:49:11
+   |
+49 | pub const INTERACTIVE: Spring = Spring::new(9_830, 56_361);
+   |           ^^^^^^^^^^^
+
+warning: constant `SPRING` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:52:11
+   |
+52 | pub const SPRING: Spring = SMOOTH;
+   |           ^^^^^^
+
+warning: constant `DEFAULT` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:53:11
+   |
+53 | pub const DEFAULT: Spring = SMOOTH;
+   |           ^^^^^^^
+
+warning: constant `SPRING_REST_GESTURE` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:54:11
+   |
+54 | pub const SPRING_REST_GESTURE: Spring = INTERACTIVE;
+   |           ^^^^^^^^^^^^^^^^^^^
+
+warning: function `mul` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:56:4
+   |
+56 | fn mul(a: Fix, b: Fix) -> Fix {
+   |    ^^^
+
+warning: function `div` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:60:4
+   |
+60 | fn div(a: Fix, b: Fix) -> Fix {
+   |    ^^^
+
+warning: function `sqrt` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:64:4
+   |
+64 | fn sqrt(value: Fix) -> Fix {
+   |    ^^^^
+
+warning: function `exp_neg` is never used
+  --> src/arch/riscv64/../../ui/spring.rs:78:4
+   |
+78 | fn exp_neg(value: Fix) -> Fix {
+   |    ^^^^^^^
+
+warning: function `reduce_angle` is never used
+   --> src/arch/riscv64/../../ui/spring.rs:108:4
+    |
+108 | fn reduce_angle(angle: Fix) -> Fix {
+    |    ^^^^^^^^^^^^
+
+warning: function `sin_fixed` is never used
+   --> src/arch/riscv64/../../ui/spring.rs:118:4
+    |
+118 | fn sin_fixed(angle: Fix) -> Fix {
+    |    ^^^^^^^^^
+
+warning: function `cos_fixed` is never used
+   --> src/arch/riscv64/../../ui/spring.rs:136:4
+    |
+136 | fn cos_fixed(angle: Fix) -> Fix {
+    |    ^^^^^^^^^
+
+warning: function `spring_solve` is never used
+   --> src/arch/riscv64/../../ui/spring.rs:159:8
+    |
+159 | pub fn spring_solve(
+    |        ^^^^^^^^^^^^
+
+warning: function `is_settled` is never used
+   --> src/arch/riscv64/../../ui/spring.rs:216:8
+    |
+216 | pub fn is_settled(position: Fix, velocity: Fix) -> bool {
+    |        ^^^^^^^^^^
+
+warning: variant `Light` is never constructed
+  --> src/arch/riscv64/../../ui/theme.rs:16:5
+   |
+14 | pub enum Theme {
+   |          ----- variant in this enum
+15 |     Dark,
+16 |     Light,
+   |     ^^^^^
+
+warning: variants `Blue` and `Green` are never constructed
+  --> src/arch/riscv64/../../ui/theme.rs:23:5
+   |
+21 | pub enum Accent {
+   |          ------ variants in this enum
+22 |     Coral,
+23 |     Blue,
+   |     ^^^^
+24 |     Green,
+   |     ^^^^^
+
+warning: variant `Error` is never constructed
+  --> src/arch/riscv64/../../ui/theme.rs:41:5
+   |
+30 | pub enum Token {
+   |          ----- variant in this enum
+...
+41 |     Error,
+   |     ^^^^^
+
+warning: constant `ALL` is never used
+  --> src/arch/riscv64/../../ui/theme.rs:53:11
+   |
+53 | pub const ALL: [Token; 15] = [
+   |           ^^^
+
+warning: constant `GLASS_TINT` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:100:11
+    |
+100 | pub const GLASS_TINT: u32 = 0xFF_1F1F1F;
+    |           ^^^^^^^^^^
+
+warning: constant `GLASS_SELECTION` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:104:11
+    |
+104 | pub const GLASS_SELECTION: u32 = 0xFF_000000;
+    |           ^^^^^^^^^^^^^^^
+
+warning: constant `DIM_SCRIM` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:108:11
+    |
+108 | pub const DIM_SCRIM: u32 = 0xFF_000000;
+    |           ^^^^^^^^^
+
+warning: constant `GLASS_TINT_ALPHA` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:114:11
+    |
+114 | pub const GLASS_TINT_ALPHA: u8 = 31;
+    |           ^^^^^^^^^^^^^^^^
+
+warning: constant `GLASS_SELECTION_ALPHA` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:115:11
+    |
+115 | pub const GLASS_SELECTION_ALPHA: u8 = 115;
+    |           ^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `DIM_SCRIM_ALPHA` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:116:11
+    |
+116 | pub const DIM_SCRIM_ALPHA: u8 = 51;
+    |           ^^^^^^^^^^^^^^^
+
+warning: constant `SRGB_LINEAR` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:197:7
+    |
+197 | const SRGB_LINEAR: [u32; 256] = [
+    |       ^^^^^^^^^^^
+
+warning: function `luminance` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:233:14
+    |
+233 | pub const fn luminance(color: u32) -> u32 {
+    |              ^^^^^^^^^
+
+warning: function `contrast_ratio_milli` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:241:14
+    |
+241 | pub const fn contrast_ratio_milli(foreground: u32, background: u32) -> u32 {
+    |              ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `accessible_text` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:250:14
+    |
+250 | pub const fn accessible_text(foreground: u32, background: u32) -> u32 {
+    |              ^^^^^^^^^^^^^^^
+
+warning: function `token_from_raw` is never used
+   --> src/arch/riscv64/../../ui/theme.rs:265:8
+    |
+265 | pub fn token_from_raw(raw: u64) -> Option<Token> {
+    |        ^^^^^^^^^^^^^^
+
+warning: `fusionos` (bin "fusionos-riscv64") generated 106 warnings (run `cargo fix --bin "fusionos-riscv64" -p fusionos` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 15.85s
+bash "/home/runner/work/fusionos/fusionos/fusion/tools/run_os.sh" "/home/runner/work/fusionos/fusionos/FusionOS-main/target/riscv64gc-unknown-none-elf/release/fusionos-riscv64" --panel
+ELF: lowest load address 0x0000000080000000, entry 0x80000000
+image: 10100 bytes
+running build/vl/m4h1/sim +hex=build/os/os.hex +max=200000000 +fb=build/os/frame.hex +panel=build/os/panel.hex
+FusionOS booting on Fusion F3 (rv64)
+RAM: 512 MB
+display: 1080x2340 stride 4320 at 0x40000000
+home screen drawn
+BOOT OK
+CACHE hart=0 ihit=33077753 imiss=202 dhit=1665182 dmiss=191735 dwb=375 dpf=587 dpfhit=257 dlocal=10988
+STAT hart=0 cycles=33080985 instret=55273625 branches=18277697 mispredicts=26216 mem_stall=0 muldiv_stall=0 loaduse=0 irqs=0
+PMUSTAT hart=0 clock_edges=33080985 run=33080985 wfi=0 gated=0 wfi_busy=0
+
+POWEROFF code=0 cycles=33080985
+STAT fabric_conflict_cycles=620164 gpu_pixels=0 gpu_cycles=0 display_frames=2 display_underruns=0
+PANEL frame=3 hash=f727bb05 (dumped)
+- sim/tb.v:213: Verilog $finish
+wall time 846 s
+POWEROFF code=0 cycles=33080985
+STAT fabric_conflict_cycles=620164 gpu_pixels=0 gpu_cycles=0 display_frames=2 display_underruns=0
+PANEL frame=3 hash=f727bb05 (dumped)
+build/os/frame.png: 1080x2340 ARGB8888, hash=f727bb05
+build/os/panel.png: 1080x2340 ARGB8888, hash=f727bb05
