@@ -1,0 +1,16 @@
+OK   dock icon 1: screen changed 50% after the tap
+OK   dock icon 2: screen changed 45% after the tap
+     FAIL: could not get back home (Escape and swipe up)
+OK   dock icon 3: screen changed 33% after the tap
+     FAIL: could not get back home (Escape and swipe up)
+OK   dock icon 4: screen changed 47% after the tap
+     FAIL: could not get back home (Escape and swipe up)
+OK   dock icon 5: screen changed 56% after the tap
+     FAIL: could not get back home (Escape and swipe up)
+
+5/5 dock apps opened.
+
+Browser console (last 40 lines):
+FusionOS booting (wasm32 web)
+BOOT OK
+Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
