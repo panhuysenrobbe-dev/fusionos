@@ -1,0 +1,217 @@
+/home/runner/.cargo/bin/cargo build --manifest-path web/Cargo.toml --release --target wasm32-unknown-unknown --target-dir target
+    Updating crates.io index
+     Locking 5 packages to highest compatible versions
+ Downloading crates ...
+  Downloaded cfg-if v1.0.5
+  Downloaded dlmalloc v0.2.14
+  Downloaded libc v0.2.191
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded addr2line v0.27.1
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded foldhash v0.2.0
+  Downloaded adler2 v2.0.1
+  Downloaded hashbrown v0.17.1
+  Downloaded cfg-if v1.0.4
+  Downloaded getopts v0.2.24
+  Downloaded miniz_oxide v0.9.1
+  Downloaded memchr v2.8.3
+  Downloaded object v0.39.1
+  Downloaded rustc-demangle v0.1.28
+  Downloaded gimli v0.34.0
+   Compiling compiler_builtins v0.1.160 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling alloc v0.0.0 (/home/runner/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling cfg-if v1.0.5
+   Compiling dlmalloc v0.2.14
+   Compiling fusionos-web v0.1.0 (/home/runner/work/fusionos/fusionos/FusionOS-main/web)
+warning: unused imports: `Home` and `self`
+ --> ../src/platform/shell.rs:6:20
+  |
+6 | use crate::panel::{self, Home};
+  |                    ^^^^  ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MARGIN_PT` is never used
+  --> ../src/platform/../ui/panel.rs:18:7
+   |
+18 | const MARGIN_PT: i32 = 16;
+   |       ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `RADIUS_PT` is never used
+  --> ../src/platform/../ui/panel.rs:19:7
+   |
+19 | const RADIUS_PT: i32 = 18;
+   |       ^^^^^^^^^
+
+warning: constant `ROW_PT` is never used
+  --> ../src/platform/../ui/panel.rs:20:7
+   |
+20 | const ROW_PT: i32 = 44;
+   |       ^^^^^^
+
+warning: constant `DISPLAY_PT` is never used
+  --> ../src/platform/../ui/panel.rs:21:7
+   |
+21 | const DISPLAY_PT: i32 = 28;
+   |       ^^^^^^^^^^
+
+warning: constant `BODY_PT` is never used
+  --> ../src/platform/../ui/panel.rs:22:7
+   |
+22 | const BODY_PT: i32 = 17;
+   |       ^^^^^^^
+
+warning: constant `LABEL_PT` is never used
+  --> ../src/platform/../ui/panel.rs:23:7
+   |
+23 | const LABEL_PT: i32 = 11;
+   |       ^^^^^^^^
+
+warning: constant `ICON_PT` is never used
+  --> ../src/platform/../ui/panel.rs:24:7
+   |
+24 | const ICON_PT: i32 = 24;
+   |       ^^^^^^^
+
+warning: constant `SHADOW_DY_PT` is never used
+  --> ../src/platform/../ui/panel.rs:28:7
+   |
+28 | const SHADOW_DY_PT: i32 = 5;
+   |       ^^^^^^^^^^^^
+
+warning: constant `TAB_COUNT` is never used
+  --> ../src/platform/../ui/panel.rs:29:7
+   |
+29 | const TAB_COUNT: i32 = 5;
+   |       ^^^^^^^^^
+
+warning: constant `TAB_LABELS` is never used
+  --> ../src/platform/../ui/panel.rs:30:7
+   |
+30 | const TAB_LABELS: [&str; TAB_COUNT as usize] = ["Set", "Notes", "Calc", "Clock", "Term"];
+   |       ^^^^^^^^^^
+
+warning: constant `CLOCK` is never used
+  --> ../src/platform/../ui/panel.rs:31:7
+   |
+31 | const CLOCK: &str = "09:41";
+   |       ^^^^^
+
+warning: constant `DATE` is never used
+  --> ../src/platform/../ui/panel.rs:32:7
+   |
+32 | const DATE: &str = "Friday, 14 June";
+   |       ^^^^
+
+warning: constant `SYSTEM_ROWS` is never used
+  --> ../src/platform/../ui/panel.rs:33:7
+   |
+33 | const SYSTEM_ROWS: [(&str, &str); 3] = [
+   |       ^^^^^^^^^^^
+
+warning: constant `STATUS_ROWS` is never used
+  --> ../src/platform/../ui/panel.rs:38:7
+   |
+38 | const STATUS_ROWS: [(&str, &str); 2] = [("Battery", "100%"), ("Wi-Fi", "On")];
+   |       ^^^^^^^^^^^
+
+warning: fields `dock`, `selected`, `prompt`, and `typing` are never read
+  --> ../src/platform/../ui/panel.rs:44:9
+   |
+41 | pub struct Home<'a> {
+   |            ---- fields in this struct
+...
+44 |     pub dock: Rect,
+   |         ^^^^
+45 |     pub selected: usize,
+   |         ^^^^^^^^
+46 |     pub prompt: &'a str,
+   |         ^^^^^^
+47 |     pub typing: bool,
+   |         ^^^^^^
+
+warning: function `paint_home` is never used
+  --> ../src/platform/../ui/panel.rs:65:8
+   |
+65 | pub fn paint_home(buf: &mut [u32], stride: usize, width: i32, clip: Rect, home: &Home) {
+   |        ^^^^^^^^^^
+
+warning: function `cell` is never used
+  --> ../src/platform/../ui/panel.rs:91:4
+   |
+91 | fn cell(size: i32) -> i32 {
+   |    ^^^^
+
+warning: function `fill` is never used
+  --> ../src/platform/../ui/panel.rs:95:4
+   |
+95 | fn fill(buf: &mut [u32], stride: usize, clip: Rect, color: u32) {
+   |    ^^^^
+
+warning: function `blend` is never used
+   --> ../src/platform/../ui/panel.rs:103:4
+    |
+103 | fn blend(dst: u32, rgb: u32, a: i32) -> u32 {
+    |    ^^^^^
+
+warning: function `corner` is never used
+   --> ../src/platform/../ui/panel.rs:116:4
+    |
+116 | fn corner(px: i32, py: i32, w: i32, h: i32, r: i32) -> i32 {
+    |    ^^^^^^
+
+warning: function `rrect` is never used
+   --> ../src/platform/../ui/panel.rs:127:4
+    |
+127 | fn rrect(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, radius: i32, color: u32, a0: i32, a1: i32) {
+    |    ^^^^^
+
+warning: function `text` is never used
+   --> ../src/platform/../ui/panel.rs:151:4
+    |
+151 | fn text(buf: &mut [u32], stride: usize, clip: Rect, x: i32, y: i32, cell: i32, color: u32, s: &str) {
+    |    ^^^^
+
+warning: function `centered` is never used
+   --> ../src/platform/../ui/panel.rs:175:4
+    |
+175 | fn centered(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, cell: i32, color: u32, s: &str) {
+    |    ^^^^^^^^
+
+warning: function `grouped` is never used
+   --> ../src/platform/../ui/panel.rs:181:4
+    |
+181 | fn grouped(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, k: i32, rows: &[(&str, &str)]) {
+    |    ^^^^^^^
+
+warning: function `tabs` is never used
+   --> ../src/platform/../ui/panel.rs:194:4
+    |
+194 | fn tabs(buf: &mut [u32], stride: usize, clip: Rect, rect: Rect, k: i32, selected: usize) {
+    |    ^^^^
+
+warning: constant `PROMPT` is never used
+   --> ../src/platform/../ui/panel.rs:221:11
+    |
+221 | pub const PROMPT: &str = "Ask FusionOS";
+    |           ^^^^^^
+
+warning: function `prompt_room` is never used
+   --> ../src/platform/../ui/panel.rs:224:8
+    |
+224 | pub fn prompt_room(width: i32) -> usize {
+    |        ^^^^^^^^^^^
+
+warning: function `paint_base` is never used
+   --> ../src/platform/../ui/panel.rs:230:8
+    |
+230 | pub fn paint_base(buf: &mut [u32], stride: usize, clip: Rect) {
+    |        ^^^^^^^^^^
+
+warning: `fusionos-web` (lib) generated 29 warnings (run `cargo fix --lib -p fusionos-web` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 12.67s
+python3 tools/embed_wasm.py target/wasm32-unknown-unknown/release/fusionos_web.wasm build/web/index.html
