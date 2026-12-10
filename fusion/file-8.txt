@@ -1,0 +1,7 @@
+override CARGO := $(firstword \
+	$(wildcard $(if $(CARGO_HOME),$(CARGO_HOME)/bin/cargo)) \
+	$(wildcard $(if $(HOME),$(HOME)/.cargo/bin/cargo)) \
+	$(wildcard $(if $(USERPROFILE),$(USERPROFILE)/.cargo/bin/cargo)) \
+	$(shell command -v cargo 2>/dev/null) \
+	./cargo.exe)
+export CARGO
