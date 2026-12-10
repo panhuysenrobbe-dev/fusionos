@@ -1,0 +1,11 @@
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fusionos-iso-images
+          path: |
+            fusionos.iso
+            fusionos-fb.iso
+            fusionos-phone.iso
+            fusionos-fb-interactive.iso
+            fusionos-phone-interactive.iso
+          if-no-files-found: error
+          retention-days: 30

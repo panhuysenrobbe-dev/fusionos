@@ -1,0 +1,5 @@
+kernel-rv64:
+	RUSTFLAGS="-C link-arg=-Tlinker-rv64.ld" $(CARGO) build --release --target $(RV64_TARGET) --target-dir target --bin fusionos-riscv64 --features riscv64-p1
+
+rv64-sim: kernel-rv64
+	bash "$(FUSION)/tools/run_os.sh" "$(RV64_ELF)" --panel

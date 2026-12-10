@@ -1,0 +1,8 @@
+      - name: make test (VGA text mode)
+        run: make test
+      - name: make test-fb (framebuffer mode)
+        run: make test-fb
+      - name: make test-phone (1080x2340 phone mode)
+        run: make test-phone
+      - name: make test-interactive (normal framebuffer + phone boot)
+        run: make test-interactive
