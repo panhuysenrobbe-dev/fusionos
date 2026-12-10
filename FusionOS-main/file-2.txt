@@ -1,0 +1,11 @@
+If `git pull` shows `main` holds only `Makefile` and `README.md`, `git add -A` after copying
+the whole tree is what brings the source onto `main`.
+
+Then open https://github.com/panhuysenrobbe-dev/fusionos/actions and read the newest run:
+the raw tap-test log, the `PANEL` hash, and whether all 5 dock apps open and return home.
+
+## Single blocker
+This environment has no shell and no verified write access to
+`panhuysenrobbe-dev/fusionos`, so the corrected tree could not be committed to `main`
+or verified by an Actions run here. Until that push is made by hand, `main` keeps the
+old source and the tap test keeps failing.

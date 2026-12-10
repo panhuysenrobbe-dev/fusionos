@@ -1,0 +1,323 @@
+<section class="band" style="background:var(--panel)" id="secLayout">
+ <div class="wrap">
+  <h2>A real layout, not a drawing</h2>
+  <p>The Efficiency core was taken all the way through physical design with OpenROAD on the ASAP7 7 nm kit: floorplan, power grid, placement, clock tree, routing on 6 metal layers, then sign-off checks. The picture is the actual routed design: every one of the <span id="lCells"></span> cells and every wire, coloured by metal layer.</p>
+  <div class="grid2" style="align-items:start">
+   <div><img id="layoutImg" alt="Routed layout of the Efficiency core: tens of thousands of standard cells with signal wires drawn in colours by metal layer and a gold power grid" style="width:100%;border-radius:10px;border:1px solid var(--rule);background:#080a0c;display:block"></div>
+   <div class="card" style="background:var(--bg)">
+    <h3 id="lHead"></h3>
+    <dl class="kv" id="lKv"></dl>
+    <div class="legend" id="lLeg" style="color:var(--mute)"></div>
+    <p class="note" style="margin-top:10px">Typical corner, 0.7 V, regular-Vt cells. These are the timing and power OpenROAD reports after routing, with parasitics extracted from the real wires. DRC is the detailed router's own check; ASAP7 ships no separate DRC rule deck.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="secOoo">
+ <div class="wrap">
+  <h2>The Super core now runs out of order</h2>
+  <p>F3's Super core renames registers and executes instructions as soon as their inputs are ready, not in program order, the way every flagship phone core works. It fetches, renames and retires up to 3 instructions per clock, lets loads overtake older stores once their addresses are known, and still retires in order, so exceptions stay exact. It runs the full test suite in both simulators, the 10-core system test and CoreMark with zero failures.</p>
+  <div class="grid2">
+   <div class="card"><h3>Pipeline</h3><svg id="oooSvg" viewBox="0 0 560 250" style="width:100%;height:auto" role="img" aria-label="Out-of-order pipeline: fetch and decode, rename, reorder buffer, issue queue feeding two ALUs and a multiply/divide unit, load/store queue, commit"></svg>
+    <dl class="kv" id="oooKv" style="margin-top:12px"></dl></div>
+   <div class="card"><h3 id="oooCmH"></h3><div class="bars" id="oooCm"></div>
+    <h3 style="margin-top:18px">Where the cycles go (CoreMark)</h3><div class="bars" id="oooProf"></div>
+    <p class="note" style="margin-top:8px" id="oooNote"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)" id="secCache">
+ <div class="wrap">
+  <h2>Every core now has its own caches</h2>
+  <p>Until now every core read the shared 256 KB memory in a single clock, which no real chip can do. F3 gives each core private instruction and data caches. The shared SRAM now acts like a second-level cache: a miss waits <span id="cLat"></span> clocks before the line arrives. The data caches write through, and every cache watches all writes on the crossbar and drops stale copies, so all 10 cores and the DMA engine always see the same memory. The system test's spinlocks and atomic counters prove that.</p>
+  <div class="card" style="background:var(--bg)"><h3 id="cHead"></h3><div class="scroll"><table id="cTab"><thead><tr><th>Core</th><th>L1 caches</th><th>CoreMark clocks, no caches</th><th>With caches</th><th>Change</th><th>Misses (instr / data)</th></tr></thead><tbody></tbody></table></div>
+  <p class="note" style="margin-top:8px">The cache memories are modelled as flip-flops here. A real chip would use SRAM blocks, which ASAP7 only has as placeholders.</p></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)" id="secRv64">
+ <div class="wrap">
+  <h2>64-bit: every core now runs RV64</h2>
+  <p>Every phone CPU is 64-bit, and Android and Linux need it. All four core types, including the out-of-order Super core, now take a width parameter and run full RV64IMAC: 64-bit registers and arithmetic, the 32-bit "word" instructions, 64-bit loads and stores, the RV64 compressed instructions, and 64-bit atomics. The crossbar and data caches are now 64 bits wide too, so an 8-byte load, store or atomic is one transfer.</p>
+  <div class="grid2">
+   <div class="card"><h3 id="r64Head"></h3><dl class="kv" id="r64Kv" style="grid-template-columns:minmax(0,1fr) auto"></dl></div>
+   <div class="card"><h3>CoreMark, 32-bit vs 64-bit build</h3><div class="scroll"><table id="r64Tab"><thead><tr><th>Core</th><th>32-bit build</th><th>64-bit, old 32-bit bus</th><th>64-bit, 64-bit bus</th><th>CoreMark/MHz (64-bit)</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="r64Note" style="margin-top:8px"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="secFpu">
+ <div class="wrap">
+  <h2>Floating point: every core now has an IEEE-754 FPU</h2>
+  <p>Games, graphics, physics, audio, maps and most benchmark tests (Geekbench, AnTuTu) need floating point. Every core type now runs the RISC-V F and D extensions: single and double precision with fused multiply-add, divide, square root, conversions and all five rounding modes, bit-exact to IEEE 754 including subnormals and exception flags. Before this, every float operation ran as a software routine. The out-of-order cores (F3 Super, X1 Prime) rename FP registers and run FP work out of order, speculatively, alongside integer work.</p>
+  <div class="grid2">
+   <div class="card"><h3>How it was verified</h3><dl class="kv" id="fpVer" style="grid-template-columns:minmax(0,1fr) auto"></dl>
+    <p class="note" id="fpVerNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>FP benchmark: software floats vs the new FPU</h3><div class="scroll"><table id="fpTab"><thead><tr><th>Core</th><th>Software FP (clocks)</th><th>FPU (clocks)</th><th>Speed-up</th><th>FLOPs per clock</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="fpNote" style="margin-top:8px"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)" id="secPriv">
+ <div class="wrap">
+  <h2>Linux boots on Fusion: privilege modes, memory protection, virtual memory, boot firmware</h2>
+  <p>Linux, Android and fusionOS keep apps away from the kernel and the kernel away from the boot firmware. Every core, in-order and out-of-order (F3 Super, X1 Prime), now has all three RISC-V privilege levels: machine (firmware), supervisor (kernel) and user (apps). Traps can be handed down to the kernel, interrupts are prioritised correctly between levels, and the full set of supervisor control registers is present. Physical memory protection (PMP) now enforces read, write and execute rights on every fetch, load and store. The program counter is now 64 bits, because Linux runs its kernel at the top of the address space. And the cores now have virtual memory (Sv39, the page-table format Linux uses on 64-bit RISC-V): translation caches (TLBs) for instructions and data, a hardware page-table walker, 4 KB, 2 MB and 1 GB pages, and page faults the kernel can handle. That is what gives every app its own private address space. On the out-of-order cores, loads run speculatively, so a page fault is recorded with the instruction and only taken when it reaches commit. A fault on a path that turns out to be mispredicted never happens.</p>
+  <div class="grid2">
+   <div class="card" style="background:var(--bg)"><h3>Verification</h3><dl class="kv" id="prVer" style="grid-template-columns:minmax(0,1fr) auto"></dl>
+    <p class="note" id="prNote" style="margin-top:8px"></p></div>
+   <div class="card" style="background:var(--bg)"><h3>The road to booting Linux</h3><div class="scroll"><table id="prRoad"><thead><tr><th>Step</th><th>What</th><th>Status</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card" style="background:var(--bg)"><h3>Linux 6.6 boot, measured</h3><dl class="kv" id="lxVer" style="grid-template-columns:minmax(0,1fr) auto"></dl>
+    <p class="note" id="lxNote" style="margin-top:8px"></p></div>
+   <div class="card" style="background:var(--bg)"><h3>The real console output (in-order Super core)</h3>
+    <pre id="lxLog" style="max-height:420px;overflow:auto;font-size:11px;line-height:1.35;background:#080a0c;color:#cfd6dd;padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word"></pre></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="secF4">
+ <div class="wrap">
+  <h2>Faster big cores, step 1: a modern branch predictor</h2>
+  <p>An out-of-order core guesses which way every branch goes long before it knows, so it can keep fetching. Each wrong guess throws away the work in flight. F3's big cores used a small, classic predictor (gshare, 1 KB) that guessed wrong on about 1 branch in 20. They now use TAGE, the predictor family behind most modern high-performance cores. It keeps six tables that remember branch patterns over the last 4, 8, 17, 37, 77 and 160 branches, and trusts the longest pattern that matches. A 64-entry target cache predicts indirect calls (function pointers, virtual calls, switch tables), which F3 always got wrong. Both learn at commit from the branch's real outcome. The design was chosen by replaying recorded branch traces from CoreMark and from Linux booting through candidate predictors first.</p>
+  <div class="grid2">
+   <div class="card"><h3 id="f4CmH"></h3><div class="bars" id="f4Cm"></div><p class="note" id="f4CmNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Choosing the predictor: wrong guesses on recorded traces</h3><div class="scroll"><table id="f4Study"><thead><tr><th>Predictor</th><th>Size</th><th>CoreMark</th><th>Linux boot</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="f4StudyNote" style="margin-top:8px"></p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Verification</h3><dl class="kv" id="f4Ver" style="grid-template-columns:minmax(0,1fr) auto"></dl><p class="note" id="f4VerNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Planted faults in the predictor</h3><div class="scroll"><table id="f4Mut"><thead><tr><th>Fault</th><th>Wrong guesses</th><th>CoreMark clocks</th><th>Results correct</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="f4MutNote" style="margin-top:8px"></p></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>The phone platform: what goes on the chip (Robbe's choice)</h3>
+   <div class="scroll"><table id="f4Part"><thead><tr><th>Component</th><th>Choice</th><th>What the Fusion chip needs</th><th>Buildable here</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" style="margin-top:8px">Radios, RF and the analog halves of high-speed links (DRAM, PCIe, camera and display PHYs) need analog design and lab measurement. This project builds the digital controllers and checks them in simulation.</p></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)" id="secF4b">
+ <div class="wrap">
+  <h2>Faster big cores, step 2: a third ALU, a bigger window, a store buffer</h2>
+  <p>With branches predicted well, the big cores were waiting on their own back end. Each now has a third integer ALU, and twice the room for instructions in flight: a 64-entry reorder buffer, 128 physical registers, a 32-entry issue queue and a 32-entry load/store queue. Stores no longer hold up retirement: a committed store goes into an 8-entry store buffer and is written to memory when the port is free, while later loads that touch a buffered address wait for it. Address generation now serves the oldest memory instruction first.</p>
+  <div class="grid2">
+   <div class="card" style="background:var(--bg)"><h3 id="g2H"></h3><div class="bars" id="g2Cm"></div><p class="note" id="g2Note" style="margin-top:8px"></p></div>
+   <div class="card" style="background:var(--bg)"><h3>What changed in each big core</h3><div class="scroll"><table id="g2Tab"><thead><tr><th>Structure</th><th>F3</th><th>F4</th></tr></thead><tbody></tbody></table></div>
+    <h3 style="margin-top:18px">Where the clocks go now (32-bit CoreMark)</h3><div class="bars" id="g2Prof"></div><p class="note" id="g2ProfNote" style="margin-top:8px"></p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card" style="background:var(--bg)"><h3>Verification</h3><dl class="kv" id="g2Ver" style="grid-template-columns:minmax(0,1fr) auto"></dl></div>
+   <div class="card" style="background:var(--bg)"><h3>Planted faults</h3><div class="scroll"><table id="g2Mut"><thead><tr><th>Fault</th><th>64-bit suite</th><th>CoreMark</th><th>10-core test</th><th>Caught</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" style="margin-top:8px">Every fault is a real way this kind of logic goes wrong: a load reading memory before a buffered store reaches it, an atomic overtaking buffered stores, the buffer writing out of order, a result from the new ALU not forwarded or not written, a mapped register handed out as free. The one miss is real but harmless in practice: a register wrongly free at reset is put right by the first pipeline flush, which rebuilds the free list from the committed register map, before any test touches it. Breaking that rebuild instead is caught at once.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="secF4c">
+ <div class="wrap">
+  <h2>Faster big cores, step 3: four instructions per clock</h2>
+  <p>The big cores now fetch, rename and retire four instructions per clock instead of three, and execute integer work on four ALUs. Fetch reads a five-word window, so four full-size instructions always fit, and the branch predictor answers for all four slots at once. Two retirement rules were relaxed as well: a store no longer has to be first in line to retire (it can go in any of the four slots and enter the store buffer), and a store counts as ready the moment its address and data are known, instead of waiting until it reaches the head of the memory queue.</p>
+  <div class="grid2">
+   <div class="card"><h3 id="g3H"></h3><div class="bars" id="g3Cm"></div><p class="note" id="g3Note" style="margin-top:8px"></p></div>
+   <div class="card"><h3>What changed in each big core</h3><div class="scroll"><table id="g3Tab"><thead><tr><th>Structure</th><th>Step 2</th><th>Step 3</th></tr></thead><tbody></tbody></table></div>
+    <h3 style="margin-top:18px">Where the clocks go now (32-bit CoreMark)</h3><div class="bars" id="g3Prof"></div><p class="note" id="g3ProfNote" style="margin-top:8px"></p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Verification</h3><dl class="kv" id="g3Ver" style="grid-template-columns:minmax(0,1fr) auto"></dl><p class="note" id="g3VerNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Planted faults</h3><div class="scroll"><table id="g3Mut"><thead><tr><th>Fault</th><th>64-bit suite</th><th>CoreMark</th><th>FP bench</th><th>10-core</th><th>Caught</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" style="margin-top:8px">One of these is a bug that really happened while building this step: a floating-point store retiring in the same clock as the instruction that produced its value read the old value. The FP benchmark's checksum caught it before any results were recorded. It is fixed, and kept here as a planted fault. Three faults are marked equivalent: they remove a check that the store's data is ready, but a store only retires after everything older has retired, including the instruction that produces its data, so that check can never fail. They change nothing and are left out of the count.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)" id="secF4d">
+ <div class="wrap">
+  <h2>A vector unit: one instruction, many numbers</h2>
+  <p>The big cores (F3 Super, X1 Prime) now run RISC-V vector instructions: one instruction works on a whole 256-bit register, which holds 32 bytes, 16 short integers, 8 ints or 4 longs, and register groups chain up to 8 registers. This is what speeds up image filters, audio, codecs and the integer kernels inside ML. The program sets the element width and count with <code>vsetvli</code>, and the same loop runs on any vector length. Vector instructions are renamed and tracked like all others and run when they become the oldest instruction, so their effects and exceptions are exact: a vector load that runs into a missing page stops at the exact element, records it in <code>vstart</code>, and carries on from there once the page is mapped.</p>
+  <div class="grid2">
+   <div class="card"><h3 id="g4H"></h3><div class="bars" id="g4Bars"></div><p class="note" id="g4Note" style="margin-top:8px"></p></div>
+   <div class="card"><h3>What is implemented (step 1 of the vector work)</h3><div class="scroll"><table id="g4Tab"><thead><tr><th>Group</th><th>Instructions</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="g4Not" style="margin-top:8px"></p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Verification</h3><dl class="kv" id="g4Ver" style="grid-template-columns:minmax(0,1fr) auto"></dl><p class="note" id="g4VerNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Planted faults in the vector unit</h3><div class="scroll"><table id="g4Mut"><thead><tr><th>Fault</th><th>Directed test</th><th>vs QEMU</th><th>Benchmark</th><th>Caught</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="secM4">
+ <div class="wrap">
+  <h2>A phone screen and 512 MB: ready for fusionOS</h2>
+  <p>For the fusionOS boot test (M4) the chip now has 512 MB of RAM and a real phone display: a 1080 × 2340 frame in 32-bit colour with alpha (ARGB8888) at a fixed address, 0x4000_0000. Both chips have it, F3 and the flagship X1, with the same memory map. A new display controller fetches the frame line by line with its own DMA and sends it to the panel 60 times a second, exactly like the display engine in a phone chip. The OS only has to write pixels: the display is on from reset. Page flips take effect at the next frame, so the picture never tears.</p>
+  <div class="grid2">
+   <div class="card"><h3>The frame the panel received</h3>
+    <img src="m4frame.jpg" alt="1080 by 2340 test frame: dark status bar, blue gradient, a frosted rounded panel with an orange circle, and a small checkered tile" style="width:100%;max-width:300px;display:block;margin:8px auto;border-radius:18px;border:1px solid var(--line)">
+    <p class="note" id="m4Img"></p></div>
+   <div class="card"><h3>Memory map for the M4 boot</h3><div class="scroll"><table id="m4Map"><thead><tr><th>Address</th><th>Block</th><th>What the OS does with it</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>Audit: is the chip complete for a modern OS?</h3><div class="scroll"><table id="m4Aud"><thead><tr><th>Item</th><th>Fusion today</th><th>Enough for M4?</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="m4AudNote" style="margin-top:8px"></p></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Verification</h3><dl class="kv" id="m4Ver" style="grid-template-columns:minmax(0,1fr) auto"></dl><p class="note" id="m4VerNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Planted faults in the display path</h3><div class="scroll"><table id="m4Mut"><thead><tr><th>Fault</th><th>Display test</th><th>Caught</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="secPW">
+ <div class="wrap">
+  <h2>Same chips, more work per joule: 12 speed and power upgrades</h2>
+  <p>Twelve upgrades in one round. Both chips get write-back data caches, a next-line prefetcher, and power gating for sleeping cores. The X1 also gets eight finer DVFS levels, a smoother thermal controller and a separate clock domain for the NPU. Its NPU memory self-refreshes when idle, and its USB-C link sleeps in low-power states. The NPU adds a batch mode for prompts, attention computed on the NPU, and overlapped in-DRAM compute. Two Efficiency cores join the X1 (4 Prime + 6 Performance + 2 Efficiency). One earlier worry turned out to be a measuring mistake: the X1's scalar stores were never slow. The old comparison used an F3 build without caches.</p>
+  <div class="card"><h3>The 12 items: what each one gave, measured</h3><div class="scroll"><table id="pwItems"><thead><tr><th>#</th><th>Upgrade</th><th>Chip</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="pwItemsNote" style="margin-top:8px"></p></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Write-back caches + prefetch vs write-through</h3><div class="scroll"><table id="pwWb"><thead><tr><th>Run</th><th>Write-through</th><th>Write-back + prefetch</th><th>Change</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="pwWbNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Sleeping cores: clock off, then power off</h3><div class="scroll"><table id="pwPmu"><thead><tr><th>State (1 core busy, the rest asleep)</th><th>F3</th><th>X1</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="pwPmuNote" style="margin-top:8px"></p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>NPU: prompts in batches, attention on the NPU</h3><div class="scroll"><table id="pwNpu"><thead><tr><th>Work</th><th>Before</th><th>Now</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="pwNpuNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Token generation after the PIM overlap (Llama 3.1 8B shapes)</h3><div class="scroll"><table id="pwLlm"><thead><tr><th>Memory, weights</th><th>Before tok/s</th><th>Now tok/s</th><th>mJ per token</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="pwLlmNote" style="margin-top:8px"></p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>10 minutes flat out, 12-core X1: 8 levels, two policies</h3><div class="scroll"><table id="pwTherm"><thead><tr><th>Option</th><th>Skin max</th><th>Sustained CPU</th><th>Sustained NPU</th><th>Level changes</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="pwThermNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Skin temperature: old controller vs new</h3><svg id="pwChart" viewBox="0 0 400 220" style="width:100%;height:auto"></svg>
+    <p class="note" style="margin-top:8px">Phone cooling, 12-core load. Dashed: the old 4-level controller (10 cores). Solid: the new one. The line at 45 °C is the skin limit.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>F3 vs X1, cached cores, same tests</h3><div class="scroll"><table id="pwCmp"><thead><tr><th>Test</th><th>F3</th><th>X1</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="pwCmpNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Planted faults</h3><div class="scroll"><table id="pwMut"><thead><tr><th>Fault</th><th>Caught</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="pwMutNote" style="margin-top:8px"></p></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>Verification log (both chips)</h3><div class="scroll" style="max-height:420px;overflow:auto"><table id="pwVer"><thead><tr><th>Run</th><th>Result</th></tr></thead><tbody></tbody></table></div></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)" id="secX1UP">
+ <div class="wrap">
+  <h2>X1 upgrade: DX-M2-class NPU, Thunderbolt 5, Wi-Fi 8, 5G-Advanced, Bluetooth 7</h2>
+  <p>Only the X1 changed. Its NPU moved to the second DEEPX generation: eight LPDDR5X channels (153.6 GB/s, the DX-M2's memory system) instead of one, 4-bit weights for language models, and processing inside the DRAM banks modelled on Samsung's LPDDR5X-PIM. A stacked-memory option models Samsung's zHBM idea. The power manager now reads a die and a skin temperature and lowers voltage and clock when the phone gets too hot; a physics model of the phone's heat path drives it, so cooling ideas (embedded microfluidics, LogicFolding, TSMC A13) can be compared in the same run. The USB-C port now speaks USB4 Version 2.0 and Thunderbolt 5 at full speed, and the chip feeds Wi-Fi 8, 5G-Advanced and Bluetooth 7 radios at their peak rates, all at once. Testing uncovered two bugs that could hang multi-core software; both are now fixed in F3 and X1.</p>
+  <div class="card"><h3>Language model token generation, Llama 3.1 8B shapes (simulated layer, checked against Python)</h3><div class="scroll"><table id="xuLlm"><thead><tr><th>X1 NPU</th><th>Weights</th><th>Tokens/s</th><th>mJ per token</th><th>NPU + DRAM power</th><th>Memory reached</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="xuLlmNote" style="margin-top:8px"></p></div>
+  <div class="card" style="margin-top:20px"><h3>USB-C: USB4 Version 2.0 / Thunderbolt 5, every byte checked</h3><div class="scroll"><table id="xuUsb"><thead><tr><th>Test</th><th>Link</th><th>Transmit</th><th>Receive</th><th>Data integrity</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="xuUsbNote" style="margin-top:8px"></p></div>
+  <div class="card" style="margin-top:20px"><h3>Wireless at peak: Wi-Fi 8, 5G-Advanced, Bluetooth 7</h3><div class="scroll"><table id="xuRad"><thead><tr><th>Stream</th><th>Peak rate</th><th>Alone</th><th>With USB4 at full speed + CPU</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="xuRadNote" style="margin-top:8px"></p></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>10 minutes flat out: CPU + NPU stress (8.2 W)</h3><div class="scroll"><table id="xuTherm"><thead><tr><th>Option</th><th>First throttle</th><th>Die max</th><th>Skin max</th><th>Sustained</th><th>Work done</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="xuThermNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Temperature, phone cooling</h3><svg id="xuChart" viewBox="0 0 400 220" style="width:100%;height:auto"></svg>
+    <p class="note" style="margin-top:8px">Die (solid) and skin (dashed) temperature over 10 minutes of phone time; the shaded band is throttling.</p></div>
+  </div>
+  <div class="card" style="margin-top:20px" id="fixCard"><h3>Two hang bugs, now fixed in both chips</h3><div class="scroll"><table id="fixTab"><thead><tr><th>Core (3 of them, one test each)</th><th>Load while another core writes the line nonstop</th><th>Store a flag, then spin for the answer</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="fixNote" style="margin-top:8px"></p></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Verification (X1 upgrade)</h3><dl class="kv" id="xuVer" style="grid-template-columns:minmax(0,3fr) minmax(0,1fr)"></dl></div>
+   <div class="card"><h3>Planted faults in the new NPU and the fixes</h3><div class="scroll"><table id="xuMut"><thead><tr><th>Fault</th><th>Caught</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="secT3">
+ <div class="wrap">
+  <h2>For the phone: FP8 AI, a foldable hinge, and sleeping cores</h2>
+  <p>Three upgrades, on both F3 and X1. The NPU now also computes in FP8, the 8-bit floating-point format modern AI models use. The chip reads the fold angle of the hinge from a magnetic sensor over I2C, by itself, and keeps it in one register for the OS. And a power management unit stops the clock of every core that is waiting with nothing to do, so a phone with one busy app does not pay for nine idle cores.</p>
+  <div class="card"><h3>FP8 matrix × vector, 4096 × 4096 (16 MB of weights)</h3><div class="scroll"><table id="t3Fp8"><thead><tr><th>Chip, mode</th><th>Clocks</th><th>Result vs Python</th><th>Est. energy</th><th>Est. power</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="t3Fp8Note" style="margin-top:8px"></p></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Hinge sweep (F3 chip; X1 identical)</h3><div class="scroll"><table id="t3Hinge"><thead><tr><th>Hinge set to</th><th>Register reads</th><th>Whole degrees</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="t3HingeNote" style="margin-top:8px"></p></div>
+   <div class="card"><h3>Power with 9 of 10 cores asleep</h3><div class="scroll"><table id="t3Pmu"><thead><tr><th>Phase</th><th>F3</th><th>X1</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="t3PmuNote" style="margin-top:8px"></p></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>Verification (F3 and X1)</h3><dl class="kv" id="t3Ver" style="grid-template-columns:minmax(0,1fr) auto"></dl>
+   <p class="note" style="margin-top:8px">One planted fault is not caught, and cannot be: it removes the PMU's "no memory traffic" guard, but a core only reaches WFI with an empty pipeline and store buffer, so the guard never decides anything. The simulator now proves it: it counts clocks where a sleeping core writes to memory, and that count is 0 on both chips (only read refills of cancelled speculative loads may still finish, in the L1, which keeps its clock). One Icarus suite run timed out on one test while the machine was four times overloaded; the same binary passed all 110 on an idle machine.</p></div>
+ </div>
+</section>
+
+<section class="band" id="secDX1">
+ <div class="wrap">
+  <h2>A DEEPX-style NPU on F3: its own memory channel</h2>
+  <p>Generating text with a language model is mostly one operation: multiply a big matrix of weights by a vector (GEMV). Every weight is used once per token, so the speed is set by how fast the weights come out of memory, not by how many multipliers there are. Following DEEPX, F3's NPU now has its own LPDDR5X memory channel next to it and a hardwired INT8 GEMV engine that is exactly as wide as that channel: 32 multiply-accumulates per clock for 32 bytes per clock. With the <code>-DPIM_SIM</code> switch the simulation also models processing in memory, where every DRAM bank gets its own small multiplier so the weights never have to leave the memory chip. That idea comes from SK hynix and Samsung; DEEPX itself does not use it. The X1 gets the same block in phase 2.</p>
+  <div class="card" style="margin-top:4px"><h3>INT8 GEMV, 4096 × 4096 (16 MB of weights), F3 Super core build</h3><div class="scroll"><table id="dxTab"><thead><tr><th>Mode</th><th>Clocks</th><th>Time at 1 GHz</th><th>Weights read</th><th>MAC / clock</th><th>Energy</th><th>Average power</th><th>pJ per MAC</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="dxNote" style="margin-top:8px"></p></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Phase 1 verification (F3)</h3><dl class="kv" id="dxVer" style="grid-template-columns:minmax(0,1fr) auto"></dl>
+    <p class="note" style="margin-top:8px">A bug turned up on the way: in the Icarus simulator the chip hung on the first read of a GEMV register, because the crossbar's I/O request logic and its response logic shared one block and kept re-triggering each other. The same loop is why the display test never finished in Icarus in the M4 step (it was blamed on speed then). It is fixed, and every result here was run again from the start on the fixed design.</p></div>
+   <div class="card"><h3>Planted faults in the NPU block</h3><div class="scroll"><table id="dxMut"><thead><tr><th>Fault</th><th>Caught</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" style="margin-top:8px">Faults that only change timing (the last five) are caught by comparing exact clock counts with the reviewed design and by timing bounds computed independently from the burst and refresh counts.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)" id="secDX2">
+ <div class="wrap">
+  <h2>Phase 2: the same NPU block on X1, and F3 vs X1</h2>
+  <p>Only after F3 was fully green, X1 got exactly the same block: its own LPDDR5X channel, the hardwired INT8 GEMV engine and the processing-in-memory switch. Because the block is identical and GEMV is limited by the memory channel, the NPU numbers are the same on both chips; where X1 pulls ahead is its bigger-cache Prime and Performance cores.</p>
+  <div class="card"><h3>F3 vs X1, measured</h3><div class="scroll"><table id="dx2Cmp"><thead><tr><th>Measurement</th><th>F3</th><th>X1</th><th>X1 vs F3</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="dx2Note" style="margin-top:8px"></p></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Phase 2 verification (X1, Verilator)</h3><dl class="kv" id="dx2Ver" style="grid-template-columns:minmax(0,1fr) auto"></dl></div>
+   <div class="card"><h3>Planted NPU faults on X1</h3><div class="scroll"><table id="dx2Mut"><thead><tr><th>Fault</th><th>Caught</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--panel)" id="secX1">
+ <div class="wrap">
+  <h2>X1: the flagship build, now real and verified</h2>
+  <p>X1 used to be a concept picture. It is now real hardware description built from the same verified blocks as F3, scaled to a flagship layout: 10 big 64-bit cores like the XRING O3's all-big-core design, bigger caches, 4× the shared memory, a 4× larger NPU and a 4× larger screen. It is verified to the same standard as F3.</p>
+  <div class="grid2">
+   <div class="card" style="background:var(--bg)"><h3>F3 vs X1</h3><div class="scroll"><table id="x1Cfg"><thead><tr><th></th><th>F3</th><th>X1</th></tr></thead><tbody></tbody></table></div></div>
+   <div class="card" style="background:var(--bg)"><h3 id="x1VerH"></h3><dl class="kv" id="x1Ver" style="grid-template-columns:minmax(0,1fr) auto"></dl>
+    <h3 style="margin-top:16px">Measured on X1</h3><div class="bars" id="x1Bars"></div></div>
+  </div>
+  <div class="card" style="background:var(--bg);margin-top:20px"><h3>X1 projected to a phone process</h3>
+   <div class="scroll"><table id="x1Proj"><thead><tr><th>Process (transistors)</th><th>Prime core clock</th><th>Prime CoreMark</th><th>All 10 cores, CoreMark</th><th>CPU cluster area</th></tr></thead><tbody></tbody></table></div>
+   <p class="note" id="x1Note" style="margin-top:8px"></p></div>
+ </div>
+</section>
+
+<section class="band" id="secScale">
+ <div class="wrap">
+  <h2>Scaling down from 7 nm, and LogicFolding done properly</h2>
+  <div class="truth"><b>What is measured and what is projected.</b> There is no public design kit below 7 nm; TSMC's 5, 3 and 2 nm kits are under NDA. So the 7 nm figures are measured on our routed design, the transistor options (regular, low and super-low threshold) are measured by swapping real ASAP7 cell libraries, and LogicFolding is computed on our real netlist. Smaller nodes apply TSMC's published per-node speed, power and density factors on top. Those rows are projections, not sign-off.</div>
+  <div class="grid2" style="align-items:start">
+   <div class="card" style="background:var(--bg)">
+    <h3>Pick a configuration</h3>
+    <p class="note" style="margin:6px 0 4px">Process node</p><div class="tabs" id="cNode"></div>
+    <p class="note" style="margin:6px 0 4px">Transistor flavour (measured)</p><div class="tabs" id="cVt"></div>
+    <p class="note" style="margin:6px 0 4px">3D</p><div class="tabs" id="cFold"></div>
+    <p class="note" style="margin:6px 0 4px">Spend the node gain on</p><div class="tabs" id="cMode"></div>
+   </div>
+   <div class="card" style="background:var(--bg)">
+    <h3 id="sHead"></h3>
+    <div class="scroll"><table id="sTab"><thead><tr><th>Core</th><th>Clock</th><th>CoreMark</th><th>Area</th><th>Power</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="sNote" style="margin-top:8px"></p>
+   </div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card" style="background:var(--bg)">
+    <h3>Huawei's τ law, measured on our core</h3>
+    <p class="note">The τ (tau) scaling law says to measure progress by how long a signal takes to cross the chip, not by how small the transistors are. This is the critical-path delay τ of our routed core, split into transistor delay and wire delay, for flat and folded versions (OpenSTA).</p>
+    <div class="bars" id="tauBars"></div>
+   </div>
+   <div class="card" style="background:var(--bg)">
+    <h3>How fine can you fold with 1.5 µm bonds?</h3>
+    <p class="note">We split our real netlist into two tiers at different granularities and counted every net that has to cross between them. Each crossing needs a hybrid bond. The red line is what a 1.5 µm bond pitch (Huawei's) can supply.</p>
+    <svg id="bondSvg" viewBox="0 0 520 260" style="width:100%;height:auto" role="img" aria-label="Chart of wire length versus bond density needed for different folding granularities"></svg>
+    <p class="note" id="bondNote"></p>
+   </div>
+  </div>
+ </div>
+</section>
