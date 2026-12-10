@@ -1,0 +1,6 @@
+      - name: make test-arm (QEMU virt + PL011)
+        run: make test-arm
+      - name: make test-arm-fb (DTB simple-framebuffer + real pixels)
+        run: make test-arm-fb
+      - name: make test-sdm845-image (Android header-v1 structure only)
+        run: make test-sdm845-image

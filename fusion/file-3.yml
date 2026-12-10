@@ -1,0 +1,4 @@
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serial-test-log
+          path: serial*.log

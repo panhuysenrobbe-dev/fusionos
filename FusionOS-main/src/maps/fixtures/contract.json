@@ -1,0 +1,11 @@
+{
+  "schema_version": "atlas.fixture.v1",
+  "kind": "provenance_contract",
+  "provenance": {
+    "kind": "Fixture",
+    "source": "fusionOS ATLAS Commit 0 deterministic contract fixture",
+    "updated_at": 0,
+    "confidence": 1.0
+  },
+  "entities": []
+}
