@@ -1,0 +1,7 @@
+name: boot-tests
+
+on: [push, workflow_dispatch]
+
+jobs:
+  make-test:
+    runs-on: ubuntu-latest

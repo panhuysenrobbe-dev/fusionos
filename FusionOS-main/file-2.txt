@@ -1,0 +1,101 @@
+        "",
+        "The linked destination is `panhuysenrobbe-dev/fusionos`. If the Action's actual",
+        "repository identity is `fusionos/fusionos`, that is a different repository and an",
+        "upload to `panhuysenrobbe-dev/fusionos` will not change what that Action builds.",
+        "The runner path alone does not prove the owner: GitHub commonly uses",
+        "`/home/runner/work/<repo-name>/<repo-name>`, and both repositories have the name",
+        "`fusionos`. Verify the repository header on the Actions page or the run's",
+        "`GITHUB_REPOSITORY` value.",
+        "",
+        "Uploading this archive changes CI only when:",
+        "",
+        "1. the Action runs in `panhuysenrobbe-dev/fusionos` and checks out that repository; or",
+        "2. an Action in another repository explicitly checks out",
+        "   `panhuysenrobbe-dev/fusionos` at the uploaded commit.",
+        "",
+        "The included workflow uses `actions/checkout@v4` and contains no explicit",
+        "`repository:` setting, so it checks out the repository in which that workflow runs.",
+        "It does not explicitly check out `panhuysenrobbe-dev/fusionos` from another repo.",
+        "",
+    ]
+
+    if rv64_targets:
+        lines += [
+            "The included workflow mentions: `{}`.".format("`, `".join(rv64_targets)),
+            "",
+        ]
+    else:
+        lines += [
+            "The included `.github/workflows/test.yml` does not invoke `kernel-rv64` or",
+            "`rv64-sim`; it runs the x86_64 and AArch64 gates. It therefore does not, by",
+            "itself, produce the rv64 panel hash. A separate rv64 workflow or an explicit",
+            "rv64 job is required for that proof.",
+            "",
+        ]
+
+    if not workflow_has_fusion_main:
+        lines += [
+            "The included workflow also contains no `FusionOS-main` path. The supplied log",
+            "may therefore come from another workflow or another checkout arrangement.",
+            "",
+        ]
+
+    if external_fusion:
+        lines += [
+            "The unchanged Makefile has `FUSION ?= ../fusion`; `rv64-sim` consequently",
+            "looks for `../fusion/tools/run_os.sh` by default. The archive includes this",
+            "repository's `tools/run_os.sh`, but CI must provide the expected sibling tree",
+            "or set `FUSION` appropriately. The generator did not alter the Makefile.",
+            "",
+        ]
+
+    lines += [
+        "No claim is made that the back-home fix is live or that any CI run has passed.",
+        "",
+        "## Archive contents",
+        "",
+        "| Top level | Files | Source bytes |",
+        "|---|---:|---:|",
+    ]
+    for top, (count, size) in sorted(top_level_summary(files).items()):
+        lines.append("| `{}` | {} | {} |".format(top, count, size))
+
+    lines += [
+        "",
+        "The archive preserves repository-relative paths and has no wrapper directory.",
+        "It includes the requested source/config/documentation trees, the root build files,",
+        "all resolved source paths referenced by the Makefile/workflow, and the chip trees",
+        "`rtl/`, `sim/`, `sw/`, and `tools/`. Build outputs and the named workspace-only",
+        "helpers are excluded.",
+        "",
+        "## Verification performed by the generator",
+        "",
+        "- All {} required files and all {} required directories were present.".format(
+            len(REQUIRED_FILES), len(SOURCE_DIRS)
+        ),
+        "- All {} source references extracted from the Makefile and workflow resolved.".format(
+            len(references)
+        ),
+        "- The archive passed its ZIP CRC test.",
+        "- Every archived file was read back and compared byte-for-byte with its workspace source.",
+        "- No forbidden output path is present in the archive.",
+        "- The packaged `rtl/`, `sim/`, `sw/`, and `tools/` files match the workspace bytes.",
+        "- Chip-tree manifest SHA-256: `{}`.".format(chip_digest),
+        "- Root Makefile SHA-256: `{}`.".format(make_hash),
+        "- The Makefile was read and packaged but not modified.",
+        "- The corrected `src/platform/shell.rs` passed these static checks:",
+        "  - exactly one `osk_clear_pending` definition;",
+        "  - `go_home` calls `osk_hide` and then `osk_clear_pending`;",
+        "  - the dead app swipe-up `go_home` arm is absent;",
+        "  - Escape and early swipe-up Home precede dock, overlay, and sheet dispatch;",
+        "  - Escape and swipe-up bypass `osk_event` in the frame event pump;",
+        "  - the invalid token `strideas` is absent.",
+        "",
+        "No `make`, Cargo, simulator, or GitHub Action command was run by this generator.",
+        "These are packaging and static-source checks only; they are not build or runtime proof.",
+        "The checks also do not prove that the local workspace matches the current remote",
+        "branches.",
+        "",
+        "### Resolved Makefile/workflow references",
+        "",
+        "
